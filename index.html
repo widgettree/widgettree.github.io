@@ -7,7 +7,7 @@
   <title>MoneyMap by WidgetTree — Private, Local-First Personal Finance & Wealth Management</title>
   <meta name="google-site-verification" content="yHACHrAd-4L45rouU6dwF_1VOdtFNIymBzX5IWn_Jms" />
   <meta name="description"
-    content="Experience complete financial sovereignty with MoneyMap by WidgetTree. 100% local-first expense tracking, intelligent on-device SMS bank parsing, real-time wealth management, and private Google Drive sync.">
+    content="MoneyMap by WidgetTree is a personal finance app for tracking expenses, accounts and investments, with on-device SMS parsing and Google Drive backup.">
   <meta name="keywords"
     content="WidgetTree, MoneyMap, Personal Finance, Expense Tracker, Wealth Management, Private Backup, Google Drive Sync, Local First Finance">
 
@@ -1201,6 +1201,25 @@
         justify-content: center;
       }
     }
+
+    /* Public product and Google data disclosures remain visible without JavaScript. */
+    section[id] { scroll-margin-top: 90px; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--primary); outline-offset: 4px; }
+    .disclosure-links { display: flex; flex-wrap: wrap; gap: 12px 24px; margin: 18px 0 28px; }
+    .disclosure-links a, .google-access a { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
+    .google-access { padding-top: 30px; }
+    .google-access .feature-text + .feature-text { margin-top: 12px; }
+    .scope-name { overflow-wrap: anywhere; }
+    @media (max-width: 480px) {
+      .header-inner { gap: 8px; }
+      .brand-logo { gap: 6px; font-size: 1rem; }
+      .brand-badge { display: none; }
+      .nav-actions { gap: 6px; }
+      .nav-actions .btn-primary { padding: 9px 10px !important; }
+      .hero-metrics { gap: 16px; flex-wrap: wrap; }
+      .metric-item h4 { font-size: 1.2rem; }
+      .phone-device { max-width: 100%; }
+    }
   </style>
 </head>
 
@@ -1214,11 +1233,11 @@
       <div class="header-inner">
         <a href="index.html" class="brand-logo">
           <div class="brand-mark">
-            <img src="assets/images/logo.png" alt="MoneyMap Logo">
+            <img src="data:image/png;base64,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" alt="MoneyMap Logo">
           </div>
           <div>
             <span>MoneyMap</span>
-            <!-- <span class="brand-badge">by WidgetTree</span> -->
+            <span class="brand-badge">by WidgetTree</span>
           </div>
         </a>
 
@@ -1249,7 +1268,7 @@
             </svg>
           </button>
           <a href="https://play.google.com/store/apps/details?id=com.widgettree.moneymap&pcampaignid=web_share" target="_blank" rel="noopener noreferrer" class="btn-primary" style="padding: 9px 18px; font-size: 0.88rem;">
-            <img src="assets/images/playstore.png" alt="Google Play" style="width: 18px; height: 18px; object-fit: contain; display: block;">
+            <svg role="img" aria-label="Google Play" viewBox="0 0 24 24" style="width: 18px; height: 18px; object-fit: contain; display: block;" fill="currentColor"><path d="M4 3v18l17-9z"/></svg>
             <span>Google Play</span>
           </a>
         </div>
@@ -1257,6 +1276,7 @@
     </div>
   </header>
 
+  <main id="main-content">
   <!-- Hero Section -->
   <section class="hero-section">
     <div class="container">
@@ -1268,22 +1288,23 @@
               <path
                 d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
             </svg>
-            <span>Published by WidgetTree • 100% Local-First</span>
+            <span>MoneyMap by WidgetTree • Local-First Finance</span>
           </div>
 
           <h1 class="hero-title">
-            Own Your Wealth.<br>
-            <span class="hero-title-gradient">Protect 100% of Your Privacy.</span>
+            MoneyMap: Own Your Wealth.<br>
+            <span class="hero-title-gradient">Keep Your Finances in Your Hands.</span>
           </h1>
 
           <p class="hero-subtitle">
-            The next-generation personal finance tracker by <strong>WidgetTree</strong>. Intelligent on-device bank SMS
-            detection, live mutual fund & stock intelligence, and zero-knowledge sync straight to your own Google Drive.
+            MoneyMap is a personal finance app published by <strong>WidgetTree</strong>. Track expenses, income,
+            accounts, recurring payments and investments. Process bank SMS on your device and connect your Google
+            account to back up and restore your records in your own Google Drive.
           </p>
 
           <div class="hero-cta-group">
             <a href="https://play.google.com/store/apps/details?id=com.widgettree.moneymap&pcampaignid=web_share" target="_blank" rel="noopener noreferrer" class="btn-playstore">
-              <img src="assets/images/playstore.png" alt="Google Play" style="width: 28px; height: 28px; object-fit: contain; display: block;">
+              <svg role="img" aria-label="Google Play" viewBox="0 0 24 24" style="width: 28px; height: 28px; object-fit: contain; display: block;" fill="currentColor"><path d="M4 3v18l17-9z"/></svg>
               <div class="playstore-text">
                 <span class="playstore-small">GET IT ON</span>
                 <span class="playstore-large">Google Play</span>
@@ -1292,18 +1313,24 @@
            
           </div>
 
+          <div class="disclosure-links" aria-label="Privacy and Google data information">
+            <a href="privacy/index.html">Privacy Policy</a>
+            <a href="#google-data">How MoneyMap uses Google data</a>
+            <a href="terms/index.html">Terms of Service</a>
+          </div>
+
           <div class="hero-metrics">
             <div class="metric-item">
-              <h4>0%</h4>
-              <p>Cloud Server Logins</p>
+              <h4>On-device</h4>
+              <p>Expense Tracking</p>
             </div>
             <div class="metric-item">
-              <h4>100%</h4>
-              <p>User Data Ownership</p>
+              <h4>Your Drive</h4>
+              <p>Backup &amp; Restore</p>
             </div>
             <div class="metric-item">
-              <h4>&lt; 50ms</h4>
-              <p>Local On-Device Parsing</p>
+              <h4>Local</h4>
+              <p>Bank SMS Parsing</p>
             </div>
           </div>
         </div>
@@ -1397,6 +1424,46 @@
     </div>
   </section>
 
+  <!-- Google account and Drive access: public, server-rendered disclosure. -->
+  <section class="section google-access" id="google-data" aria-labelledby="google-data-title">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">GOOGLE ACCOUNT &amp; DRIVE ACCESS</span>
+        <h2 class="section-title" id="google-data-title">Why MoneyMap requests Google data</h2>
+        <p class="section-desc">MoneyMap uses Google authorization to connect the account where your financial backups
+          are saved and to restore your records. This homepage is public and requires no sign-in.</p>
+      </div>
+      <div class="features-grid">
+        <article class="feature-card">
+          <h3 class="feature-title">Identify your connected account</h3>
+          <p class="feature-text">MoneyMap requests your Google account email address
+            (<code class="scope-name">userinfo.email</code>) to identify and display the account connected for backup.
+            The app saves the connected email in device preferences and displays your name and profile photo when Google provides them.</p>
+        </article>
+        <article class="feature-card">
+          <h3 class="feature-title">Back up and restore your records</h3>
+          <p class="feature-text">MoneyMap requests <code class="scope-name">drive.file</code> access to create, read
+            and update its backup files. This permission covers files created by the app or explicitly opened or shared
+            with it, rather than general access to every file in your Drive.</p>
+          <p class="feature-text">The app saves a compressed <code>backup.mmbak</code> file in a <code>MoneyMap</code>
+            folder. It contains accounts, transactions, categories, goals, wealth records and app preferences.
+            Transaction backups may include saved SMS text. Backups are stored in your connected Google Drive;
+            restored records are stored on your device.</p>
+        </article>
+        <article class="feature-card">
+          <h3 class="feature-title">Control the connection</h3>
+          <p class="feature-text">After you connect, automatic backup can save changes to Drive when enabled. Manage
+            automatic sync and manual backup or restore in the app's Backup &amp; export settings.</p>
+          <p class="feature-text">Disconnect Google Drive in the app or remove MoneyMap's access from your
+            <a href="https://myaccount.google.com/connections" target="_blank" rel="noopener noreferrer">Google account connections</a>.
+            Disconnecting does not delete existing backups. Delete those separately in Google Drive.</p>
+          <p class="feature-text">Read the <a href="privacy/index.html">Privacy Policy</a> for data handling details,
+            or contact <a href="mailto:widgettree.dev@gmail.com">widgettree.dev@gmail.com</a>.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <!-- Features Grid -->
   <section class="section" id="features">
     <div class="container">
@@ -1404,8 +1471,8 @@
         <!-- <span class="section-tag">ENGINEERED BY WIDGETTREE</span> -->
         <h2 class="section-title">Built for Performance, Security, and True Sovereignty</h2>
         <p class="section-desc">
-          Unlike traditional financial apps that sell your data, MoneyMap runs directly on your device with local Hive
-          encryption and user-owned Google Drive storage.
+          MoneyMap stores financial records on your device using Hive. Connect Google Drive for backup and restore;
+          internet access is required for Google sign-in, Drive sync and market data updates.
         </p>
       </div>
 
@@ -1419,8 +1486,8 @@
           <h3 class="feature-title">User-Owned Google Drive Sync</h3>
           <p class="feature-text">
             Backups are compressed and saved directly in your personal Google Drive account as <span
-              style="font-family: var(--font-mono); color: var(--primary);">backup.mmbak</span>. No third-party servers
-            ever touch your files.
+              style="font-family: var(--font-mono); color: var(--primary);">backup.mmbak</span> in the MoneyMap folder. Backup and restore require your Google account
+            authorization. Google Drive stores these backups in the connected account.
           </p>
         </div>
 
@@ -1432,8 +1499,8 @@
           </div>
           <h3 class="feature-title">On-Device Bank SMS Parsing</h3>
           <p class="feature-text">
-            Optional, user-controlled SMS reader matching strictly whitelisted Indian bank sender IDs. The original raw
-            SMS text is never uploaded or retained after extraction.
+            With your permission, MoneyMap processes bank SMS on your device to identify transactions.
+            Backups include transaction records and may include SMS text saved with those records.
           </p>
         </div>
 
@@ -1485,10 +1552,10 @@
               <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
             </svg>
           </div>
-          <h3 class="feature-title">Sub-Millisecond Hive Speed</h3>
+          <h3 class="feature-title">Local Financial Records</h3>
           <p class="feature-text">
-            Powered by high-performance local Hive storage. Zero loading spinners, instant queries, and 100% offline
-            usability.
+            View and manage saved financial records on your device. Google sign-in, Drive backup and restore,
+            and fresh market data require an internet connection.
           </p>
         </div>
       </div>
@@ -1604,8 +1671,7 @@
       <div class="section-header">
         <span class="section-tag">SECURITY & SOVEREIGNTY</span>
         <h2 class="section-title">How WidgetTree MoneyMap Protects You</h2>
-        <p class="section-desc">Compare the industry standard data-harvesting model with MoneyMap’s zero-knowledge,
-          local-first architecture.</p>
+        <p class="section-desc">See where MoneyMap stores records, when it uses Google services, and which features require internet access.</p>
       </div>
 
       <div class="comparison-table-wrapper">
@@ -1614,34 +1680,34 @@
             <tr>
               <th>Privacy & Performance Metric</th>
               <th class="mmap-col">MoneyMap (WidgetTree)</th>
-              <th>Typical Cloud Finance Apps</th>
+              <th>What this means for you</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td><strong>Where your financial data is stored</strong></td>
               <td class="mmap-col"><span class="check-icon">✓ Local Hive DB on Device</span></td>
-              <td><span class="cross-icon">✗ Third-party Cloud Servers</span></td>
+              <td>Records are stored on your device; connected Drive backups are stored by Google.</td>
             </tr>
             <tr>
               <td><strong>Cloud Backup Mechanism</strong></td>
               <td class="mmap-col"><span class="check-icon">✓ Your Own Private Google Drive</span></td>
-              <td><span class="cross-icon">✗ Company-owned databases</span></td>
+              <td>MoneyMap saves backup.mmbak in the MoneyMap folder of your connected Drive.</td>
             </tr>
             <tr>
               <td><strong>SMS & Bank Data Processing</strong></td>
               <td class="mmap-col"><span class="check-icon">✓ 100% Local on Device CPU</span></td>
-              <td><span class="cross-icon">✗ Uploaded to Analytics Cloud</span></td>
+              <td>SMS parsing runs on your device; saved transaction SMS text may be included in backups.</td>
             </tr>
             <tr>
               <td><strong>Ad Trackers & Profiling</strong></td>
               <td class="mmap-col"><span class="check-icon">✓ Zero Ads, Zero Data Selling</span></td>
-              <td><span class="cross-icon">✗ Targeted Loan & Card Ads</span></td>
+              <td>See the Privacy Policy for data handling details.</td>
             </tr>
             <tr>
               <td><strong>Works without Internet</strong></td>
-              <td class="mmap-col"><span class="check-icon">✓ 100% Functional Offline</span></td>
-              <td><span class="cross-icon">✗ Fails or Hangs on Bad Connection</span></td>
+              <td class="mmap-col"><span class="check-icon">✓ Saved Records Available Offline</span></td>
+              <td>Drive sync, Google sign-in and market updates require internet access.</td>
             </tr>
           </tbody>
         </table>
@@ -1654,13 +1720,13 @@
     <div class="container">
       <div class="cta-banner">
         <h2 class="cta-title">Take Full Control of Your Financial Future Today</h2>
-        <p class="cta-subtitle">Join users who track wealth with speed, precision, and absolute privacy. Published by
+        <p class="cta-subtitle">Track your finances with local storage and Google Drive backup. Published by
           <strong>WidgetTree</strong>.
         </p>
 
         <div style="display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-top: 10px;">
           <a href="https://play.google.com/store/apps/details?id=com.widgettree.moneymap&pcampaignid=web_share" target="_blank" rel="noopener noreferrer" class="btn-playstore" style="padding: 14px 32px;">
-            <img src="assets/images/playstore.png" alt="Google Play" style="width: 32px; height: 32px; object-fit: contain; display: block;">
+            <svg role="img" aria-label="Google Play" viewBox="0 0 24 24" style="width: 32px; height: 32px; object-fit: contain; display: block;" fill="currentColor"><path d="M4 3v18l17-9z"/></svg>
             <div class="playstore-text">
               <span class="playstore-small">GET IT ON</span>
               <span class="playstore-large" style="font-size: 1.3rem;">Google Play</span>
@@ -1671,6 +1737,8 @@
     </div>
   </section>
 
+  </main>
+
   <!-- Footer -->
   <footer class="footer">
     <div class="container">
@@ -1679,13 +1747,13 @@
         <div class="footer-brand">
           <a href="index.html" class="brand-logo">
             <div class="brand-mark">
-              <img src="assets/images/logo.png" alt="MoneyMap Logo">
+              <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAeGVYSWZNTQAqAAAACAAEARoABQAAAAEAAAA+ARsABQAAAAEAAABGASgAAwAAAAEAAgAAh2kABAAAAAEAAABOAAAAAAAAASAAAAABAAABIAAAAAEAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAYKADAAQAAAABAAAAYAAAAAA8gjWsAAAACXBIWXMAACxLAAAsSwGlPZapAAABWWlUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyIgeDp4bXB0az0iWE1QIENvcmUgNi4wLjAiPgogICA8cmRmOlJERiB4bWxuczpyZGY9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMiPgogICAgICA8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0iIgogICAgICAgICAgICB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iPgogICAgICAgICA8eG1wOkNyZWF0b3JUb29sPkZpZ21hPC94bXA6Q3JlYXRvclRvb2w+CiAgICAgIDwvcmRmOkRlc2NyaXB0aW9uPgogICA8L3JkZjpSREY+CjwveDp4bXBtZXRhPgoE/1zIAAAUWklEQVR4Ae1dfbAV5Xl/3j3nfgiCQrhcTAQUTaKJikh7NSJqFbVTzUdH8Y9OMFrBZjo1aRozNZ22YicdbSKJJplJihiJdJoMaJOxZqZ+xKCIMTdFo1KIQWkAI1zu5SIieLnnnn37+727e87uOXv27J7dvfeS8sy9Z/f9ej7ffd7n/dhzlOQIerlYAzsnzFDF0kzbVjNFVHdZ61la9FKlZKqtRTT+CebCtJMMpFHfqeMVuvWj23qtQnD76BCxwr+t9SCyV1mW7FRl1SdS3nVEZNe8M2SPWi426+UBpJ0p9C2d2F1UpYu0UpdrrXsg1Bwoakp7QcQCNSp9qKzNlXrFnwFzbZB26kChbmX3EkzXtY0wACnW1FfIaLeQTx6h7iNlw9Z+UWo7CPXi+lNLys+d/QOBcbKDTAygF0thcGrHZUrrJbboK9ss1U1lj0CQEv6pOK8LOUr0KcfVprnUKMVTklMlXwOQSdLx+KCK8ZSaTlPEFX2GsvTh9glb2Wu2jcjT168Tx0wp7AF8rQMV339i+7UFJZ8Hsxe2oQcNgyUyawQB6vBem9QADrZwXA1ouQqldKa1nyc3s8KjSQcNECxzcLBTUUanU+nn4bbue0PLI2kM0bIB3rq5eHFnsXBnQelLyb/7yPLWQEUA9yaYdg2AzEo+WzVIe+aKNEBdW69VPAPAXVb5rsNVz2eb5dRHZ1tf0vqOnrXyrEGQ8COxAfr/XCZZxbY7LKVuRc9vH2rwEDrsgXH3Jpj2KcdfjvtKPQoSSKONvy6L/elAXafQLXZw1pUHaSU1gCcBx7ayjQdfq28NDdl3XvSoHCTrcSGRAfqWtp9TLMj9nQXpOTxSVUAYsYrw7k0w7bFfxWHK8VGpR6Ru2snL1wC0JukYWi5dl4UKH8G0x5UTRXXAEKWy9MISyy54RF5h3TjAcT8W9C/ruKbdUk+1Kek5VAJPDv1YbY+GSmnEoS7eQ4csWNLTVlBP/eI6uSauzLEM0Le07YaCpdeJ0l2NXE5cgq3VS6OeeBQTuQKDsr6FOw52FSy17vnr5IY4lJsaoG9Z25KOgloFK3dy9B+3UK+PnFkN7xQjzIauOiy16oXFsqQZE5EG6L+l42rE9Csx0rcxtBzXMI74o64w4WwrKrVy42K5OkpvDQ2w5+b2szCurEbH6hxr5SuzWBAlxvgrc3XW2SZq9cY/lbMacRhqABNqWrK6WNDTxrXbaSTVOMnnSgBm0dOsglr93CdkUhhboQawC23LJ7bJ/CGM7PnAqDvsfMSIgZUD83EFma/aZHlY9TpN9N1cXNBetJ7GYNKeJtT0XLKHI5hOOg9wWofjcmN3SBcoR6JCk5IjEZ1OOg9wkBqcUbhR5q4pDZfL+rKP/YdsZEsPAk8Alo+LyircxRmuJ4xXcWyvdf1kbNkx1D1zNmeFuqRObaXu+tmlUvS3CBig/832T3UU9MKxifX9bAXvuVTcFGJUaYojxwp0RVjuXtg+VT7lJ1MxAHu/VnKbv3D83I/HJ6A17WhRt/mfgooB9u3uvAQW6qld1WyNzBi0OgpsxIgSy9k9HdPkEk9DFQOUbfumojVaAXcO2hrnLogKJ4vUMXbcbgoYYPdN0oWx+ipupowOJNVWjPo52DRaF8kJsoWjY3XVs4upc+y4mY/29oWdmHSN9YyXvISDI2xykcOxNc2NRShGpwghxD1xLF1Ps0ZkIYsdF2SrKxAmjXtoTeQWxMqZELc2AVfww+K+LsK8HrOKx5xjkLsGuEShlOpZC91bA1MmTAfFOcw8Bq4GcvYGZrUUOp9RlulW2S7NxiNxAn3T6EEOEmbJf5a4fKJ6aM3MWOQE7C7OsixLzUT876s2GmbwWElGK5LJyMJkdOJpIyZBn6j+FthbV/A6syytVZc7KCTk8vezul9J0RL6NBtdMbTURD9KujAv0LPToQrFnyiTQvN4ByMxzxWSp2Esh2cRHBBvG/ATPFlxlMTE5F7aKR31z9mqf1n7PjxyU7Ne/fQE8/DWp50cnjQ7AkVv3KPl57tt2XNIZEKbyNnvU3LJB5ScfLwS7kvgyGNwuZnKdJHW464W8rjIzndFNvxOy5b92pxemDFBpKdbyfzpSjpInwEIkPnxVO5pEyTq006O+QwtZ8PGPJoy0YNq4JZ27fU60yKjjwrD7k0w7QiL80Xy4l4t//hCWX4OA9TCdCjqL7AxuvSjfGA1D0AZ8GpGGQBPtqn74FYtK//HloH3nLb+TxrhS/OUnNtFI/sMgEoB3EBVoUkEJu3kmE+TdjDXpZ1q1fa+NJ98tXdZu5vlIMjq00MaEATIvTRdDnv8Z54ckcGhaKrXf9CSry6gD3FOVTfDTWx0O//UW5bv/9qrHU5jUrvI1xZYchmeNp7aNrXx4bVqnHZqNC536NWVO80q+M1YEM5afrlUTv97Wm59ptxU+eRi7TZb7v1VmVP4WNCJLY91r9tNlU9kB4dFbn/elt+8jWMMnjbYNZtCrEpVS/rwuTYwRvBI+orzv2Xv/9bLZfntOx4rzWl+d7Mtr+5zTidH1aZxdx/SMFj8meXbeBPj3pcdXmKqFSzE572WX48Gr6NuACr/xX4tq7fEVxAF4EDMJwFhWyQQ/3de1bLncGS1usJnMUi/tt8sF9eV5ZnRRJxsSdPiHPDv+mVZeLg3KWx8SwvPpXo9qLY9lb8Jg/oPf5PMuMQzjCa9aGsM3HrnrmUpMk0yo2oA+uZHt9vy1K7kCqIkuw9rGYS7CJs40iiMkla8ZGMwZe3ksP2A26aRhZOjbNxbgItkRs0A9M37EArevalF7YBZbulxQyNMPwxp//N/bdmAp6RV4AnnFK69JbKjZgAq6Luby/I6oo1WYQKeIBwYq9MRjTuAUPYbv2odN3k6sQPGDbNuKMMxK0awxKJRMQDDu814CfRfX22991MHp07GlB1Kqp04Mjy9H5OtHQcjpA1VYjDzI1NVBXdz9aajRcqkkbsBSIS96u7/Lss7iLnTwJ+cgtNNULZfdGPcfYiqtrY2rnj8vK9T5IIZjpvz8kbjmrsBOPA+vsOWx+Cf0wB7/3WnW4GXAb1e+nUMvIyO0sCffUjJ+yfWP11pcJq2HpMhiHJ3QYxW2Ov/GWFnrdsI4Scy64vzLGEvJR5PJhr3iZ3a/Ec2blI4Z7LIkjNUwLhNmmRSTDlyfQI48H5vS1k2w0WkAa6KfmKOVQkvTc8B9wdg3HvQ+9NhF/ncXEumdFT9fxpek7bNzQD0za8f0PJNrOGkAfbyv51fMItrfk3TuPT7r2GJOQ3QuFfNcpa8/XiaY/WeQ3+rkPsIRCzKzQB8vf9riPn3NVnpDGE5kPXpD1tm3X7Y58No3G1vi6zE+lAaOA7G/eu5yp3YBTUVU71pyOcXBTEsXI+1Fa7dpIH3T1TyV+dY7mmyKibG/d/Ak8VFtDTAgfecacosQyTHEzRY8vZOi8yfAIacXAr4Su+I+bKOVhljuy9g4KUR/Cf26Hpo3Ee3p1PAB44XWfqRYFSVhteGbSMepVxcEF7HkX/7tS29fekUxN0qbsS85xtCaFwu4n11kx0wSkPhIwr4ZHHHzefZImrnU0TbZPoE4E1x2YX913te9GmtBd7p42//g4LZr/V20IiGvf/fsdL58kA6454P437y1PqBtwVWUzfJ1AA4XyRff6lsNkTScLYYPX/BScG4HO/cms31b7+cblzhTPoL2AemkYNmxCwbeRyYaWiOYxHeA+JFl1bkDxKpZHs3IJcNULAXsLG+Zmu63j/tOCjoXKtu/OA6/Texy7U3ZHM9iQTXnoYvu8BpCLPy6WvIr5/p3StYKtfGzc3H4XGGp6TrH4N8TeLd0k4RRsjMAPSlDDtbXYv3pLn1nIJZdDvk27Bhb30Ju2hrsc+bBqbDuH95tmWWtf142OO5eX/3Jl0x/MOvizz9psi/XOiEqX5X6LSN0KofeZN7iJYeqKCtWO1c/7t0CmJIeMOZwYGX3LEX/ugNfilPOl4/C+WfjOjHf9iLvG8B7yteqirfo/IknoYfbsMXP8BAeQBNmIkBqCBuBaZREGN7Drxmvd/XufgE0138EvjTwFwY9/rTgwOv5x3uxT5CrUvyaK3aorHMnc9eMelnYgCGh2++m05BH8daz6KZQQVRCU7oqUMPVnlKanalcf8GAy8HWD+XHUg/vkPLzzCvaAQ8s/SdzdgrprYCUJcRKI2byMQAcYk1qncCNlm+dJ7VMCZPK+rHEXIurImquFK7H8q9L0ZU9dhvcWxyjxMZNZKhYX5j25ommRiAAxTPcLYKn8XxwzOmqLrBkfiIewK6XxcG0FaA24xc7ayNZBhmrsaEcfs7zbHy5ZX7XsFmP1xhYoU1UUtifGHsksHzENoxFE0KHzpRybKzqkvNte3ZgbgiyoO0rcAynCs97QTnO0y99hyztmIV9fs4NxoXXhkQeeQNfIFGRcb4baNoZGIAnlY4E/upC05Kho4q5cA7JWSf1880DfzJOU5M7s9vdv9hPFXcaKkNjenPGXa+m3AX7aHXtFkA5LiUBdCEyTQWQZVC3XZewfn634h6/qIrZ1ty9Sn1kyJ/Hd7TwPO7LLn2tPjsUkdfPFfJZJyiqF3v4bcBbBmspdI8vRtH53k2iYN6FkA08SVqQpFCLcTmxj+cX3lGI1vMxJjxlQvi1SWiEQwGf/+HlszDUfI4cMOZShZxoyVk7kAXxNMVSYFR1CS82OU4n3h8NKORmQFIiC9afG5uQVYsLBq30og4J1xrrirKqfDN7N1xgIMoXdUDlxfkj2c3Fp69k+8T/B1cG11XGDACWvzBxjjC2jCPSxPcuPfeU2hUL5DfZKjI5f0A9hTOjLks/Qxmx304KMuVUp5suAYuh4ttk6FMTty8Kb7HZyCNzEo+7/BHPHQp3Izn7HgrDtQeLmmZ1K5k7jQo9nRLPoaQswSLeZGPweE0N7phmi7zIYwDfHmjv8n6EuW5AnOU28/DXIIuDYY1OPEZhpuZTrl79afdAq88FwNQSj7m/D+EjfODGOzY6ybjZQhO/emu8DsCjjJqGGpmAI9xRiM0BM/3081wueB499Sc+cYXIPLqmis+atPEQb++C5NI9uracqY54NJdnYKTE6RnjIqrh920MWkjjoMjKm0aVGkVqZjaQcpBle6Tjz/dC/EzFiddMj8CN5UFOEp2QlSGqTScyUuAnPU5v+ieACYrKnVwkWHyzH/qp95VOm0SkKurSgxFKGUQSsr8JT2PmhECH7xmDQZnStymUxCRD48fr3dfz7spqc+OmeOabxC/2CGr8ljtS8deTCmiqlHCXCEdAc7E4cZWWbaoHelQtSLlmJsnNtM562YHfgZA9+cxBuTMeHMFjnMbY3jkI9APF6R34vWczNmNRjjm5mluQLdGYzkal8RBPlIW/M6R7MJOaNtOPAEHGK1kCRmjC2VtbGm0Tp2hLZ6AA/jfYU3bfxhb0bKdMfsxqNdAun5ej485nK3jb/ueguzFTw0wPFe9nBlmCXkwXstfJI2M5MkITYB1dnb8Zk0vf33J9Hv8OsaTjIdHD0aV2OiJFYcSLOoGPU+yujFAaXh4w1BZDWS1zErEefQc4o0N49TG1DFm4AN2UTZQFmOAkx6UfjwUj1d3e2KL2WLFMTdPi3z7m7VmYa6FIfT/r4vXUeeuAXijLetBrN+0hpUIxgAizRhZmAWzrRGgjhEFrfY4ME8AE90nDT2D+UAvp8jHIB8NsPdjUa/3yIA841GoGEAtlxGl5R6v4Ng1Hw1gP+2eP1ovlTXhigFIruvk4R8fKasNeSzOBcXJ1tO15gyCHEWmMiBAz4LXrDYMD8qP/bQCBuBToO3ylxGSDnO2drRAtuYMkTolAeqSOsWyw5f9vZ+UAgZgRvcDIxthqW/zexnyg6PIug2VEN8q9Cgl6LT292OIus4AJrNcWo43zzdxp+kYQAOh/SU0s05d/FZGvGa1SZdkeV0hMkIN0PU9OYiN5xtHbDXAkfv/PcTv7AFVcckBR+EH7LK+sdHP3DZU74wHhjfDb90I2kNZzpADHI6rRLweHZdlV2dDJdE3LviRbG7UrqEB2KBr5ZGfwHfdAmSlbI3QYpdqIEU2qovgCQSS0KCusLxfwmGyWxask580YNtkRxqANbrvL605UtZLMZIPjVd3FKG6KNnjl4FAXBp0O9TVEVsvvWCdrGlGpKkBiKB7Vemhsq0W44u++7OZIyTpT81EGKvyepOYVQRsM47YevGFD8tDcTiLZQAi6rr/yGNwR4twCK2XrxEdTfOEOIqIrBPaX6qZ1AXDdhzu6sWJvEXnPyyPReLzFcY2ANt0rxp+xS4NL8L3LK/ABs5wNk+Dj5vxelvf2SucstfD5w9jOX/F4SG9KMnvyRNJ1YwVlPFu3rq5eHFnUd1ZUOpStgg7lUa+A0cNA2lHqsblrFz1veYoYCBdLXcw1dJCC7fAXBq0BRbHv5typ0Fd/ZC25uvwQQCR4vqS1nf0rJVniSsptGwAEuIPAPWf2H4tesDn8RheyEGaB27BlAFeAkqopL2TlY3K/UrxcDlacFH7lOaV1+JKagAfT0TpkDPIDU180NXwbXp+yStqP2/b+r43tDzCrUWHi+SfqQzgkaMhBqd2XKa0XoLl7ivxM+jdDMV4npJnRLkFh4sBxyA+YY10rsJRI2AwlLnFFNgkqmlW9pfj3i10LmjhT9fUrW3Lym51c8XKsPEPlIP/7FSQpw+3T9jKXrNtRJ5Oo3ijDIeEd5vNtW/pxO6iKl2EXYfLsfHcA77nQLYp3G3j0Rcag6eZbVc7ASWBhUAadfFnIG8D8LUL9m72ciqbv96By35kbAdTvbj+FK/6PXf2D6TPZSmTC8jlB3q5WAM7J8xQxdJM21YzIV43jqXPgjIxr1BTaYSAwsFK47RjjapBWNlvoGraqdMEt68tlQ53gjcaZBVOqu3Eb9j3Sbm8C98HtWveGbIHq8TeA5y5sv4P3VLNnkN2eDoAAAAASUVORK5CYII=" alt="MoneyMap Logo">
             </div>
             <span>MoneyMap</span>
           </a>
           <p>
-            A local-first personal finance application published by <strong>WidgetTree</strong>. 100% user data
-            sovereignty.
+            MoneyMap is a personal finance application published by <strong>WidgetTree</strong>, with on-device
+            records and Google Drive backup and restore.
           </p>
           <div class="footer-contact">
             Contact: <a href="mailto:widgettree.dev@gmail.com">widgettree.dev@gmail.com</a>
@@ -1732,11 +1800,12 @@
   <script>
     const themeToggleBtn = document.getElementById('themeToggleBtn');
     const themeIcon = document.getElementById('themeIcon');
-    let currentTheme = localStorage.getItem('moneymap_theme') || 'dark';
+    let currentTheme = 'dark';
+    try { currentTheme = localStorage.getItem('moneymap_theme') || 'dark'; } catch (_) { /* Storage may be unavailable. */ }
 
     function applyTheme(theme) {
       document.documentElement.setAttribute('data-theme', theme);
-      localStorage.setItem('moneymap_theme', theme);
+      try { localStorage.setItem('moneymap_theme', theme); } catch (_) { /* Theme still works without storage. */ }
       currentTheme = theme;
 
       if (theme === 'light') {
@@ -1834,8 +1903,8 @@
         content.innerHTML = `
           <div class="app-card" style="padding: 14px; text-align: center;">
             <div style="width: 42px; height: 42px; background: rgba(16,185,129,0.15); color: var(--accent-emerald); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; font-size: 1.2rem;">✓</div>
-            <h6 style="font-size: 0.85rem; font-weight: 800; color: var(--text-main); margin-bottom: 4px;">Google Drive Connected</h6>
-            <p style="font-size: 0.7rem; color: var(--text-subtle); margin-bottom: 10px;">user.finance@gmail.com</p>
+            <h6 style="font-size: 0.85rem; font-weight: 800; color: var(--text-main); margin-bottom: 4px;">Sample Drive Connection</h6>
+            <p style="font-size: 0.7rem; color: var(--text-subtle); margin-bottom: 10px;">demo@example.com</p>
             <div style="font-size: 0.68rem; color: var(--text-muted); background: var(--bg-main); padding: 6px; border-radius: 8px;">
               Folder: MoneyMap • File: backup.mmbak
             </div>
