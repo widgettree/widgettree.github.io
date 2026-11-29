@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Privacy Policy - MoneyMap by WidgetTree</title>
-  <meta name="description" content="Privacy Policy for MoneyMap by WidgetTree. Learn how our local-first architecture protects your financial data with zero cloud servers.">
+  <title>Privacy Policy - moneys by WidgetTree</title>
+  <meta name="description" content="Privacy Policy for moneys by WidgetTree. Learn how our local-first architecture protects your financial data with zero cloud servers.">
   <meta name="author" content="WidgetTree">
-  
+
   <!-- Modern Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -399,19 +399,18 @@
 
     .footer-col h5 {
       font-family: var(--font-heading);
-      font-size: 0.95rem;
+      font-size: 1rem;
       font-weight: 800;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
       color: var(--text-main);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
     }
 
     .footer-links {
       list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+    }
+
+    .footer-links li {
+      margin-bottom: 12px;
     }
 
     .footer-links a {
@@ -426,73 +425,78 @@
 
     .footer-bottom {
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
+      gap: 20px;
       padding-top: 28px;
       border-top: 1px solid var(--border-color);
-      font-size: 0.85rem;
       color: var(--text-subtle);
+      font-size: 0.85rem;
       flex-wrap: wrap;
-      gap: 16px;
     }
 
     .footer-bottom-links {
       display: flex;
       gap: 24px;
+      flex-wrap: wrap;
     }
 
-    .footer-bottom-links a {
-      color: var(--text-subtle);
-      transition: color 0.2s;
-    }
-
-    .footer-bottom-links a:hover {
-      color: var(--primary);
-    }
-
+    /* -------------------------------------------------------------------------- */
+    /* Responsive                                                                 */
+    /* -------------------------------------------------------------------------- */
     @media (max-width: 768px) {
+      .container {
+        padding: 0 18px;
+      }
+
+      .header-inner {
+        height: 64px;
+      }
+
       .nav-menu {
         display: none;
       }
+
+      .policy-wrapper {
+        padding-top: 105px;
+        padding-bottom: 50px;
+      }
+
       .policy-title {
         font-size: 2.1rem;
       }
+
       .policy-body {
-        padding: 24px;
+        padding: 26px 20px;
+        border-radius: 20px;
       }
-      .footer-top {
-        flex-direction: column;
+
+      .policy-section h2 {
+        font-size: 1.4rem;
+      }
+
+      .footer-nav-groups {
         gap: 36px;
       }
-      .footer-nav-groups {
-        gap: 40px;
-        width: 100%;
-        justify-content: space-between;
-      }
+
       .footer-bottom {
         flex-direction: column;
-        gap: 14px;
-        text-align: center;
-      }
-      .footer-bottom-links {
-        justify-content: center;
+        align-items: flex-start;
       }
     }
   </style>
 </head>
-<body>
 
+<body>
   <!-- Header -->
   <header class="header">
     <div class="container">
       <div class="header-inner">
         <a href="../index.html" class="brand-logo">
           <div class="brand-mark">
-            <img src="../assets/images/logo.png" alt="MoneyMap Logo">
+            <img src="../assets/images/logo.png" alt="moneys Logo">
           </div>
-          <div>
-            <span>MoneyMap</span>
-          </div>
+          <span>moneys</span>
         </a>
 
         <nav>
@@ -500,77 +504,59 @@
             <li><a href="../index.html" class="nav-link">Home</a></li>
             <li><a href="../index.html#features" class="nav-link">Features</a></li>
             <li><a href="../index.html#demo" class="nav-link">Live Demo</a></li>
-            <li><a href="../index.html#architecture" class="nav-link">Privacy Architecture</a></li>
-            <li><a href="index.html" class="nav-link active" style="color: var(--primary);">Privacy Policy</a></li>
-            <li><a href="../terms/index.html" class="nav-link">Terms</a></li>
+            <li><a href="../index.html#architecture" class="nav-link">Architecture</a></li>
           </ul>
         </nav>
 
         <div class="nav-actions">
-          <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle theme">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" id="themeIcon">
-              <circle cx="12" cy="12" r="5"/>
-              <line x1="12" y1="1" x2="12" y2="3"/>
-              <line x1="12" y1="21" x2="12" y2="23"/>
-              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
-              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-              <line x1="1" y1="12" x2="3" y2="12"/>
-              <line x1="21" y1="12" x2="23" y2="12"/>
-              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
-              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
-            </svg>
+          <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle Theme">
+            <svg id="themeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
           </button>
           <a href="https://play.google.com/store/apps/details?id=com.widgettree.moneymap&pcampaignid=web_share" target="_blank" rel="noopener noreferrer" class="btn-primary">
-            <img src="../assets/images/playstore.png" alt="Google Play" style="width: 18px; height: 18px; object-fit: contain; display: block;">
-            <span>Google Play</span>
+            Get App
           </a>
         </div>
       </div>
     </div>
   </header>
 
-  <!-- Content -->
+  <!-- Main Content -->
   <main class="policy-wrapper">
     <div class="container">
       <div class="policy-card-container">
+
         <div class="policy-header">
           <h1 class="policy-title">Privacy Policy</h1>
           <div class="policy-meta">
-            <span><strong>Effective Date:</strong> September 1, 2026</span>
-            <span><strong>Publisher:</strong> WidgetTree</span>
-            <span><strong>Contact:</strong> <a href="mailto:widgettree.dev@gmail.com">widgettree.dev@gmail.com</a></span>
+            <span>Effective Date: September 1, 2026</span>
+            <span>Publisher: WidgetTree</span>
+          </div>
+        </div>
+
+        <div class="key-callout-box">
+          <div class="callout-icon">🔒</div>
+          <div>
+            <strong>Privacy First. Your Data Stays Yours.</strong>
+            <p>moneys is designed with a local-first architecture. Your financial information stays on your device, and we do not operate servers that collect or store your personal financial data.</p>
           </div>
         </div>
 
         <div class="policy-body">
-          <p>Welcome to <strong>MoneyMap</strong> (&ldquo;we,&rdquo; &ldquo;our,&rdquo; or &ldquo;us&rdquo;), published by <strong>WidgetTree</strong>. We are committed to protecting your privacy. This Privacy Policy explains how MoneyMap handles your information when you use our mobile application (the &ldquo;App&rdquo;).</p>
-          <p>MoneyMap is a local-first personal finance and wealth management application. Unlike traditional financial apps, we do not run proprietary servers or databases to store your financial information. All your data stays under your direct control, stored either locally on your device or in your personal Google Drive account.</p>
-
-          <div class="key-callout-box">
-            <div class="callout-icon">🔒</div>
-            <div>
-              <strong style="color: var(--accent-emerald); font-size: 1.05rem;">Zero Server Architecture</strong>
-              <p style="margin: 4px 0 0; font-size: 0.95rem;">We do not run cloud databases, user signup backends, or analytics trackers. Your data belongs exclusively to you.</p>
-            </div>
-          </div>
 
           <section class="policy-section">
-            <h2>1. Summary of Key Principles</h2>
-            <ul>
-              <li><strong>Local-First Storage:</strong> Your financial transaction records, accounts, goals, and portfolio details are stored locally on your device using encrypted/secure local storage.</li>
-              <li><strong>No Server Storage:</strong> We do not host any remote databases. There are no user signup screens, login credentials, or profiles stored on our servers.</li>
-              <li><strong>Google Drive Backups (User-Owned):</strong> Backups are uploaded directly from your device to your personal Google Drive space. We do not have access to these files outside of the permissions you grant directly to the App.</li>
-              <li><strong>On-Device SMS Parsing (Optional Feature):</strong> If you enable the transaction wallet feature, the App reads transactional SMS alerts from recognized Indian banks locally on your device. SMS content is never transmitted to us or any third-party servers, and only the extracted transaction details are retained &mdash; not the original message text.</li>
-            </ul>
+            <h2>1. Introduction</h2>
+            <p>Welcome to moneys ("the App"), published by WidgetTree ("we," "our," or "us"). We respect your privacy and are committed to protecting your personal information. This Privacy Policy explains how the App handles information when you use our services.</p>
           </section>
 
           <section class="policy-section">
-            <h2>2. Information We Access and How We Use It</h2>
-            <h3>A. SMS Permissions & Transaction Detection</h3>
+            <h2>2. Information We Handle</h2>
+            <p>moneys follows a local-first approach. Most of the information you enter into the App is stored locally on your device and is not transmitted to our servers.</p>
+
+            <h3>A. SMS Transaction Detection (Optional)</h3>
+            <p>If you enable SMS transaction detection, the App may access SMS messages on your device to identify financial transactions. This feature is optional and requires your explicit permission.</p>
             <ul>
-              <li><strong>Permissions Requested:</strong> The App requests read access to your SMS messages (<span class="code-pill">android.permission.READ_SMS</span> and <span class="code-pill">android.permission.RECEIVE_SMS</span>).</li>
-              <li><strong>Purpose:</strong> To automatically detect, parse, and catalog transaction alerts, bank account balances, and credit/debit notifications from Indian financial institutions, so you don't have to enter every transaction manually.</li>
-              <li><strong>Optional Feature:</strong> SMS-based transaction detection can be turned on or off at any time from Settings. If disabled, you can continue using MoneyMap by entering and managing transactions manually &mdash; the App remains fully functional without SMS access.</li>
+              <li><strong>Optional and permission-based:</strong> SMS access is requested only when you choose to enable this feature. The App does not access SMS messages unless you grant the required permission.</li>
+              <li><strong>Fully user-controlled:</strong> SMS transaction detection can be turned on or off at any time from Settings. If disabled, you can continue using moneys by entering and managing transactions manually &mdash; the App remains fully functional without SMS access.</li>
               <li><strong>User-controlled, on a per-user basis:</strong> This setting is controlled solely by you, the individual user, directly on your own device. It is not enabled by default without your action, cannot be turned on remotely by us or by anyone else, and your choice is specific to your device/account &mdash; it is never applied to or inherited by any other user.</li>
               <li><strong>How it works:</strong> The scanning process runs entirely on your device. No SMS content is ever uploaded, transmitted, or sent to our servers or any third party. The App uses a strict whitelist of known Indian bank sender IDs (e.g., SBI, HDFC, ICICI, Axis). Only transactional SMS messages matching these whitelisted sender patterns are parsed. Personal, OTP, promotional, or non-financial messages are ignored and are never read, stored, or processed by the App.</li>
               <li><strong>What is stored:</strong> Only the extracted transaction fields &mdash; amount, date, merchant/sender name, and category &mdash; are saved to the App's local database. The original raw SMS text is not retained once these fields have been extracted.</li>
@@ -586,7 +572,7 @@
             </ul>
             <p><strong>Purpose:</strong></p>
             <ul>
-              <li>To automatically create a folder named <em>MoneyMap</em> in the root of your Google Drive.</li>
+              <li>To automatically create a folder named <em>moneys</em> in the root of your Google Drive.</li>
               <li>To save your financial data as a compressed backup file (<span class="code-pill">backup.mmbak</span>), containing your accounts, transactions, categories, and goals in CSV format.</li>
               <li>To restore your data automatically on return visits or when installing the App on a new device.</li>
             </ul>
@@ -601,7 +587,7 @@
 
           <section class="policy-section">
             <h2>3. Data Storage and Security</h2>
-            <p>Because MoneyMap is designed as a local-first application, security is maintained through the following design:</p>
+            <p>Because moneys is designed as a local-first application, security is maintained through the following design:</p>
             <ul>
               <li><strong>Device Encryption:</strong> Your local financial records are stored using safe local database formats (Hive / Shared Preferences) protected by standard iOS/Android operating system sandboxing.</li>
               <li><strong>Cloud Encryption:</strong> Your backups are stored in your Google Drive, secured by Google's industry-standard cloud security and authentication protocols.</li>
@@ -612,7 +598,7 @@
           <section class="policy-section">
             <h2>4. Sharing of Information</h2>
             <p>We do not sell, rent, trade, or share your personal or financial information.</p>
-            <p>Because we do not collect or store your information on our own servers, your data is not intentionally shared with third parties, advertising networks, or other external services by MoneyMap. Your data resides on your physical device and, when you choose to use backup functionality, your personal Google Drive.</p>
+            <p>Because we do not collect or store your information on our own servers, your data is not intentionally shared with third parties, advertising networks, or other external services by moneys. Your data resides on your physical device and, when you choose to use backup functionality, your personal Google Drive.</p>
             <p><strong>SMS data specifically is never shared with, sold to, or transmitted to any third-party server.</strong> All SMS parsing and transaction detection happens locally on your device only.</p>
           </section>
 
@@ -644,9 +630,9 @@
         <div class="footer-brand">
           <a href="../index.html" class="brand-logo">
             <div class="brand-mark">
-              <img src="../assets/images/logo.png" alt="MoneyMap Logo">
+              <img src="../assets/images/logo.png" alt="moneys Logo">
             </div>
-            <span>MoneyMap</span>
+            <span>moneys</span>
           </a>
           <p>
             A local-first personal finance application published by <strong>WidgetTree</strong>. 100% user data
@@ -697,21 +683,32 @@
   <script>
     const themeToggleBtn = document.getElementById('themeToggleBtn');
     const themeIcon = document.getElementById('themeIcon');
-    let currentTheme = localStorage.getItem('moneymap_theme') || 'dark';
+    let currentTheme = localStorage.getItem('moneys_theme') || 'dark';
 
     function applyTheme(theme) {
       document.documentElement.setAttribute('data-theme', theme);
-      localStorage.setItem('moneymap_theme', theme);
+      localStorage.setItem('moneys_theme', theme);
       currentTheme = theme;
+
       if (theme === 'light') {
         themeIcon.innerHTML = `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>`;
       } else {
         themeIcon.innerHTML = `
-          <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          <circle cx="12" cy="12" r="5"/>
+          <line x1="12" y1="1" x2="12" y2="3"/>
+          <line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/>
+          <line x1="21" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
         `;
       }
     }
+
     applyTheme(currentTheme);
+
     themeToggleBtn.addEventListener('click', () => {
       applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
     });
