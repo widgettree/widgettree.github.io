@@ -101,9 +101,13 @@
     .brand img {
       width: 44px;
       height: 44px;
-      border-radius: 12px;
-      background: white;
-      object-fit: cover;
+      flex-shrink: 0;
+      display: block;
+      object-fit: contain;
+      padding: 0;
+      border-radius: 0;
+      background: transparent;
+      mix-blend-mode: multiply;
     }
 
     .brand small {
@@ -290,6 +294,19 @@
     .btn:hover {
       background: var(--w);
       color: var(--k);
+    }
+
+    .playstore {
+      display: inline-block;
+      width: 180px;
+      height: auto;
+      margin-top: 28px;
+      object-fit: contain;
+      transition: transform .2s ease;
+    }
+
+    .playstore:hover {
+      transform: scale(1.04);
     }
 
     /* Footer */
@@ -725,10 +742,15 @@
           Take control of your financial records with moneys.
         </p>
 
-        <a class="btn"
-           href="https://play.google.com/store/apps/details?id=com.widgettree.moneymap">
-          Get moneys on Google Play
-        </a>
+        <a
+            href="https://play.google.com/store/apps/details?id=com.widgettree.moneymap"
+            target="_blank"
+            rel="noopener noreferrer">
+            <img
+              class="playstore"
+              src="../assets/playstore.png"
+              alt="Get it on Google Play">
+          </a>
       </div>
     </section>
 
