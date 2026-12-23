@@ -1,108 +1,1208 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" type="image/png" href="/assets/favicon.png">
-<link rel="apple-touch-icon" href="/assets/favicon.png">
-<title>moneys by WidgetTree: your money passbook, kept on your phone</title>
-<meta name="description" content="moneys by WidgetTree tracks spending, accounts, investments and loans on your phone, with bank SMS entry and backup to your own Google Drive.">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap" rel="stylesheet">
-<style>
-:root{--o:#ea6506;--w:#fff;--k:#000}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--w);color:var(--k);font:400 1.05rem/1.6 Archivo,system-ui,sans-serif}
-.wrap{max-width:1180px;margin:auto;padding-inline:24px}
-a{color:inherit;text-underline-offset:4px}
-:focus-visible{outline:3px solid currentColor;outline-offset:3px}
-h1,h2{font-weight:900;font-stretch:115%;line-height:.98;letter-spacing:-.035em}
-h1{font-size:clamp(3rem,10vw,8.5rem)}
-h2{font-size:clamp(2.2rem,5vw,4rem)}
-h3{font-size:1.3rem;line-height:1.25;margin-bottom:8px}
-.top{background:var(--o)}
-header,nav,.brand,.act,footer .wrap{display:flex;align-items:center;flex-wrap:wrap;gap:12px 28px}
-header{justify-content:space-between;padding-block:20px}
-.brand{gap:10px;text-decoration:none;font-weight:900;font-size:1.35rem}
-.brand img{width:44px;height:44px;border-radius:12px;background:var(--w)}
-.brand small{font-size:.8rem;font-weight:400}
-nav a{text-decoration:none;font-weight:600;font-size:.95rem}
-nav a:hover{text-decoration:underline}
-.hero{padding-block:72px 104px}
-.hero .sub{dis:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:28px;margin-top:40px}
-.sub p{max-width:28em;font-size:1.25rem}
-.btn{dis:inline-block;background:var(--k);color:var(--w);padding:18px 32px;font-weight:600;text-decoration:none}
-section{padding-block:104px}
-.split{dis:grid;grid-template-columns:1fr 1.3fr;gap:56px;align-items:start}
-.split>h2{position:sticky;top:32px}
-.list>div{padding:28px 0;border-top:2px solid var(--k)}
-.list h3{font-size:clamp(1.6rem,3vw,2.3rem);font-weight:900}
-.cols{dis:grid;grid-template-columns:repeat(3,1fr);gap:40px}
-.cols article{border-top:4px solid var(--o);padding-top:20px}
-.cols p+p{margin-top:12px}
-.cols a{color:var(--o)}
-code{overflow-wrap:anywhere}
-details{border-top:2px solid var(--k);padding:22px 0}
-summary{cursor:pointer;font-weight:600;font-size:1.2rem}
-summary+p{margin-top:10px}
-.end{background:var(--o)}
-.end h2{margin-bottom:36px;max-width:11em}
-footer{background:var(--k);color:var(--w);padding-block:36px;font-size:.92rem}
-footer .wrap{justify-content:space-between}
-@media(max-width:820px){.split,.cols{grid-template-columns:1fr}.split{gap:32px}.split>h2{position:static}.hero{padding-block:36px 72px}section{padding-block:72px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-#privacy{background:var(--k);color:var(--w)}
-#privacy h2{margin-bottom:56px}
-#privacy h3{font-size:1.6rem;font-weight:900}
-.o{background:var(--o)}
-.k{background:var(--k);color:var(--w)}
-.giant p{font-size:clamp(3rem,11vw,9.5rem);font-weight:900;font-stretch:115%;line-height:1;letter-spacing:-.045em}
-.giant .small{font-size:1.4rem;font-stretch:100%;font-weight:400;letter-spacing:0;line-height:1.5;max-width:26em;margin-top:36px}
-.giant.k p:last-child{color:var(--o)}
-h2.xl{font-size:clamp(2.8rem,8vw,7rem);margin-bottom:48px}
-.list h3{overflow-wrap:break-word}
-.words{background:var(--k);color:var(--w);padding-block:56px}
-.words ul{list-style:none}
-.words li{dis:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px 40px;padding:36px 0;border-bottom:1px solid #2a2a2a}
-.words li:last-child{border:0}
-.words b{font-size:clamp(3.6rem,12vw,10rem);font-weight:900;font-stretch:115%;line-height:1;letter-spacing:-.045em}
-.words li:last-child b{color:var(--o)}
-.words span{max-width:14em;font-size:1.25rem;color:#bbb}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="icon" type="image/png" href="/assets/favicon.png">
+    <link rel="apple-touch-icon" href="/assets/favicon.png">
+
+    <title>
+        moneys by WidgetTree
+    </title>
+
+    <meta name="description"
+        content="moneys by WidgetTree tracks spending, accounts, investments and loans on your phone, with bank SMS entry and backup to your own Google Drive.">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap"
+        rel="stylesheet">
+
+    <style>
+
+        /* =========================================
+           1. ROOT & GLOBAL STYLES
+        ========================================= */
+
+        :root {
+            --orange: #ea6506;
+            --white: #ffffff;
+            --black: #000000;
+            --grey: #bbbbbb;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--white);
+            color: var(--black);
+            font: 400 1.05rem/1.6 Archivo, system-ui, sans-serif;
+        }
+
+        .wrap {
+            max-width: 1180px;
+            margin-inline: auto;
+            padding-inline: 24px;
+        }
+
+        a {
+            color: inherit;
+            text-underline-offset: 4px;
+        }
+
+        :focus-visible {
+            outline: 3px solid currentColor;
+            outline-offset: 3px;
+        }
+
+        h1,
+        h2 {
+            font-weight: 900;
+            font-stretch: 115%;
+            line-height: .98;
+            letter-spacing: -.035em;
+        }
+
+        h1 {
+            font-size: clamp(3rem, 10vw, 8.5rem);
+        }
+
+        h2 {
+            font-size: clamp(2.2rem, 5vw, 4rem);
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            line-height: 1.25;
+            margin-bottom: 8px;
+        }
+
+
+        /* =========================================
+           2. HEADER & NAVIGATION
+        ========================================= */
+
+        .top {
+            background: var(--orange);
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px 28px;
+            padding-block: 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+            text-decoration: none;
+            font-weight: 900;
+            font-size: 1.35rem;
+            min-width: 0;
+        }
+
+        .brand img {
+            display: block;
+            width: 44px;
+            height: 44px;
+            flex-shrink: 0;
+            object-fit: contain;
+            border-radius: 12px;
+            background: var(--white);
+        }
+
+        .brand span {
+            display: flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .brand small {
+            font-size: .8rem;
+            font-weight: 400;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px 28px;
+        }
+
+        nav a {
+            text-decoration: none;
+            font-weight: 600;
+            font-size: .95rem;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+
+        /* =========================================
+           3. HERO SECTION
+        ========================================= */
+
+        .hero {
+            padding-block: 72px 104px;
+        }
+
+        .hero .sub {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 28px;
+            margin-top: 40px;
+        }
+
+        .sub p {
+            max-width: 28em;
+            font-size: 1.25rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--black);
+            color: var(--white);
+            padding: 18px 32px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .playstore {
+            display: block;
+            width: 180px;
+            height: auto;
+        }
+
+
+        /* =========================================
+           4. GENERAL SECTION STYLES
+        ========================================= */
+
+        section {
+            padding-block: 104px;
+        }
+
+        .xl {
+            font-size: clamp(2.8rem, 8vw, 7rem);
+            margin-bottom: 48px;
+        }
+
+        .o {
+            background: var(--orange);
+        }
+
+        .k {
+            background: var(--black);
+            color: var(--white);
+        }
+
+
+        /* =========================================
+           5. STICKY FEATURES SECTION
+        ========================================= */
+
+        .split {
+            display: grid;
+            grid-template-columns: 1fr 1.3fr;
+            gap: 56px;
+            align-items: stretch;
+        }
+
+        /*
+           Sticky heading stays on the left.
+           It stops naturally at the end of
+           the features section.
+        */
+
+        .split > h2 {
+            position: sticky;
+            top: 32px;
+            align-self: start;
+        }
+
+        .list > div {
+            padding: 28px 0;
+            border-top: 2px solid var(--black);
+        }
+
+        .list h3 {
+            font-size: clamp(1.6rem, 3vw, 2.3rem);
+            font-weight: 900;
+            overflow-wrap: break-word;
+        }
+
+
+        /* =========================================
+           6. FEATURES LIST
+        ========================================= */
+
+        .list p {
+            max-width: 42em;
+        }
+
+        .list > div:first-child {
+            border-top: 2px solid var(--black);
+        }
+
+
+        /* =========================================
+           7. SPENDING / SAVE / INVEST SECTION
+        ========================================= */
+
+        .words {
+            background: var(--black);
+            color: var(--white);
+            padding-block: 56px;
+        }
+
+        .words ul {
+            list-style: none;
+        }
+
+        .words li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px 40px;
+            padding: 36px 0;
+            border-bottom: 1px solid #2a2a2a;
+        }
+
+        .words li:last-child {
+            border: 0;
+        }
+
+        .words b {
+            font-size: clamp(3.6rem, 12vw, 10rem);
+            font-weight: 900;
+            font-stretch: 115%;
+            line-height: 1;
+            letter-spacing: -.045em;
+        }
+
+        .words li:last-child b {
+            color: var(--orange);
+        }
+
+        .words span {
+            max-width: 14em;
+            font-size: 1.25rem;
+            color: var(--grey);
+        }
+
+
+        /* =========================================
+           8. THREE COLUMN LAYOUT
+        ========================================= */
+
+        .cols {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .cols article,
+        .cols > div {
+            border-top: 4px solid var(--orange);
+            padding-top: 20px;
+        }
+
+        .cols p + p {
+            margin-top: 12px;
+        }
+
+        .cols a {
+            color: var(--orange);
+        }
+
+
+        /* =========================================
+           9. PRIVACY SECTION
+        ========================================= */
+
+        #privacy {
+            background: var(--black);
+            color: var(--white);
+        }
+
+        #privacy h2 {
+            margin-bottom: 56px;
+        }
+
+        #privacy h3 {
+            font-size: 1.6rem;
+            font-weight: 900;
+        }
+
+
+        /* =========================================
+           10. GIANT TYPOGRAPHY SECTION
+        ========================================= */
+
+        .giant p {
+            font-size: clamp(3rem, 11vw, 9.5rem);
+            font-weight: 900;
+            font-stretch: 115%;
+            line-height: 1;
+            letter-spacing: -.045em;
+        }
+
+        .giant .small {
+            font-size: 1.4rem;
+            font-stretch: 100%;
+            font-weight: 400;
+            letter-spacing: 0;
+            line-height: 1.5;
+            max-width: 26em;
+            margin-top: 36px;
+        }
+
+        .giant.k p:last-child {
+            color: var(--orange);
+        }
+
+
+        /* =========================================
+           11. FAQ SECTION
+        ========================================= */
+
+        details {
+            border-top: 2px solid var(--black);
+            padding: 22px 0;
+        }
+
+        summary {
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+
+        summary + p {
+            margin-top: 10px;
+        }
+
+
+        /* =========================================
+           12. FINAL CALL TO ACTION
+        ========================================= */
+
+        .end {
+            background: var(--orange);
+        }
+
+        .end h2 {
+            margin-bottom: 36px;
+            max-width: 11em;
+        }
+
+
+        /* =========================================
+           13. FOOTER
+        ========================================= */
+
+        footer {
+            background: var(--black);
+            color: var(--white);
+            padding-block: 36px;
+            font-size: .92rem;
+        }
+
+        footer .wrap {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+
+        /* =========================================
+           14. TABLET RESPONSIVENESS
+        ========================================= */
+
+        @media (max-width: 820px) {
+
+            .split,
+            .cols {
+                grid-template-columns: 1fr;
+            }
+
+            .split {
+                gap: 32px;
+            }
+
+            /*
+               Disable sticky heading on smaller
+               screens for comfortable scrolling.
+            */
+
+            .split > h2 {
+                position: static;
+            }
+
+            .hero {
+                padding-block: 36px 72px;
+            }
+
+            section {
+                padding-block: 72px;
+            }
+
+        }
+
+
+        /* =========================================
+           15. MOBILE RESPONSIVENESS
+        ========================================= */
+
+        @media (max-width: 600px) {
+
+            .wrap {
+                padding-inline: 20px;
+            }
+
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 18px;
+            }
+
+            .brand {
+                font-size: 1.2rem;
+            }
+
+            .brand img {
+                width: 44px;
+                height: 44px;
+            }
+
+            nav {
+                width: 100%;
+                gap: 10px 18px;
+            }
+
+            nav a {
+                font-size: .85rem;
+            }
+
+            .hero {
+                padding-block: 48px 64px;
+            }
+
+            .hero .sub {
+                align-items: flex-start;
+                margin-top: 28px;
+            }
+
+            .sub p {
+                font-size: 1.1rem;
+            }
+
+            .words li {
+                align-items: flex-start;
+            }
+
+            .words span {
+                font-size: 1.05rem;
+            }
+
+            footer .wrap {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+        }
+
+
+        /* =========================================
+           16. ACCESSIBILITY
+        ========================================= */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            html {
+                scroll-behavior: auto;
+            }
+
+        }
+
+    </style>
+
 </head>
+
+
 <body>
-<div class="top">
-<header class="wrap"><a class="brand" href="index.html"><img src="assets/logo.png" onerror="this.onerror=null;this.src='https://play-lh.googleusercontent.com/iBUProIkvObJFFSJOQ0qJCgqVI_Wmqdx-Hkru2_6DDbINuyh9xvf_NQSxrEuKI09Ld5ZCVYE8C1df2uT2Ey1=w240-h240'" alt="moneys logo"><span>moneys <small>by WidgetTree</small></span></a><nav><a href="#features">Features</a><a href="#privacy">Your data</a><a href="privacy/index.html">Privacy Policy</a><a href="terms/index.html">Terms</a></nav></header>
-<div class="wrap hero">
-  <h1>Know where every rupee goes.</h1>
-  <div class="sub"><p>Spending, accounts, investments and loans, recorded on your phone and backed up to your own Google Drive.</p>
- <a href="https://play.google.com/store/apps/details?id=com.widgettree.moneymap"
-   target="_blank" rel="noopener noreferrer">
-  <img src="/assets/playstore.png"
-       alt="Get it on Google Play"
-       style="width:180px;height:auto;display:block;">
-</a>
-</div></div>
-<main>
-<section class="words"><div class="wrap"><ul><li><b>Spend.</b><span>From the morning chai to the monthly bills.</span></li><li><b>Save.</b><span>Set a goal and watch it grow closer.</span></li><li><b>Invest.</b><span>Mutual funds and stocks beside your bank balances.</span></li><li><b>Owe less.</b><span>Keep every loan and EMI in sight.</span></li></ul></div></section>
-<section id="features"><div class="wrap split"><h2>Everything you earn, spend, own and owe</h2><div class="list"><div><h3>Bank SMS, logged for you</h3><p>Alerts from banks such as SBI, HDFC, ICICI and Axis become income and expense entries. Turn it off any time and add entries by hand.</p></div><div><h3>Accounts and cards</h3><p>Bank accounts, cash and credit cards together.</p></div><div><h3>Investments and loans</h3><p>Mutual funds, stocks and other investments beside what you owe.</p></div><div><h3>Live market data</h3><p>Updated mutual fund NAVs and stock prices show what your portfolio is worth.</p></div><div><h3>Budgets and goals</h3><p>Set spending limits, follow savings goals and see where each month went.</p></div></div></div></section>
-<section><div class="wrap"><h2 class="xl">Start in four steps.</h2><div class="list steps"><div><h3>1. Install and open</h3><p>No moneys account to create. Add your bank accounts, cash and cards.</p></div><div><h3>2. Choose how to track</h3><p>Allow SMS tracking for automatic entries, or type them in yourself.</p></div><div><h3>3. Add what you own and owe</h3><p>Enter investments and loans to see the wider picture.</p></div><div><h3>4. Back it up</h3><p>Connect your own Google Drive so a new phone can restore your records.</p></div></div></div></section>
-<section id="privacy"><div class="wrap"><h2>Your data stays with you.</h2><div class="cols"><div><h3>Stored on your phone</h3><p>Your records live on your device. WidgetTree runs no server to hold them.</p></div><div><h3>Backed up to your Drive</h3><p>Keep a copy in your own Google Drive and restore it on a new phone.</p></div><div><h3>No ads, no tracking</h3><p>No ad trackers, no third-party analytics and no selling of data.</p></div></div></div></section>
-<section class="o"><div class="wrap"><h2 class="xl">Made for real life.</h2><div class="list"><div><h3>Salaried</h3><p>Watch the salary arrive, the EMIs leave and what is left for the month.</p></div><div><h3>Freelancers</h3><p>Keep uneven income and work expenses easy to find with tags.</p></div><div><h3>Investors</h3><p>See funds and stocks next to your bank balances and loans.</p></div></div></div></section>
-<section class="giant k"><div class="wrap"><p>No ads.</p><p>No tracking.</p><p>No data selling.</p></div></section>
-<section><div class="wrap split"><h2>Common questions</h2><div>
-  <details><summary>Does it work offline?</summary><p>Yes, you can view and manage saved records. Google sign-in, Drive backup and market prices need internet.</p></details>
-  <details><summary>Do I have to allow SMS access?</summary><p>No. You can add every entry by hand.</p></details>
-  <details><summary>How do I move to a new phone?</summary><p>Back up to your Google Drive, then connect the same account on the new phone and restore.</p></details>
-  <details><summary>Are there ads?</summary><p>No. moneys shows no ads and does not sell your data.</p></details>
-<details><summary>Which investments can I track?</summary><p>Mutual funds, stocks and other investments.</p></details><details><summary>Can I track loans and credit cards?</summary><p>Yes. Both sit alongside your bank accounts and cash.</p></details><details><summary>Who makes moneys?</summary><p>WidgetTree. Write to widgettree.dev@gmail.com.</p></details></div></div></section>
-<section class="end"><div class="wrap"><h2>Your money, written down and yours.</h2><a href="https://play.google.com/store/apps/details?id=com.widgettree.moneymap"
-   target="_blank" rel="noopener noreferrer">
-  <img src="/assets/playstore.png"
-       alt="Get it on Google Play"
-       style="width:180px;height:auto;display:block;">
-</a></div></section>
-</main>
-<footer><div class="wrap"><span>© 2026 WidgetTree. All rights reserved.</span><nav><a href="privacy/index.html">Privacy Policy</a><a href="terms/index.html">Terms of Service</a><a href="mailto:widgettree.dev@gmail.com">widgettree.dev@gmail.com</a></nav></div></footer>
+
+    <!-- =====================================
+         HEADER & HERO
+    ====================================== -->
+
+    <div class="top">
+
+        <header class="wrap">
+
+            <a class="brand" href="index.html">
+
+                <img
+                    src="/assets/logo.png"
+                    onerror="this.onerror=null;this.src='https://play-lh.googleusercontent.com/iBUProIkvObJFFSJOQ0qJCgqVI_Wmqdx-Hkru2_6DDbINuyh9xvf_NQSxrEuKI09Ld5ZCVYE8C1df2uT2Ey1=w240-h240'"
+                    alt="moneys logo">
+
+                <span>
+                    moneys
+                    <small>by WidgetTree</small>
+                </span>
+
+            </a>
+
+
+            <nav>
+
+                <a href="#features">Features</a>
+
+                <a href="#privacy">Your data</a>
+
+                <a href="privacy/index.html">Privacy Policy</a>
+
+                <a href="terms/index.html">Terms</a>
+
+            </nav>
+
+        </header>
+
+
+        <div class="wrap hero">
+
+            <h1>
+                Know where every rupee goes.
+            </h1>
+
+
+            <div class="sub">
+
+                <p>
+                    Spending, accounts, investments and loans,
+                    recorded on your phone and backed up to
+                    your own Google Drive.
+                </p>
+
+
+                <a
+                    href="https://play.google.com/store/apps/details?id=com.widgettree.moneymap"
+                    target="_blank"
+                    rel="noopener noreferrer">
+
+                    <img
+                        class="playstore"
+                        src="/assets/playstore.png"
+                        alt="Get it on Google Play">
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <main>
+
+
+        <!-- =====================================
+             SPEND / SAVE / INVEST
+        ====================================== -->
+
+        <section class="words">
+
+            <div class="wrap">
+
+                <ul>
+
+                    <li>
+                        <b>Spend.</b>
+
+                        <span>
+                            From the morning chai to the monthly bills.
+                        </span>
+                    </li>
+
+
+                    <li>
+                        <b>Save.</b>
+
+                        <span>
+                            Set a goal and watch it grow closer.
+                        </span>
+                    </li>
+
+
+                    <li>
+                        <b>Invest.</b>
+
+                        <span>
+                            Mutual funds and stocks beside your bank balances.
+                        </span>
+                    </li>
+
+
+                    <li>
+                        <b>Owe less.</b>
+
+                        <span>
+                            Keep every loan and EMI in sight.
+                        </span>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             FEATURES SECTION
+             Sticky heading on left
+             Scrolling content on right
+        ====================================== -->
+
+        <section id="features">
+
+            <div class="wrap split">
+
+                <h2>
+                    Everything you earn, spend,
+                    own and owe
+                </h2>
+
+
+                <div class="list">
+
+
+                    <div>
+
+                        <h3>
+                            Bank SMS, logged for you
+                        </h3>
+
+                        <p>
+                            Alerts from banks such as SBI, HDFC,
+                            ICICI and Axis become income and
+                            expense entries. Turn it off any time
+                            and add entries by hand.
+                        </p>
+
+                    </div>
+
+
+                    <div>
+
+                        <h3>
+                            Accounts and cards
+                        </h3>
+
+                        <p>
+                            Bank accounts, cash and credit cards
+                            together.
+                        </p>
+
+                    </div>
+
+
+                    <div>
+
+                        <h3>
+                            Investments and loans
+                        </h3>
+
+                        <p>
+                            Mutual funds, stocks and other
+                            investments beside what you owe.
+                        </p>
+
+                    </div>
+
+
+                    <div>
+
+                        <h3>
+                            Live market data
+                        </h3>
+
+                        <p>
+                            Updated mutual fund NAVs and stock
+                            prices show what your portfolio is worth.
+                        </p>
+
+                    </div>
+
+
+                    <div>
+
+                        <h3>
+                            Budgets and goals
+                        </h3>
+
+                        <p>
+                            Set spending limits, follow savings
+                            goals and see where each month went.
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             GETTING STARTED
+        ====================================== -->
+
+        <section>
+
+            <div class="wrap">
+
+                <h2 class="xl">
+                    Start in four steps.
+                </h2>
+
+
+                <div class="list steps">
+
+
+                    <div>
+
+                        <h3>
+                            1. Install and open
+                        </h3>
+
+                        <p>
+                            No moneys account to create.
+                            Add your bank accounts, cash and cards.
+                        </p>
+
+                    </div>
+
+
+                    <div>
+
+                        <h3>
+                            2. Choose how to track
+                        </h3>
+
+                        <p>
+                            Allow SMS tracking for automatic entries,
+                            or type them in yourself.
+                        </p>
+
+                    </div>
+
+
+                    <div>
+
+                        <h3>
+                            3. Add what you own and owe
+                        </h3>
+
+                        <p>
+                            Enter investments and loans to see
+                            the wider picture.
+                        </p>
+
+                    </div>
+
+
+                    <div>
+
+                        <h3>
+                            4. Back it up
+                        </h3>
+
+                        <p>
+                            Connect your own Google Drive so a new
+                            phone can restore your records.
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             PRIVACY SECTION
+        ====================================== -->
+
+        <section id="privacy">
+
+            <div class="wrap">
+
+                <h2>
+                    Your data stays with you.
+                </h2>
+
+
+                <div class="cols">
+
+
+                    <div>
+
+                        <h3>
+                            Stored on your phone
+                        </h3>
+
+                        <p>
+                            Your records live on your device.
+                            WidgetTree runs no server to hold them.
+                        </p>
+
+                    </div>
+
+
+                    <div>
+
+                        <h3>
+                            Backed up to your Drive
+                        </h3>
+
+                        <p>
+                            Keep a copy in your own Google Drive
+                            and restore it on a new phone.
+                        </p>
+
+                    </div>
+
+
+                    <div>
+
+                        <h3>
+                            No ads, no tracking
+                        </h3>
+
+                        <p>
+                            No ad trackers, no third-party analytics
+                            and no selling of data.
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             MADE FOR REAL LIFE
+        ====================================== -->
+
+        <section class="o">
+
+            <div class="wrap">
+
+                <h2 class="xl">
+                    Made for real life.
+                </h2>
+
+
+                <div class="list">
+
+
+                    <div>
+
+                        <h3>
+                            Salaried
+                        </h3>
+
+                        <p>
+                            Watch the salary arrive, the EMIs leave
+                            and what is left for the month.
+                        </p>
+
+                    </div>
+
+
+                    <div>
+
+                        <h3>
+                            Freelancers
+                        </h3>
+
+                        <p>
+                            Keep uneven income and work expenses
+                            easy to find with tags.
+                        </p>
+
+                    </div>
+
+
+                    <div>
+
+                        <h3>
+                            Investors
+                        </h3>
+
+                        <p>
+                            See funds and stocks next to your
+                            bank balances and loans.
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             BRAND STATEMENT
+        ====================================== -->
+
+        <section class="giant k">
+
+            <div class="wrap">
+
+                <p>No ads.</p>
+
+                <p>No tracking.</p>
+
+                <p>No data selling.</p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             FAQ SECTION
+        ====================================== -->
+
+        <section>
+
+            <div class="wrap split">
+
+                <h2>
+                    Common questions
+                </h2>
+
+
+                <div>
+
+
+                    <details>
+
+                        <summary>
+                            Does it work offline?
+                        </summary>
+
+                        <p>
+                            Yes, you can view and manage saved records.
+                            Google sign-in, Drive backup and market
+                            prices need internet.
+                        </p>
+
+                    </details>
+
+
+                    <details>
+
+                        <summary>
+                            Do I have to allow SMS access?
+                        </summary>
+
+                        <p>
+                            No. You can add every entry by hand.
+                        </p>
+
+                    </details>
+
+
+                    <details>
+
+                        <summary>
+                            How do I move to a new phone?
+                        </summary>
+
+                        <p>
+                            Back up to your Google Drive, then connect
+                            the same account on the new phone and restore.
+                        </p>
+
+                    </details>
+
+
+                    <details>
+
+                        <summary>
+                            Are there ads?
+                        </summary>
+
+                        <p>
+                            No. moneys shows no ads and does not sell
+                            your data.
+                        </p>
+
+                    </details>
+
+
+                    <details>
+
+                        <summary>
+                            Which investments can I track?
+                        </summary>
+
+                        <p>
+                            Mutual funds, stocks and other investments.
+                        </p>
+
+                    </details>
+
+
+                    <details>
+
+                        <summary>
+                            Can I track loans and credit cards?
+                        </summary>
+
+                        <p>
+                            Yes. Both sit alongside your bank accounts
+                            and cash.
+                        </p>
+
+                    </details>
+
+
+                    <details>
+
+                        <summary>
+                            Who makes moneys?
+                        </summary>
+
+                        <p>
+                            WidgetTree. Write to
+                            widgettree.dev@gmail.com.
+                        </p>
+
+                    </details>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             FINAL DOWNLOAD SECTION
+        ====================================== -->
+
+        <section class="end">
+
+            <div class="wrap">
+
+                <h2>
+                    Your money, written down and yours.
+                </h2>
+
+
+                <a
+                    href="https://play.google.com/store/apps/details?id=com.widgettree.moneymap"
+                    target="_blank"
+                    rel="noopener noreferrer">
+
+                    <img
+                        class="playstore"
+                        src="/assets/playstore.png"
+                        alt="Get it on Google Play">
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- =====================================
+         FOOTER
+    ====================================== -->
+
+    <footer>
+
+        <div class="wrap">
+
+            <span>
+                © 2026 WidgetTree. All rights reserved.
+            </span>
+
+
+            <nav>
+
+                <a href="privacy/index.html">
+                    Privacy Policy
+                </a>
+
+                <a href="terms/index.html">
+                    Terms of Service
+                </a>
+
+                <a href="mailto:widgettree.dev@gmail.com">
+                    widgettree.dev@gmail.com
+                </a>
+
+            </nav>
+
+        </div>
+
+    </footer>
+
+
 </body>
+
 </html>
