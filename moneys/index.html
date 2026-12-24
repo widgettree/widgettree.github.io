@@ -21,6 +21,8 @@
     <meta name="description"
         content="moneys by WidgetTree tracks spending, accounts, investments and loans on your phone, with bank SMS entry and backup to your own Google Drive.">
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap"
         rel="stylesheet">
 
@@ -104,7 +106,7 @@
             align-items: center;
             justify-content: space-between;
             flex-wrap: wrap;
-            gap: 16px 28px;
+            gap: 12px 28px;
             padding-block: 20px;
         }
 
@@ -113,10 +115,13 @@
             align-items: center;
             gap: 10px;
             flex-shrink: 0;
+            min-width: 0;
+            max-width: 100%;
             text-decoration: none;
             font-weight: 900;
             font-size: 1.35rem;
-            min-width: 0;
+            line-height: 1.2;
+            white-space: nowrap;
         }
 
         .brand img {
@@ -125,16 +130,18 @@
             height: 44px;
             flex-shrink: 0;
             object-fit: contain;
+            padding: 0;
             border-radius: 0;
             background: transparent;
             mix-blend-mode: multiply;
         }
 
         .brand span {
-            display: flex;
+            display: inline-flex;
             align-items: baseline;
             flex-wrap: wrap;
             gap: 6px;
+            white-space: normal;
         }
 
         .brand small {
@@ -504,7 +511,7 @@
             header {
                 flex-direction: column;
                 align-items: flex-start;
-                gap: 18px;
+                gap: 16px;
             }
 
             .brand {
@@ -518,11 +525,11 @@
 
             nav {
                 width: 100%;
-                gap: 10px 18px;
+                gap: 10px 20px;
             }
 
             nav a {
-                font-size: .85rem;
+                font-size: .9rem;
             }
 
             .hero {
@@ -593,10 +600,7 @@
                     onerror="this.onerror=null;this.src='https://play-lh.googleusercontent.com/iBUProIkvObJFFSJOQ0qJCgqVI_Wmqdx-Hkru2_6DDbINuyh9xvf_NQSxrEuKI09Ld5ZCVYE8C1df2uT2Ey1=w240-h240'"
                     alt="moneys logo">
 
-                <span>
-                    moneys
-                    <small>by WidgetTree</small>
-                </span>
+                <span>moneys <small>by WidgetTree</small></span>
 
             </a>
 

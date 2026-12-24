@@ -101,19 +101,25 @@
     }
 
     .brand {
+      display: flex;
+      align-items: center;
       gap: 10px;
       flex-shrink: 0;
       min-width: 0;
+      max-width: 100%;
       text-decoration: none;
       font-weight: 900;
       font-size: 1.35rem;
+      line-height: 1.2;
+      white-space: nowrap;
     }
 
     .brand span {
-      display: flex;
+      display: inline-flex;
       align-items: baseline;
       flex-wrap: wrap;
       gap: 6px;
+      white-space: normal;
     }
 
     .brand img {
