@@ -8,6 +8,12 @@
 
     <link rel="icon" type="image/png" href="/assets/favicon.png">
     <link rel="apple-touch-icon" href="/assets/favicon.png">
+    <link rel="canonical" href="https://widgettree.online/">
+    <script>
+        if (location.protocol !== 'file:' && location.pathname.endsWith('/index.html')) {
+            history.replaceState(null, '', location.pathname.slice(0, -10) + location.search + location.hash);
+        }
+    </script>
 
     <title>
         moneys by WidgetTree
@@ -122,8 +128,9 @@
             height: 44px;
             flex-shrink: 0;
             object-fit: contain;
-            border-radius: 12px;
-            background: var(--white);
+            border-radius: 0;
+            background: transparent;
+            mix-blend-mode: multiply;
         }
 
         .brand span {
@@ -167,15 +174,17 @@
         .hero .sub {
             display: flex;
             justify-content: space-between;
-            align-items: flex-end;
+            align-items: center;
             flex-wrap: wrap;
-            gap: 28px;
+            gap: 28px 40px;
             margin-top: 40px;
         }
 
         .sub p {
+            flex: 1 1 320px;
             max-width: 28em;
             font-size: 1.25rem;
+            line-height: 1.5;
         }
 
         .btn {
@@ -187,9 +196,22 @@
             text-decoration: none;
         }
 
+        .playstore-link {
+            display: inline-block;
+            flex-shrink: 0;
+            line-height: 0;
+            border-radius: 10px;
+            transition: transform .2s ease;
+        }
+
+        .playstore-link:hover {
+            transform: scale(1.03);
+        }
+
         .playstore {
             display: block;
-            width: 180px;
+            width: 200px;
+            max-width: 100%;
             height: auto;
         }
 
@@ -511,12 +533,19 @@
             }
 
             .hero .sub {
+                flex-direction: column;
                 align-items: flex-start;
+                gap: 24px;
                 margin-top: 28px;
             }
 
             .sub p {
+                flex: none;
                 font-size: 1.1rem;
+            }
+
+            .playstore {
+                width: 180px;
             }
 
             .words li {
@@ -562,7 +591,7 @@
 
         <header class="wrap">
 
-            <a class="brand" href="index.html">
+            <a class="brand" href="/">
 
                 <img
                     src="/assets/logo.png"
@@ -583,9 +612,9 @@
 
                 <a href="#privacy">Your data</a>
 
-                <a href="privacy/index.html">Privacy Policy</a>
+                <a href="/privacy/">Privacy Policy</a>
 
-                <a href="terms/index.html">Terms</a>
+                <a href="/terms/">Terms</a>
 
             </nav>
 
@@ -609,6 +638,7 @@
 
 
                 <a
+                    class="playstore-link"
                     href="https://play.google.com/store/apps/details?id=com.widgettree.moneymap"
                     target="_blank"
                     rel="noopener noreferrer">
@@ -616,6 +646,8 @@
                     <img
                         class="playstore"
                         src="/assets/playstore.png"
+                        width="200"
+                        height="59"
                         alt="Get it on Google Play">
 
                 </a>
@@ -1149,6 +1181,7 @@
 
 
                 <a
+                    class="playstore-link"
                     href="https://play.google.com/store/apps/details?id=com.widgettree.moneymap"
                     target="_blank"
                     rel="noopener noreferrer">
@@ -1156,6 +1189,8 @@
                     <img
                         class="playstore"
                         src="/assets/playstore.png"
+                        width="200"
+                        height="59"
                         alt="Get it on Google Play">
 
                 </a>
@@ -1184,11 +1219,11 @@
 
             <nav>
 
-                <a href="privacy/index.html">
+                <a href="/privacy/">
                     Privacy Policy
                 </a>
 
-                <a href="terms/index.html">
+                <a href="/terms/">
                     Terms of Service
                 </a>
 
