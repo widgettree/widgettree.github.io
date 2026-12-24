@@ -1,0 +1,1909 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="canonical" href="https://widgettree.online/">
+    <link rel="icon" type="image/png" href="assets/logo.png">
+    <link rel="apple-touch-icon" href="assets/logo.png">
+    <script>
+        if (location.protocol !== 'file:' && location.pathname.endsWith('/index.html')) {
+            history.replaceState(null, '', location.pathname.slice(0, -10) + location.search + location.hash);
+        }
+    </script>
+
+    <title>WidgetTree — Smart Software Ecosystem</title>
+    <meta name="description"
+        content="WidgetTree builds fast, focused Android applications crafted for speed, clarity and effortless everyday and professional workflows.">
+    <meta name="author" content="WidgetTree">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* =========================================================
+           1. DESIGN TOKENS — Editorial Dark Studio System
+        ========================================================= */
+        :root {
+            --bg: #080808;
+            --bg-elev: #111111;
+            --bg-row: #0D0D0D;
+            --ink: #F5F5F2;
+            --muted: #9E9E98;
+            --subtle: #666660;
+            --line: #222220;
+            --line-strong: #363632;
+
+            /* WidgetTree primary brand green (sampled from assets/logo.png) */
+            --wt: #65A611;
+
+            /* Dedicated authentic product colors */
+            --c-moneys: #EA6506;
+            --c-moneys-ink: #000000;
+            --c-gmap: #1FC463;
+            --c-gmap-ink: #000000;
+            --c-gscanner: #25C4A4;
+            --c-gscanner-ink: #1E2939;
+            --c-bulk: #25D366;
+            --c-bulk-ink: #0A423B;
+
+            --font-display: 'Archivo', system-ui, -apple-system, sans-serif;
+            --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+            --ease: cubic-bezier(0.16, 1, 0.3, 1);
+            --max: 1320px;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background: var(--bg);
+            color: var(--ink);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--ink);
+            font: 400 1.05rem/1.6 var(--font-display);
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--ink);
+            outline-offset: 4px;
+        }
+
+        .wrap {
+            width: 100%;
+            max-width: var(--max);
+            margin-inline: auto;
+            padding-inline: 28px;
+        }
+
+        .mono {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        h1, h2, h3 {
+            font-weight: 900;
+            font-stretch: 115%;
+            letter-spacing: -0.04em;
+            line-height: 0.94;
+        }
+
+        /* =========================================================
+           2. SCROLL PROGRESS BAR
+        ========================================================= */
+        .progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 2px;
+            width: 100%;
+            background: transparent;
+            z-index: 950;
+            pointer-events: none;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: var(--ink);
+            transform-origin: left center;
+            transition: width 0.08s linear;
+        }
+
+        /* =========================================================
+           3. CINEMATIC INTRO CURTAIN
+        ========================================================= */
+        .intro {
+            position: fixed;
+            inset: 0;
+            z-index: 1200;
+            background: #050505;
+            color: var(--ink);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+            padding: 32px;
+            transform: translateY(0);
+            transition: transform 0.9s var(--ease), visibility 0.9s;
+        }
+
+        .intro.done {
+            transform: translateY(-100%);
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .intro-mark {
+            width: 88px;
+            height: 88px;
+            display: block;
+            object-fit: contain;
+            border-radius: 14px;
+            opacity: 0;
+            transform: scale(0.76);
+            animation: introZoom 0.9s var(--ease) 0.1s forwards;
+        }
+
+        .intro-word {
+            font-size: clamp(2.4rem, 7vw, 5.2rem);
+            font-weight: 900;
+            font-stretch: 115%;
+            letter-spacing: -0.045em;
+            line-height: 1;
+            overflow: hidden;
+        }
+
+        .intro-word span {
+            display: inline-block;
+            transform: translateY(105%);
+            animation: introRise 0.75s var(--ease) 0.25s forwards;
+        }
+
+        .intro-tag {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--muted);
+            opacity: 0;
+            transform: translateY(12px);
+            animation: introFade 0.65s var(--ease) 0.6s forwards;
+            text-align: center;
+        }
+
+        .intro-skip {
+            position: absolute;
+            bottom: 28px;
+            right: 28px;
+            background: none;
+            border: 1px solid var(--line-strong);
+            color: var(--muted);
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 8px 14px;
+            cursor: pointer;
+            transition: color 0.2s, border-color 0.2s;
+        }
+
+        .intro-skip:hover {
+            color: var(--ink);
+            border-color: var(--ink);
+        }
+
+        @keyframes introZoom {
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes introRise {
+            to { transform: translateY(0); }
+        }
+
+        @keyframes introFade {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* =========================================================
+           4. HEADER
+        ========================================================= */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 900;
+            background: var(--bg);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            height: 68px;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 11px;
+            font-weight: 900;
+            font-stretch: 112%;
+            font-size: 1.15rem;
+            letter-spacing: -0.025em;
+            flex-shrink: 0;
+        }
+
+        .brand img {
+            width: 32px;
+            height: 32px;
+            display: block;
+            object-fit: contain;
+            border-radius: 6px;
+        }
+
+        .top-nav {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            flex-wrap: wrap;
+        }
+
+        .top-nav a {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--muted);
+            transition: color 0.2s;
+            text-underline-offset: 6px;
+        }
+
+        .top-nav a:hover {
+            color: var(--ink);
+            text-decoration: underline;
+        }
+
+        .top-nav .nav-mail {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            color: var(--ink);
+            border-bottom: 1px solid var(--line-strong);
+            padding-bottom: 2px;
+        }
+
+        .top-nav .nav-mail:hover {
+            border-color: var(--ink);
+            text-decoration: none;
+        }
+
+        /* =========================================================
+           5. HERO — BRAND INTRODUCTION
+        ========================================================= */
+        .hero {
+            padding-block: 96px 104px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .hero-zoom {
+            transform-origin: left center;
+            will-change: transform;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.8rem, 11vw, 10.4rem);
+            letter-spacing: -0.048em;
+            line-height: 0.92;
+        }
+
+        .hero h1 .wt-line {
+            color: var(--wt);
+        }
+
+        .hero-foot {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 48px;
+            align-items: end;
+            margin-top: 64px;
+            padding-top: 32px;
+            border-top: 1px solid var(--line);
+        }
+
+        .hero-copy {
+            font-size: clamp(1.12rem, 1.8vw, 1.38rem);
+            line-height: 1.5;
+            color: var(--ink);
+            max-width: 34em;
+        }
+
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 28px;
+            flex-wrap: wrap;
+        }
+
+        .cta-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 0.95rem;
+            padding: 14px 24px;
+            background: var(--wt);
+            color: #080808;
+            border: 1px solid var(--wt);
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .cta-link:hover {
+            background: transparent;
+            color: var(--wt);
+        }
+
+        .hero-range {
+            color: var(--muted);
+        }
+
+        /* =========================================================
+           6. OUR ECOSYSTEM — 01 TO 04 SEQUENTIAL INDEX
+        ========================================================= */
+        .ecosystem {
+            padding-block: 112px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .sec-head {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 24px;
+            flex-wrap: wrap;
+            margin-bottom: 56px;
+        }
+
+        .sec-head h2 {
+            font-size: clamp(2.4rem, 6vw, 5.2rem);
+        }
+
+        .sec-head p {
+            color: var(--muted);
+            max-width: 28em;
+            font-size: 1rem;
+        }
+
+        .eco-list {
+            border-top: 1px solid var(--line-strong);
+        }
+
+        .eco-row {
+            position: relative;
+            display: grid;
+            grid-template-columns: 76px minmax(0, 1.3fr) minmax(0, 1fr) auto;
+            gap: 24px 36px;
+            align-items: center;
+            padding: 36px 0;
+            border-bottom: 1px solid var(--line);
+            transition: padding-left 0.35s var(--ease), background-color 0.35s var(--ease);
+        }
+
+        .eco-row::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--accent, var(--ink));
+            transform: scaleY(0);
+            transform-origin: bottom;
+            transition: transform 0.35s var(--ease);
+        }
+
+        .eco-row:hover {
+            padding-left: 20px;
+            background: var(--bg-row);
+        }
+
+        .eco-row:hover::before {
+            transform: scaleY(1);
+        }
+
+        .eco-logo-tile {
+            width: 56px;
+            height: 56px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .eco-logo-tile.moneys-tile {
+            background: var(--c-moneys);
+            padding: 7px;
+        }
+
+        .eco-logo-tile img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            border: 0;
+        }
+
+        .eco-logo-tile.moneys-tile img {
+            object-fit: contain;
+            mix-blend-mode: multiply;
+        }
+
+        .eco-title {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            min-width: 0;
+        }
+
+        .eco-title strong {
+            font-size: clamp(1.9rem, 3.6vw, 3rem);
+            font-weight: 900;
+            font-stretch: 115%;
+            letter-spacing: -0.035em;
+            line-height: 1;
+        }
+
+        .eco-title span {
+            color: var(--muted);
+            font-size: 1rem;
+        }
+
+        .eco-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        .eco-meta .mono {
+            color: var(--accent, var(--muted));
+        }
+
+        .eco-num {
+            font-size: clamp(2.8rem, 6vw, 5.4rem);
+            font-weight: 900;
+            font-stretch: 115%;
+            line-height: 0.9;
+            letter-spacing: -0.05em;
+            color: var(--subtle);
+            transition: color 0.3s var(--ease);
+            padding-right: 4px;
+        }
+
+        .eco-row:hover .eco-num {
+            color: var(--accent, var(--ink));
+        }
+
+        /* =========================================================
+           7. INDIVIDUAL APP SHOWCASE CHAPTERS
+        ========================================================= */
+        .chapter {
+            padding-block: 104px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.14);
+        }
+
+        .chapter-moneys {
+            background: var(--c-moneys);
+            color: var(--c-moneys-ink);
+        }
+
+        .chapter-gmap {
+            background: var(--c-gmap);
+            color: var(--c-gmap-ink);
+        }
+
+        .chapter-gscanner {
+            background: var(--c-gscanner);
+            color: var(--c-gscanner-ink);
+        }
+
+        .chapter-bulk {
+            background: var(--c-bulk);
+            color: var(--c-bulk-ink);
+        }
+
+        .chapter-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+            padding-bottom: 24px;
+            border-bottom: 2px solid currentColor;
+            margin-bottom: 48px;
+        }
+
+        .chapter-id {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .chapter-id img {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            display: block;
+            border: 0;
+            object-fit: cover;
+        }
+
+        .chapter-id img.multiply {
+            object-fit: contain;
+            mix-blend-mode: multiply;
+            border-radius: 0;
+        }
+
+        .chapter-id strong {
+            font-size: 1.2rem;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+        }
+
+        .chapter-index {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+        }
+
+        .chapter-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 64px;
+            align-items: start;
+        }
+
+        .chapter-main h2 {
+            font-size: clamp(2.8rem, 7.2vw, 6.4rem);
+            letter-spacing: -0.042em;
+            line-height: 0.94;
+            margin-bottom: 28px;
+        }
+
+        .chapter-lead {
+            font-size: 1.2rem;
+            line-height: 1.5;
+            max-width: 34em;
+            margin-bottom: 36px;
+            font-weight: 500;
+        }
+
+        .chapter-features {
+            list-style: none;
+            border-top: 1px solid currentColor;
+            margin-bottom: 36px;
+        }
+
+        .chapter-features li {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 20px;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.22);
+            font-weight: 600;
+            font-size: 0.98rem;
+        }
+
+        .chapter-features li span:last-child {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+            opacity: 0.72;
+            flex-shrink: 0;
+        }
+
+        .chapter-actions {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        .chapter-cta-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .chapter-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            height: 50px;
+            padding: 0 26px;
+            background: currentColor;
+            border: 2px solid currentColor;
+            font-weight: 800;
+            font-size: 0.95rem;
+            line-height: 1;
+            transition: opacity 0.2s, transform 0.2s;
+        }
+
+        .chapter-btn svg {
+            width: 17px;
+            height: 17px;
+            stroke: var(--btn-text, #FFFFFF);
+            flex-shrink: 0;
+        }
+
+        .chapter-btn span {
+            color: var(--btn-text, #FFFFFF);
+        }
+
+        .chapter-moneys { --btn-text: #FFFFFF; }
+        .chapter-gmap { --btn-text: #FFFFFF; }
+        .chapter-gscanner { --btn-text: #FFFFFF; }
+        .chapter-bulk { --btn-text: #FFFFFF; }
+
+        .chapter-btn:hover {
+            opacity: 0.88;
+            transform: translateY(-1px);
+        }
+
+        .play-badge {
+            display: inline-flex;
+            align-items: center;
+            height: 50px;
+            line-height: 0;
+            transition: transform 0.2s var(--ease);
+        }
+
+        .play-badge:hover {
+            transform: translateY(-1px);
+        }
+
+        .play-badge img {
+            display: block;
+            height: 50px;
+            width: auto;
+        }
+
+        .chapter-legal-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px 22px;
+            padding-top: 14px;
+            border-top: 1px solid rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 440px;
+        }
+
+        .chapter-text-link {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-bottom: 1px solid currentColor;
+            padding-bottom: 2px;
+            transition: opacity 0.2s;
+        }
+
+        .chapter-text-link:hover {
+            opacity: 0.65;
+        }
+
+        /* Editorial Spec Frame Preview (Sharp, flat, typographic — zero glassmorphism) */
+        .preview-frame {
+            background: var(--frame-bg, #0B0B0B);
+            color: var(--frame-ink, #F5F5F2);
+            padding: 28px;
+            border: 2px solid currentColor;
+            transform-origin: center center;
+            will-change: transform;
+        }
+
+        .chapter-moneys .preview-frame { --frame-bg: #000000; --frame-ink: #FFFFFF; border-color: #000000; }
+        .chapter-gmap .preview-frame { --frame-bg: #000000; --frame-ink: #FFFFFF; border-color: #000000; }
+        .chapter-gscanner .preview-frame { --frame-bg: #1E2939; --frame-ink: #FFFFFF; border-color: #1E2939; }
+        .chapter-bulk .preview-frame { --frame-bg: #0A423B; --frame-ink: #FFFFFF; border-color: #0A423B; }
+
+        .pf-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+            margin-bottom: 24px;
+        }
+
+        .pf-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 0.95rem;
+        }
+
+        .pf-logo img {
+            width: 32px;
+            height: 32px;
+            border-radius: 7px;
+            object-fit: cover;
+            border: 0;
+        }
+
+        .pf-logo .pf-tile {
+            width: 32px;
+            height: 32px;
+            border-radius: 7px;
+            background: var(--c-moneys);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4px;
+        }
+
+        .pf-logo .pf-tile img {
+            width: 100%;
+            height: 100%;
+            border-radius: 0;
+            object-fit: contain;
+            mix-blend-mode: multiply;
+        }
+
+        .pf-status {
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--pf-accent);
+        }
+
+        .chapter-moneys .preview-frame { --pf-accent: #EA6506; }
+        .chapter-gmap .preview-frame { --pf-accent: #1FC463; }
+        .chapter-gscanner .preview-frame { --pf-accent: #25C4A4; }
+        .chapter-bulk .preview-frame { --pf-accent: #25D366; }
+
+        .pf-display {
+            font-size: clamp(1.9rem, 3.2vw, 2.7rem);
+            font-weight: 900;
+            font-stretch: 115%;
+            letter-spacing: -0.04em;
+            line-height: 0.96;
+            margin-bottom: 24px;
+        }
+
+        .pf-display span {
+            color: var(--pf-accent);
+        }
+
+        .pf-rows {
+            border-top: 1px solid rgba(255, 255, 255, 0.16);
+        }
+
+        .pf-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 16px;
+            padding: 13px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+            font-size: 0.88rem;
+        }
+
+        .pf-row-label {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.58);
+        }
+
+        .pf-row-val {
+            font-weight: 700;
+            text-align: right;
+            color: #FFFFFF;
+        }
+
+        .pf-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 22px;
+        }
+
+        .pf-tags span {
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 5px 9px;
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            color: rgba(255, 255, 255, 0.86);
+        }
+
+        /* =========================================================
+           8. ECOSYSTEM OVERVIEW — CONNECTED ARCHITECTURE
+        ========================================================= */
+        .overview {
+            background: var(--bg-elev);
+            color: var(--ink);
+            padding-block: 112px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .connect-diagram {
+            margin-block: 48px 72px;
+            padding: 40px 28px;
+            border: 1px solid var(--line-strong);
+            background: var(--bg);
+        }
+
+        .connect-hub {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 32px;
+        }
+
+        .hub-node {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 28px;
+            border: 1px solid var(--line-strong);
+            background: var(--bg-row);
+            font-weight: 900;
+            font-stretch: 112%;
+            font-size: 1.2rem;
+            letter-spacing: -0.025em;
+        }
+
+        .hub-node img {
+            width: 34px;
+            height: 34px;
+            display: block;
+            object-fit: contain;
+            border-radius: 6px;
+        }
+
+        .connect-rail {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .connect-node {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .wt-accent {
+            color: var(--wt);
+        }
+
+        .node-card {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding: 20px;
+            border: 1px solid var(--line);
+            border-top: 3px solid var(--node-color);
+            background: var(--bg-row);
+            transition: border-color 0.2s, transform 0.25s var(--ease);
+        }
+
+        .node-card:hover {
+            border-color: var(--node-color);
+            transform: translateY(-2px);
+        }
+
+        .node-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .node-top strong {
+            font-size: 1.15rem;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+        }
+
+        .node-top span {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: var(--node-color);
+        }
+
+        .node-card p {
+            font-size: 0.88rem;
+            color: var(--muted);
+            line-height: 1.45;
+        }
+
+        .tenets {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .tenet {
+            border-top: 2px solid var(--ink);
+            padding-top: 24px;
+        }
+
+        .tenet .mono {
+            color: var(--muted);
+            display: block;
+            margin-bottom: 14px;
+        }
+
+        .tenet h3 {
+            font-size: 1.55rem;
+            margin-bottom: 12px;
+            letter-spacing: -0.03em;
+        }
+
+        .tenet p {
+            color: var(--muted);
+            font-size: 0.98rem;
+        }
+
+        /* =========================================================
+           9. FOOTER
+        ========================================================= */
+        .site-footer {
+            background: var(--bg);
+            color: var(--ink);
+            padding-block: 80px 44px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.6fr 1fr 1fr 1fr;
+            gap: 48px;
+            padding-bottom: 64px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .footer-brand-title {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.6rem;
+            font-weight: 900;
+            font-stretch: 115%;
+            letter-spacing: -0.03em;
+            margin-bottom: 16px;
+        }
+
+        .footer-brand-title img {
+            width: 36px;
+            height: 36px;
+            display: block;
+            object-fit: contain;
+            border-radius: 7px;
+        }
+
+        .footer-brand p {
+            color: var(--muted);
+            max-width: 26em;
+            font-size: 0.96rem;
+        }
+
+        .footer-col h4 {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--subtle);
+            margin-bottom: 18px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .footer-col a {
+            font-size: 0.94rem;
+            color: var(--muted);
+            transition: color 0.2s;
+        }
+
+        .footer-col a:hover {
+            color: var(--ink);
+        }
+
+        .footer-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            padding-top: 28px;
+            color: var(--subtle);
+            font-size: 0.85rem;
+        }
+
+        /* =========================================================
+           11. SCROLL REVEAL
+        ========================================================= */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+        }
+
+        .reveal.in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =========================================================
+           12. RESPONSIVE
+        ========================================================= */
+        @media (max-width: 960px) {
+            .chapter-grid {
+                grid-template-columns: 1fr;
+                gap: 44px;
+            }
+
+            .connect-rail {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .tenets {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .hero-foot {
+                grid-template-columns: 1fr;
+                gap: 28px;
+            }
+
+            .hero-actions {
+                justify-content: flex-start;
+            }
+        }
+
+        @media (max-width: 720px) {
+            .wrap {
+                padding-inline: 20px;
+            }
+
+            .header-inner {
+                height: auto;
+                padding-block: 16px;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 14px;
+            }
+
+            .top-nav {
+                gap: 10px 20px;
+            }
+
+            .hero {
+                padding-block: 56px 72px;
+            }
+
+            .ecosystem,
+            .chapter,
+            .overview {
+                padding-block: 76px;
+            }
+
+            .eco-row {
+                grid-template-columns: 56px 1fr auto;
+                gap: 14px 18px;
+                padding: 26px 0;
+            }
+
+            .eco-meta {
+                grid-column: 1 / -1;
+                flex-direction: row;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 8px 16px;
+            }
+
+            .eco-row:hover {
+                padding-left: 12px;
+            }
+
+            .connect-rail {
+                grid-template-columns: 1fr;
+            }
+
+            .chapter-features li {
+                flex-direction: column;
+                gap: 4px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 36px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            .intro {
+                display: none !important;
+            }
+
+            .reveal {
+                opacity: 1 !important;
+                transform: none !important;
+                transition: none !important;
+            }
+
+            .hero-zoom,
+            .preview-frame {
+                transform: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Scroll Progress -->
+    <div class="progress" aria-hidden="true">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- Cinematic Intro Overlay -->
+    <div class="intro" id="intro" role="presentation">
+        <img class="intro-mark" src="assets/logo.png" alt="WidgetTree">
+        <div class="intro-word"><span>WidgetTree</span></div>
+        <p class="intro-tag">Smart software. Built to move with you.</p>
+        <button class="intro-skip" id="introSkip" type="button">Skip</button>
+    </div>
+
+    <!-- Header -->
+    <header class="site-header" id="siteHeader">
+        <div class="wrap header-inner">
+            <a class="brand" href="#top" aria-label="WidgetTree home">
+                <img src="assets/logo.png" alt="WidgetTree logo">
+                <span>WidgetTree</span>
+            </a>
+
+            <nav class="top-nav" aria-label="Primary navigation">
+                <a href="#ecosystem">Ecosystem</a>
+                <a href="#moneys">Products</a>
+                <a href="#overview">Architecture</a>
+                <a class="nav-mail" href="mailto:widgettree.dev@gmail.com">widgettree.dev@gmail.com</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="top">
+
+        <!-- =========================================
+             1. BRAND INTRODUCTION / HERO
+        ========================================== -->
+        <section class="hero">
+            <div class="wrap">
+                <div class="hero-zoom" data-zoom="hero">
+                    <h1>
+                        Built smart.<br>
+                        <span class="wt-line">Fast &amp; focused.</span><br>
+                        Made for you.
+                    </h1>
+                </div>
+
+                <div class="hero-foot">
+                    <p class="hero-copy">
+                        WidgetTree builds fast, dependable software across everyday
+                        utilities and professional workflows—crafted for speed,
+                        clarity and effortless control wherever you work.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a class="cta-link" href="#ecosystem">Explore ecosystem ↓</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================
+             2. OUR ECOSYSTEM — 01 TO 04
+        ========================================== -->
+        <section class="ecosystem" id="ecosystem">
+            <div class="wrap">
+                <div class="sec-head reveal">
+                    <h2>Our ecosystem.</h2>
+                    <p>
+                        One family of sharp, dependable utilities united under WidgetTree.
+                        Each app solves one job thoroughly and respects the boundary of your device.
+                    </p>
+                </div>
+
+                <div class="eco-list">
+
+                    <a class="eco-row reveal" href="#moneys" style="--accent: var(--c-moneys); transition-delay: 0.04s;">
+                        <div class="eco-logo-tile moneys-tile">
+                            <img src="moneys/assets/logo.png" alt="Moneys logo">
+                        </div>
+                        <div class="eco-title">
+                            <strong>Moneys</strong>
+                            <span>Money management and financial tools</span>
+                        </div>
+                        <div class="eco-meta">
+                            <span class="mono">Finance</span>
+                            <span>SMS tracking · Investments · Drive backup</span>
+                        </div>
+                        <div class="eco-num">01</div>
+                    </a>
+
+                    <a class="eco-row reveal" href="#gmap" style="--accent: var(--c-gmap); transition-delay: 0.1s;">
+                        <div class="eco-logo-tile">
+                            <img src="gmap/assets/logo.svg" alt="GMap logo">
+                        </div>
+                        <div class="eco-title">
+                            <strong>GMap</strong>
+                            <span>Location, GPS and map solutions</span>
+                        </div>
+                        <div class="eco-meta">
+                            <span class="mono">Location</span>
+                            <span>Encrypted QR · Dual mode · Field reports</span>
+                        </div>
+                        <div class="eco-num">02</div>
+                    </a>
+
+                    <a class="eco-row reveal" href="#gscanner" style="--accent: var(--c-gscanner); transition-delay: 0.16s;">
+                        <div class="eco-logo-tile">
+                            <img src="gscanner/assets/logo.svg" alt="GScanner logo">
+                        </div>
+                        <div class="eco-title">
+                            <strong>GScanner</strong>
+                            <span>Scanning and document solutions</span>
+                        </div>
+                        <div class="eco-meta">
+                            <span class="mono">Documents</span>
+                            <span>On-device OCR · Signatures · PDF &amp; DOCX</span>
+                        </div>
+                        <div class="eco-num">03</div>
+                    </a>
+
+                    <a class="eco-row reveal" href="#bulk" style="--accent: var(--c-bulk); transition-delay: 0.22s;">
+                        <div class="eco-logo-tile">
+                            <img src="bulkeditor/assets/logo.svg" alt="Bulk Image logo">
+                        </div>
+                        <div class="eco-title">
+                            <strong>Bulk</strong>
+                            <span>Bulk operations and productivity tools</span>
+                        </div>
+                        <div class="eco-meta">
+                            <span class="mono">Productivity</span>
+                            <span>Certificates · 6 code formats · 600 DPI export</span>
+                        </div>
+                        <div class="eco-num">04</div>
+                    </a>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================
+             3. INDIVIDUAL APP SHOWCASES
+        ========================================== -->
+
+        <!-- 01 — MONEYS -->
+        <section class="chapter chapter-moneys" id="moneys">
+            <div class="wrap">
+                <div class="chapter-top">
+                    <div class="chapter-id">
+                        <img class="multiply" src="moneys/assets/logo.png" alt="Moneys logo">
+                        <strong>moneys</strong>
+                    </div>
+                    <span class="chapter-index">01 · FINANCE</span>
+                </div>
+
+                <div class="chapter-grid">
+                    <div class="chapter-main reveal">
+                        <h2>Know where every rupee goes.</h2>
+                        <p class="chapter-lead">
+                            Spending, bank accounts, credit cards, mutual funds, stocks and
+                            loans organized cleanly on your phone, with optional Google Drive
+                            backup you own.
+                        </p>
+
+                        <ul class="chapter-features">
+                            <li><span>Whitelisted bank SMS entry (SBI, HDFC, ICICI, Axis)</span><span>On-Device</span></li>
+                            <li><span>Bank accounts, cash, credit cards, loans &amp; EMIs</span><span>Unified</span></li>
+                            <li><span>Mutual fund NAVs &amp; stock bhavcopy valuation</span><span>Live Rates</span></li>
+                            <li><span>Compressed backup directly to your Google Drive</span><span>User-Owned</span></li>
+                        </ul>
+
+                        <div class="chapter-actions">
+                            <div class="chapter-cta-row">
+                                <a class="chapter-btn" href="/moneys/">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                                    <span>Website</span>
+                                </a>
+                                <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.widgettree.moneymap" target="_blank" rel="noopener noreferrer">
+                                    <img src="assets/playstore.png" width="169" height="50" alt="Get moneys on Google Play">
+                                </a>
+                            </div>
+                            <div class="chapter-legal-row">
+                                <a class="chapter-text-link" href="/moneys/privacy/">Privacy Policy</a>
+                                <a class="chapter-text-link" href="/moneys/terms/">Terms of Use</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="preview-frame" data-zoom="card" aria-label="Moneys capability overview">
+                        <div class="pf-head">
+                            <div class="pf-logo">
+                                <div class="pf-tile">
+                                    <img src="moneys/assets/logo.png" alt="">
+                                </div>
+                                <span>moneys</span>
+                            </div>
+                            <span class="pf-status">Fast &amp; Focused</span>
+                        </div>
+                        <div class="pf-display">Spend. Save.<br><span>Invest.</span></div>
+                        <div class="pf-rows">
+                            <div class="pf-row">
+                                <span class="pf-row-label">Storage</span>
+                                <span class="pf-row-val">Hive / Device Storage</span>
+                            </div>
+                            <div class="pf-row">
+                                <span class="pf-row-label">Backup</span>
+                                <span class="pf-row-val">Google Drive (.mmbak)</span>
+                            </div>
+                            <div class="pf-row">
+                                <span class="pf-row-label">SMS Parsing</span>
+                                <span class="pf-row-val">Optional · Bank Whitelist</span>
+                            </div>
+                            <div class="pf-row">
+                                <span class="pf-row-label">Package</span>
+                                <span class="pf-row-val">com.widgettree.moneymap</span>
+                            </div>
+                        </div>
+                        <div class="pf-tags">
+                            <span>Instant Entry</span>
+                            <span>No Account</span>
+                            <span>Drive Backup</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 02 — GMAP -->
+        <section class="chapter chapter-gmap" id="gmap">
+            <div class="wrap">
+                <div class="chapter-top">
+                    <div class="chapter-id">
+                        <img src="gmap/assets/logo.svg" alt="GMap: QR GPS Map Camera logo">
+                        <strong>GMap: QR GPS Map Camera</strong>
+                    </div>
+                    <span class="chapter-index">02 · LOCATION</span>
+                </div>
+
+                <div class="chapter-grid">
+                    <div class="chapter-main reveal">
+                        <h2>Every shot, mapped and proven.</h2>
+                        <p class="chapter-lead">
+                            Stamp photos and HD videos with live GPS maps, encrypted QR
+                            verification codes, dual-camera views, custom templates and
+                            field-ready PDF or Excel reports.
+                        </p>
+
+                        <ul class="chapter-features">
+                            <li><span>Encrypted QR code location &amp; metadata stamp</span><span>Verification</span></li>
+                            <li><span>Photo &amp; HD video overlays with dual-camera mode</span><span>Multi-Lens</span></li>
+                            <li><span>Custom templates, notes &amp; manual location editor</span><span>Flexible</span></li>
+                            <li><span>PDF &amp; Excel reports, journey logs &amp; offline caches</span><span>Field Ops</span></li>
+                        </ul>
+
+                        <div class="chapter-actions">
+                            <div class="chapter-cta-row">
+                                <a class="chapter-btn" href="/gmap/">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                                    <span>Website</span>
+                                </a>
+                                <!-- TODO: Replace with exact Play Store package ID URL once published -->
+                                <a class="play-badge" href="https://play.google.com/store/search?q=GMap%20QR%20GPS%20Map%20Camera&c=apps" target="_blank" rel="noopener noreferrer">
+                                    <img src="assets/playstore.png" width="169" height="50" alt="Find GMap on Google Play">
+                                </a>
+                            </div>
+                            <div class="chapter-legal-row">
+                                <a class="chapter-text-link" href="/gmap/privacy/">Privacy Policy</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="preview-frame" data-zoom="card" aria-label="GMap capability overview">
+                        <div class="pf-head">
+                            <div class="pf-logo">
+                                <img src="gmap/assets/logo.svg" alt="">
+                                <span>GMap</span>
+                            </div>
+                            <span class="pf-status">Field Ready</span>
+                        </div>
+                        <div class="pf-display">Stamp. Verify.<br><span>Report.</span></div>
+                        <div class="pf-rows">
+                            <div class="pf-row">
+                                <span class="pf-row-label">Storage</span>
+                                <span class="pf-row-val">DCIM / GetStorage</span>
+                            </div>
+                            <div class="pf-row">
+                                <span class="pf-row-label">Capture Modes</span>
+                                <span class="pf-row-val">Photo · Video · Dual Cam</span>
+                            </div>
+                            <div class="pf-row">
+                                <span class="pf-row-label">Sensors</span>
+                                <span class="pf-row-val">30Hz Compass &amp; Level</span>
+                            </div>
+                            <div class="pf-row">
+                                <span class="pf-row-label">Exports</span>
+                                <span class="pf-row-val">PDF &amp; Excel Reports</span>
+                            </div>
+                        </div>
+                        <div class="pf-tags">
+                            <span>Encrypted QR</span>
+                            <span>Offline Ready</span>
+                            <span>Field Proven</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 03 — GSCANNER -->
+        <section class="chapter chapter-gscanner" id="gscanner">
+            <div class="wrap">
+                <div class="chapter-top">
+                    <div class="chapter-id">
+                        <img src="gscanner/assets/logo.svg" alt="GScanner logo">
+                        <strong>GScanner</strong>
+                    </div>
+                    <span class="chapter-index">03 · DOCUMENTS</span>
+                </div>
+
+                <div class="chapter-grid">
+                    <div class="chapter-main reveal">
+                        <h2>Scan docs, keep them private.</h2>
+                        <p class="chapter-lead">
+                            A fast, focused document scanner powered by on-device ML Kit edge
+                            detection, bundled Latin-script OCR, reusable signatures,
+                            watermarks and clean PDF or DOCX exports.
+                        </p>
+
+                        <ul class="chapter-features">
+                            <li><span>Smart scan, perspective crop &amp; enhancement filters</span><span>ML Kit</span></li>
+                            <li><span>Bundled Latin-script OCR for search &amp; editing</span><span>Offline OCR</span></li>
+                            <li><span>Handwritten signature annotations &amp; watermarks</span><span>Presets</span></li>
+                            <li><span>PDF, DOCX &amp; backup ZIP with FileProvider grants</span><span>Scoped</span></li>
+                        </ul>
+
+                        <div class="chapter-actions">
+                            <div class="chapter-cta-row">
+                                <a class="chapter-btn" href="/gscanner/">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                                    <span>Website</span>
+                                </a>
+                                <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.widgettree.gscanner" target="_blank" rel="noopener noreferrer">
+                                    <img src="assets/playstore.png" width="169" height="50" alt="Get GScanner on Google Play">
+                                </a>
+                            </div>
+                            <div class="chapter-legal-row">
+                                <a class="chapter-text-link" href="/gscanner/privacy/">Privacy Policy</a>
+                                <a class="chapter-text-link" href="/gscanner/terms/">Terms of Use</a>
+                                <a class="chapter-text-link" href="/gscanner/deletion/">Data Deletion</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="preview-frame" data-zoom="card" aria-label="GScanner capability overview">
+                        <div class="pf-head">
+                            <div class="pf-logo">
+                                <img src="gscanner/assets/logo.svg" alt="">
+                                <span>GScanner</span>
+                            </div>
+                            <span class="pf-status">Sandboxed</span>
+                        </div>
+                        <div class="pf-display">Scan. Read.<br><span>Sign &amp; Export.</span></div>
+                        <div class="pf-rows">
+                            <div class="pf-row">
+                                <span class="pf-row-label">Storage</span>
+                                <span class="pf-row-val">App-Private Internal</span>
+                            </div>
+                            <div class="pf-row">
+                                <span class="pf-row-label">Auto Backup</span>
+                                <span class="pf-row-val">allowBackup="false"</span>
+                            </div>
+                            <div class="pf-row">
+                                <span class="pf-row-label">Exports</span>
+                                <span class="pf-row-val">PDF · DOCX · ZIP</span>
+                            </div>
+                            <div class="pf-row">
+                                <span class="pf-row-label">Package</span>
+                                <span class="pf-row-val">com.widgettree.gscanner</span>
+                            </div>
+                        </div>
+                        <div class="pf-tags">
+                            <span>On-Device OCR</span>
+                            <span>Fast Capture</span>
+                            <span>No Accounts</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 04 — BULK IMAGE -->
+        <section class="chapter chapter-bulk" id="bulk">
+            <div class="wrap">
+                <div class="chapter-top">
+                    <div class="chapter-id">
+                        <img src="bulkeditor/assets/logo.svg" alt="Bulk Image logo">
+                        <strong>Bulk Image</strong>
+                    </div>
+                    <span class="chapter-index">04 · PRODUCTIVITY</span>
+                </div>
+
+                <div class="chapter-grid">
+                    <div class="chapter-main reveal">
+                        <h2>One design, hundreds ready.</h2>
+                        <p class="chapter-lead">
+                            Two offline batch workflows: personalized certificates &amp;
+                            images from spreadsheets, and 6-format QR &amp; barcode batches—
+                            exported up to 600 DPI / 4K or vector SVG.
+                        </p>
+
+                        <ul class="chapter-features">
+                            <li><span>XLSX, CSV &amp; TSV multi-sheet merge + dynamic tags</span><span>{Name|upper}</span></li>
+                            <li><span>QR, Code 128, Code 39, EAN-13, UPC-A &amp; Data Matrix</span><span>6 Formats</span></li>
+                            <li><span>8-handle canvas, 80-step undo &amp; 21 offline fonts</span><span>TTF / OTF</span></li>
+                            <li><span>PNG, JPG, vector SVG, PDF &amp; ZIP via worker isolates</span><span>600 DPI / 4K</span></li>
+                        </ul>
+
+                        <div class="chapter-actions">
+                            <div class="chapter-cta-row">
+                                <a class="chapter-btn" href="/bulkeditor/">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                                    <span>Website</span>
+                                </a>
+                                <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.widgettree.bulkimage" target="_blank" rel="noopener noreferrer">
+                                    <img src="assets/playstore.png" width="169" height="50" alt="Get Bulk Image on Google Play">
+                                </a>
+                            </div>
+                            <div class="chapter-legal-row">
+                                <a class="chapter-text-link" href="/bulkeditor/privacy/">Privacy Policy</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="preview-frame" data-zoom="card" aria-label="Bulk Image capability overview">
+                        <div class="pf-head">
+                            <div class="pf-logo">
+                                <img src="bulkeditor/assets/logo.svg" alt="">
+                                <span>Bulk Image</span>
+                            </div>
+                            <span class="pf-status">Offline Engine</span>
+                        </div>
+                        <div class="pf-display">Import. Design.<br><span>Batch Export.</span></div>
+                        <div class="pf-rows">
+                            <div class="pf-row">
+                                <span class="pf-row-label">Engine</span>
+                                <span class="pf-row-val">Drift / SQLite + Isolates</span>
+                            </div>
+                            <div class="pf-row">
+                                <span class="pf-row-label">Fonts</span>
+                                <span class="pf-row-val">21 Bundled + TTF/OTF</span>
+                            </div>
+                            <div class="pf-row">
+                                <span class="pf-row-label">Code Formats</span>
+                                <span class="pf-row-val">QR + 5 Barcode Types</span>
+                            </div>
+                            <div class="pf-row">
+                                <span class="pf-row-label">Package</span>
+                                <span class="pf-row-val">com.widgettree.bulkimage</span>
+                            </div>
+                        </div>
+                        <div class="pf-tags">
+                            <span>Tamil / Hindi / Telugu</span>
+                            <span>Vector SVG</span>
+                            <span>ZIP Export</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================
+             4. ECOSYSTEM OVERVIEW — CONNECTED ARCHITECTURE
+        ========================================== -->
+        <section class="overview" id="overview">
+            <div class="wrap">
+                <div class="sec-head reveal">
+                    <h2>One <span class="wt-accent">family</span>.<br>Shared discipline.</h2>
+                    <p>
+                        Different tools, one thoughtful standard. Every product under
+                        WidgetTree is crafted for speed, clarity and lasting reliability.
+                    </p>
+                </div>
+
+                <div class="connect-diagram reveal" aria-label="WidgetTree ecosystem architecture">
+                    <div class="connect-hub">
+                        <div class="hub-node">
+                            <img src="assets/logo.png" alt="WidgetTree logo">
+                            <span>WidgetTree</span>
+                        </div>
+                    </div>
+
+                    <div class="connect-rail">
+                        <div class="connect-node" style="--node-color: var(--c-moneys);">
+                            <a class="node-card" href="/moneys/">
+                                <div class="node-top">
+                                    <strong>Moneys</strong>
+                                    <span>01</span>
+                                </div>
+                                <p>Accounts, bank SMS parsing, investments, loans &amp; Drive backup.</p>
+                            </a>
+                        </div>
+
+                        <div class="connect-node" style="--node-color: var(--c-gmap);">
+                            <a class="node-card" href="/gmap/">
+                                <div class="node-top">
+                                    <strong>GMap</strong>
+                                    <span>02</span>
+                                </div>
+                                <p>Encrypted QR GPS stamps, HD video, dual camera &amp; PDF reports.</p>
+                            </a>
+                        </div>
+
+                        <div class="connect-node" style="--node-color: var(--c-gscanner);">
+                            <a class="node-card" href="/gscanner/">
+                                <div class="node-top">
+                                    <strong>GScanner</strong>
+                                    <span>03</span>
+                                </div>
+                                <p>Smart scan, offline Latin OCR, signatures &amp; PDF/DOCX exports.</p>
+                            </a>
+                        </div>
+
+                        <div class="connect-node" style="--node-color: var(--c-bulk);">
+                            <a class="node-card" href="/bulkeditor/">
+                                <div class="node-top">
+                                    <strong>Bulk Image</strong>
+                                    <span>04</span>
+                                </div>
+                                <p>Batch certificates, 6 barcode formats, offline fonts &amp; 4K exports.</p>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tenets reveal">
+                    <div class="tenet">
+                        <span class="mono">Principle 01</span>
+                        <h3>Built for speed</h3>
+                        <p>
+                            Smooth performance from launch to export—engineered with
+                            efficient databases, background workers and responsive UI
+                            that stays fast on every device.
+                        </p>
+                    </div>
+
+                    <div class="tenet">
+                        <span class="mono">Principle 02</span>
+                        <h3>Zero forced accounts</h3>
+                        <p>
+                            Open and start creating immediately. Clear permissions,
+                            direct controls and zero friction between you and the job
+                            you came to finish.
+                        </p>
+                    </div>
+
+                    <div class="tenet">
+                        <span class="mono">Principle 03</span>
+                        <h3>Ready for what&rsquo;s next</h3>
+                        <p>
+                            Dependable tools today, architected cleanly to grow with
+                            seamless backup, sync and connected workflows as the
+                            WidgetTree ecosystem expands.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =========================================
+         6. FOOTER
+    ========================================== -->
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-brand-title">
+                        <img src="assets/logo.png" alt="WidgetTree logo">
+                        <span>WidgetTree</span>
+                    </div>
+                    <p>
+                        Independent software studio building fast, focused tools for
+                        everyday life and professional work.
+                    </p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Products</h4>
+                    <ul>
+                        <li><a href="/moneys/">01 · Moneys</a></li>
+                        <li><a href="/gmap/">02 · GMap</a></li>
+                        <li><a href="/gscanner/">03 · GScanner</a></li>
+                        <li><a href="/bulkeditor/">04 · Bulk Image</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="/moneys/privacy/">Moneys Privacy &amp; Terms</a></li>
+                        <li><a href="/gmap/privacy/">GMap Privacy Policy</a></li>
+                        <li><a href="/gscanner/privacy/">GScanner Privacy &amp; Legal</a></li>
+                        <li><a href="/bulkeditor/privacy/">Bulk Image Privacy Policy</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><a href="mailto:widgettree.dev@gmail.com">widgettree.dev@gmail.com</a></li>
+                        <li><a href="https://play.google.com/store/apps/developer?id=WidgetTree" target="_blank" rel="noopener noreferrer">Google Play Developer</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>© 2026 WidgetTree. All rights reserved.</span>
+                <span class="mono">widgettree.online</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            // 1. Cinematic Intro Curtain
+            const intro = document.getElementById('intro');
+            const introSkip = document.getElementById('introSkip');
+
+            function dismissIntro() {
+                if (intro && !intro.classList.contains('done')) {
+                    intro.classList.add('done');
+                    document.body.style.overflow = '';
+                }
+            }
+
+            if (intro && !prefersReduced) {
+                document.body.style.overflow = 'hidden';
+                const timer = setTimeout(dismissIntro, 1550);
+                introSkip.addEventListener('click', () => {
+                    clearTimeout(timer);
+                    dismissIntro();
+                });
+            } else {
+                dismissIntro();
+            }
+
+            // 2. Scroll Reveal (IntersectionObserver)
+            const reveals = document.querySelectorAll('.reveal');
+            if (!prefersReduced && 'IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('in');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+                reveals.forEach((el) => observer.observe(el));
+            } else {
+                reveals.forEach((el) => el.classList.add('in'));
+            }
+
+            // 3. Scroll Progress, Header Rule & Subtle Scroll-Zoom
+            const progressBar = document.getElementById('progressBar');
+            const siteHeader = document.getElementById('siteHeader');
+            const heroZoom = document.querySelector('[data-zoom="hero"]');
+            const cardZooms = document.querySelectorAll('[data-zoom="card"]');
+
+            let ticking = false;
+
+            function onScroll() {
+                const y = window.scrollY;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const pct = docHeight > 0 ? Math.min(100, Math.max(0, (y / docHeight) * 100)) : 0;
+
+                if (progressBar) progressBar.style.width = pct + '%';
+                if (siteHeader) siteHeader.classList.toggle('scrolled', y > 16);
+
+                if (!prefersReduced) {
+                    if (heroZoom) {
+                        const heroProgress = Math.min(1, y / 600);
+                        const heroScale = 1 + heroProgress * 0.045;
+                        heroZoom.style.transform = `scale(${heroScale.toFixed(4)})`;
+                    }
+
+                    const vh = window.innerHeight;
+                    cardZooms.forEach((el) => {
+                        const rect = el.getBoundingClientRect();
+                        const center = rect.top + rect.height / 2;
+                        const dist = Math.abs(vh / 2 - center) / vh;
+                        const clamped = Math.min(1, Math.max(0, dist));
+                        const scale = 1 - clamped * 0.055;
+                        el.style.transform = `scale(${scale.toFixed(4)})`;
+                    });
+                }
+
+                ticking = false;
+            }
+
+            window.addEventListener('scroll', () => {
+                if (!ticking) {
+                    window.requestAnimationFrame(onScroll);
+                    ticking = true;
+                }
+            }, { passive: true });
+
+            onScroll();
+        })();
+    </script>
+
+</body>
+
+</html>

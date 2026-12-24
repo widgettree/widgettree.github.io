@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
+  <link rel="apple-touch-icon" href="../assets/logo.svg">
+  <link rel="canonical" href="https://widgettree.online/gscanner/privacy/">
+  <script>
+    if (location.protocol !== 'file:' && location.pathname.endsWith('/index.html')) {
+      history.replaceState(null, '', location.pathname.slice(0, -10) + location.search + location.hash);
+    }
+  </script>
+
+  <title>Privacy Policy - GScanner by WidgetTree</title>
+  <meta name="description" content="Privacy Policy for GScanner (com.widgettree.gscanner) by WidgetTree. Learn how our local-first document scanner and on-device OCR protect your privacy with zero cloud servers.">
+  <meta name="author" content="WidgetTree">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --p: #25C4A4;
+      --s: #1E2939;
+      --p-dark: #0F766E;
+      --w: #fff;
+      --muted: #3F4A59;
+      --soft: #EDF9F6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--w);
+      color: var(--s);
+      font: 400 1.05rem/1.6 Archivo, system-ui, sans-serif;
+    }
+
+    .wrap {
+      max-width: 1180px;
+      margin: auto;
+      padding-inline: 24px;
+    }
+
+    a {
+      color: inherit;
+      text-underline-offset: 4px;
+    }
+
+    :focus-visible {
+      outline: 3px solid currentColor;
+      outline-offset: 3px;
+    }
+
+    h1, h2, h3 {
+      font-weight: 900;
+      font-stretch: 115%;
+      line-height: .98;
+      letter-spacing: -.035em;
+    }
+
+    h1 {
+      font-size: clamp(3rem, 10vw, 8rem);
+    }
+
+    h2 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+    }
+
+    h3 {
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+    }
+
+    /* Header */
+
+    .top {
+      background: var(--p);
+      color: var(--s);
+    }
+
+    header, nav, .brand, footer .wrap {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px 28px;
+    }
+
+    header {
+      justify-content: space-between;
+      padding-block: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+      min-width: 0;
+      max-width: 100%;
+      text-decoration: none;
+      font-weight: 900;
+      font-size: 1.35rem;
+      line-height: 1.15;
+    }
+
+    .brand img {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      display: block;
+      object-fit: cover;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+    }
+
+    .brand span {
+      display: inline-flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px;
+      white-space: normal;
+    }
+
+    .brand small {
+      font-size: .8rem;
+      font-weight: 600;
+    }
+
+    nav a {
+      text-decoration: none;
+      font-weight: 700;
+      font-size: .95rem;
+    }
+
+    nav a:hover, nav a[aria-current="page"] {
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+    }
+
+    /* Hero */
+
+    .hero {
+      padding-block: 64px 90px;
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      max-width: 34em;
+      margin-top: 28px;
+      font-weight: 500;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 32px;
+      margin-top: 32px;
+      font-size: .95rem;
+      font-weight: 700;
+    }
+
+    /* Statement */
+
+    .statement {
+      background: var(--s);
+      color: var(--w);
+      padding-block: 56px;
+    }
+
+    .statement h2 {
+      color: var(--p);
+      margin-bottom: 24px;
+    }
+
+    .statement p {
+      max-width: 44em;
+      font-size: 1.2rem;
+    }
+
+    /* Policy content */
+
+    .policy {
+      padding-block: 100px;
+    }
+
+    .policy-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    .policy-sidebar {
+      position: sticky;
+      top: 32px;
+    }
+
+    .policy-sidebar h2 {
+      margin-bottom: 20px;
+    }
+
+    .policy-sidebar p {
+      color: var(--muted);
+      max-width: 22em;
+      margin-bottom: 24px;
+    }
+
+    .policy-sidebar nav {
+      display: block;
+    }
+
+    .policy-sidebar a {
+      display: block;
+      padding: 10px 0;
+      border-top: 1px solid var(--s);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: .95rem;
+    }
+
+    .policy-sidebar a:last-child {
+      border-bottom: 1px solid var(--s);
+    }
+
+    .policy-sidebar a:hover {
+      color: var(--p-dark);
+      text-decoration: none;
+    }
+
+    .policy-content {
+      min-width: 0;
+    }
+
+    .policy-intro {
+      padding-bottom: 32px;
+    }
+
+    .policy-intro p {
+      margin-bottom: 16px;
+      color: var(--muted);
+    }
+
+    .policy-intro p:last-child {
+      margin-bottom: 0;
+    }
+
+    .policy-intro strong {
+      color: var(--s);
+      font-weight: 800;
+    }
+
+    .policy-section {
+      padding: 32px 0;
+      border-top: 2px solid var(--s);
+      scroll-margin-top: 32px;
+    }
+
+    .policy-section h2 {
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      margin-bottom: 24px;
+    }
+
+    .policy-section h3 {
+      margin-top: 32px;
+      font-size: 1.35rem;
+    }
+
+    .policy-section p {
+      margin-bottom: 16px;
+      color: var(--muted);
+    }
+
+    .policy-section strong {
+      color: var(--s);
+      font-weight: 800;
+    }
+
+    .policy-section ul {
+      padding-left: 24px;
+      margin: 16px 0 24px;
+    }
+
+    .policy-section li {
+      padding-left: 4px;
+      margin-bottom: 12px;
+      color: var(--muted);
+    }
+
+    .policy-section li strong {
+      color: var(--s);
+    }
+
+    .policy-section a {
+      color: var(--p-dark);
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+
+    .policy-section a:hover {
+      color: var(--s);
+    }
+
+    .code-pill {
+      display: inline;
+      background: var(--soft);
+      color: var(--s);
+      border: 1px solid var(--p);
+      padding: 1px 6px;
+      font-size: .85rem;
+      overflow-wrap: anywhere;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 600;
+    }
+
+    /* Closing section */
+
+    .end {
+      background: var(--p);
+      color: var(--s);
+      padding-block: 80px;
+    }
+
+    .end h2 {
+      max-width: 12em;
+      font-size: clamp(2.8rem, 7vw, 6rem);
+    }
+
+    .end p {
+      margin-top: 24px;
+      font-size: 1.15rem;
+      font-weight: 500;
+    }
+
+    .playstore-link {
+      display: inline-block;
+      margin-top: 28px;
+      line-height: 0;
+      border-radius: 10px;
+      transition: transform .2s ease;
+    }
+
+    .playstore-link:hover {
+      transform: scale(1.04);
+    }
+
+    .playstore {
+      display: block;
+      width: 180px;
+      height: auto;
+      object-fit: contain;
+    }
+
+    /* Footer */
+
+    footer {
+      background: var(--s);
+      color: var(--w);
+      padding-block: 36px;
+      font-size: .92rem;
+    }
+
+    footer .wrap {
+      justify-content: space-between;
+    }
+
+    footer nav a {
+      color: var(--w);
+    }
+
+    footer a:hover {
+      color: var(--p);
+    }
+
+    /* Responsive */
+
+    @media (max-width: 820px) {
+      .policy-layout {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .policy-sidebar {
+        position: static;
+      }
+
+      .policy-sidebar nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 20px;
+      }
+
+      .policy-sidebar a, .policy-sidebar a:last-child {
+        border-bottom: none;
+      }
+
+      .hero {
+        padding-block: 40px 64px;
+      }
+
+      .policy {
+        padding-block: 64px;
+      }
+
+      .statement {
+        padding-block: 44px;
+      }
+
+      .end {
+        padding-block: 64px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .wrap {
+        padding-inline: 20px;
+      }
+
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+
+      .brand {
+        font-size: 1.2rem;
+      }
+
+      header nav {
+        width: 100%;
+        gap: 10px 20px;
+      }
+
+      header nav a {
+        font-size: .9rem;
+      }
+
+      .policy-sidebar nav {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 16px;
+      }
+
+      .hero h1 {
+        font-size: clamp(2.8rem, 13vw, 5rem);
+      }
+
+      .policy-section {
+        padding-block: 28px;
+      }
+
+      footer .wrap {
+        align-items: flex-start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Header -->
+
+  <div class="top">
+    <header class="wrap">
+      <a class="brand" href="/gscanner/">
+        <img src="../assets/logo.svg" alt="GScanner logo">
+        <span>GScanner <small>by WidgetTree</small></span>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <a href="/gscanner/">Home</a>
+        <a href="/gscanner/#features">Features</a>
+        <a href="/gscanner/privacy/" aria-current="page">Privacy Policy</a>
+        <a href="/gscanner/terms/">Terms</a>
+        <a href="/gscanner/deletion/">Data Deletion</a>
+      </nav>
+    </header>
+
+    <!-- Hero -->
+
+    <div class="wrap hero">
+      <h1>Privacy is personal.</h1>
+      <p>
+        Your scans, IDs, and documents belong on your device. GScanner is built
+        local-first with on-device OCR and zero cloud servers.
+      </p>
+
+      <div class="hero-meta">
+        <span>Updated: 19 October 2026</span>
+        <span>Package: com.widgettree.gscanner</span>
+        <span>Publisher: WidgetTree</span>
+      </div>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- Statement -->
+
+    <section class="statement">
+      <div class="wrap">
+        <h2>Zero cloud servers.</h2>
+        <p>
+          All document scanning, image filtering, optical character recognition (OCR),
+          signature placement, and PDF generation occur directly on your device.
+          We do not require account registration, and your private documents are
+          never uploaded to any WidgetTree server.
+        </p>
+      </div>
+    </section>
+
+    <!-- Policy Content -->
+
+    <section class="policy">
+      <div class="wrap policy-layout">
+
+        <aside class="policy-sidebar">
+          <h2>Privacy Policy</h2>
+          <p>
+            Everything you need to know about how GScanner handles your documents,
+            permissions, and device data.
+          </p>
+
+          <nav aria-label="Policy sections">
+            <a href="#summary">01. Summary</a>
+            <a href="#documents">02. Documents</a>
+            <a href="#ml-kit">03. Google ML Kit</a>
+            <a href="#permissions">04. Permissions</a>
+            <a href="#sharing">05. Sharing</a>
+            <a href="#retention">06. Retention</a>
+            <a href="#security">07. Security</a>
+            <a href="#ads">08. Accounts &amp; Ads</a>
+            <a href="#children">09. Children</a>
+            <a href="#changes">10. Changes</a>
+            <a href="#contact">11. Contact</a>
+          </nav>
+        </aside>
+
+        <div class="policy-content">
+
+          <div class="policy-intro">
+            <p>
+              Welcome to <strong>GScanner</strong> (&ldquo;we,&rdquo; &ldquo;our,&rdquo;
+              or &ldquo;us&rdquo;), published by <strong>WidgetTree</strong>. We are
+              committed to protecting your privacy and ensuring you have complete
+              sovereignty over your documents. This Privacy Policy describes how GScanner
+              handles information when you use our mobile application (Android package
+              <span class="code-pill">com.widgettree.gscanner</span>).
+            </p>
+            <p>
+              GScanner is a local-first document scanning and PDF utility. We believe
+              your private papers, IDs, notes, and scans should stay private. Unlike
+              traditional cloud scanner applications, <strong>WidgetTree does not operate
+              remote servers or cloud databases</strong> that collect or store your scanned
+              documents or personal files. Everything you scan, recognize, or edit is
+              processed and kept directly on your device.
+            </p>
+          </div>
+
+          <section class="policy-section" id="summary">
+            <h2>1. Summary of Key Principles</h2>
+            <ul>
+              <li><strong>Local-First Document Library:</strong> Your scans, originals, recognized text, folders, notes, favorites, Trash, saved handwritten signatures, and watermark presets reside in your device's private app storage.</li>
+              <li><strong>No Developer Servers:</strong> WidgetTree does not operate remote databases or user signup systems. There are no accounts, passwords, or cloud user profiles to manage.</li>
+              <li><strong>On-Device OCR &amp; Processing:</strong> Image enhancement, perspective correction, page cropping, and Latin-script text recognition run locally on your device hardware.</li>
+              <li><strong>User-Directed Sharing &amp; Backups:</strong> When you share, print, or export a PDF or backup ZIP, files are sent only to the specific destination you select via standard Android system pickers and temporary grants.</li>
+              <li><strong>No Document Profiling:</strong> Your scanned documents and extracted OCR text are never read or used to profile your document habits.</li>
+            </ul>
+          </section>
+
+          <section class="policy-section" id="documents">
+            <h2>2. Documents and Information Stored on Your Device</h2>
+            <p>GScanner accesses documents that you scan using your camera or explicitly select to import. Within the app, your private library may contain:</p>
+            <ul>
+              <li><strong>Page Images &amp; Originals:</strong> Scanned photographs, cropped page images, and original capture files.</li>
+              <li><strong>Recognized Text:</strong> Text extracted on-device via OCR for search, editing, copying, and text export.</li>
+              <li><strong>Organization Data:</strong> Document names, custom folders, page tags, creation timestamps, favorites, and notes.</li>
+              <li><strong>Annotations &amp; Presets:</strong> Saved handwritten signatures, custom watermark presets, and display preferences.</li>
+              <li><strong>Trash &amp; Recovery:</strong> Deleted documents retained temporarily in Trash until permanently emptied.</li>
+            </ul>
+            <p>This information is processed exclusively to deliver document scanning, enhancement, OCR, PDF generation, backup, and sharing features. All document image processing and recognition occur on your hardware; GScanner does not operate a server that receives or stores your document library.</p>
+          </section>
+
+          <section class="policy-section" id="ml-kit">
+            <h2>3. Google ML Kit and Google Play Services</h2>
+            <p>GScanner utilizes the <strong>Google ML Kit Document Scanner API</strong> through Google Play services and a bundled Latin-script text-recognition model.</p>
+            <ul>
+              <li><strong>On-Device Scanning:</strong> The visual scanning flow, edge detection, perspective transformation, and character recognition execute directly on your device. Required scanner components may be downloaded automatically via Google Play services upon first use.</li>
+              <li><strong>Google SDK Technical Diagnostics:</strong> Separately from document image processing, Google's ML Kit SDK collects certain technical diagnostic data as documented in Google's developer disclosures. This includes device and app information, installation identifiers, performance measurements, API configurations, feature input/output dimensions, feature events, and error codes for diagnostics and reliability. Depending on the component, Google may also record a device identifier.</li>
+              <li><strong>Security &amp; Google Retention:</strong> Google states that the diagnostic telemetry collected by ML Kit is encrypted in transit using HTTPS and is not sold or transferred by ML Kit to third parties. Google manages this telemetry under its own policies. For complete details, consult Google's official disclosures:
+                <br>&bull; <a href="https://developers.google.com/ml-kit/android-data-disclosure" target="_blank" rel="noopener noreferrer">Google ML Kit Android Data Disclosure</a>
+                <br>&bull; <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>
+              </li>
+            </ul>
+          </section>
+
+          <section class="policy-section" id="permissions">
+            <h2>4. Permissions and File Access</h2>
+            <p>GScanner follows the principle of least privilege, requesting only permissions strictly needed to perform scanner operations:</p>
+            <ul>
+              <li><strong>Camera (<span class="code-pill">android.permission.CAMERA</span>):</strong> Smart scan delegates camera capture to Google Play services. Direct camera capture opens your installed camera app with temporary file access. GScanner only accesses photos captured during that active scanning session.</li>
+              <li><strong>Storage &amp; Media Access (<span class="code-pill">READ_MEDIA_IMAGES</span> / Storage Access Framework):</strong> Import and Save functions utilize native Android system file pickers. GScanner only accesses files or folder destinations you explicitly tap and select. GScanner <strong>does not</strong> request broad all-files access (<span class="code-pill">MANAGE_EXTERNAL_STORAGE</span>) or general background photo library scanning.</li>
+              <li><strong>Internet Access (<span class="code-pill">android.permission.INTERNET</span>):</strong> Internet connectivity supports Google Play services SDK module downloads and technical diagnostics. It is <strong>never</strong> used by GScanner to upload your scanned pages or private library.</li>
+              <li><strong>Permissions We Do NOT Request:</strong> GScanner does not request access to your contacts, physical location, microphone, SMS, call logs, calendar, or background push notifications.</li>
+            </ul>
+          </section>
+
+          <section class="policy-section" id="sharing">
+            <h2>5. Sharing, Printing, and Cloud Destinations</h2>
+            <p>When you choose <strong>Share</strong>, <strong>Print</strong>, <strong>Save to Device</strong>, or create a backup ZIP, GScanner generates the file locally and provides it through Android's secure <span class="code-pill">FileProvider</span> (<span class="code-pill">com.widgettree.gscanner.files</span>) using temporary, read-only content URIs.</p>
+            <ul>
+              <li>The destination service you select (such as Google Drive, Gmail, WhatsApp, or your device's print spooler) receives the content you choose to transmit. Those third-party services process your documents according to their own terms and privacy policies.</li>
+              <li>GScanner does not automatically synchronize your scans to a developer-operated cloud account.</li>
+              <li>We never sell your document content or upload your personal files to any WidgetTree server.</li>
+            </ul>
+          </section>
+
+          <section class="policy-section" id="retention">
+            <h2>6. Retention and Data Deletion</h2>
+            <p>You maintain complete control over data retention and deletion:</p>
+            <ul>
+              <li><strong>Active Library:</strong> Documents remain on your device until you choose to delete them, clear app storage, or uninstall the app.</li>
+              <li><strong>Trash:</strong> Moving a document to Trash keeps it safely recoverable. Trash does not automatically empty. Permanent removal occurs when you select <em>Settings &rarr; Trash &rarr; Delete forever</em>.</li>
+              <li><strong>Export Copies &amp; Presets:</strong> You can clear generated export files anytime via <em>Settings &rarr; Clear export copies</em>. Saved signatures and watermark presets have individual delete controls within their respective tool dialogs.</li>
+              <li><strong>Complete Removal:</strong> You can permanently wipe all local GScanner data at any time by navigating to Android Settings &rarr; Apps &rarr; GScanner &rarr; Storage &rarr; <strong>Clear data / Clear storage</strong>, or by uninstalling the application. This immediately deletes the local database, scanned originals, recognized text, saved signatures, and settings.</li>
+              <li>For step-by-step deletion procedures, refer to our dedicated <a href="/gscanner/deletion/">Data Deletion Instructions</a>.</li>
+            </ul>
+          </section>
+
+          <section class="policy-section" id="security">
+            <h2>7. Security and Backup Architecture</h2>
+            <ul>
+              <li><strong>App Sandbox Protection:</strong> Your private library is saved inside Android app-private internal storage, protected by the operating system's sandboxing security model. Other installed apps cannot access your private scan files without your direct action.</li>
+              <li><strong>Disabled Auto Cloud Backup:</strong> Android automatic cloud backup is explicitly disabled (<span class="code-pill">android:allowBackup="false"</span>) to ensure unencrypted document copies are not silently duplicated to third-party cloud mirrors.</li>
+              <li><strong>User Backups:</strong> Backup ZIP archives generated by GScanner contain full-resolution page images, OCR text, notes, and signatures. GScanner does not apply custom password encryption to backup archives; you should always store your backup archives in a secure, encrypted personal storage location.</li>
+            </ul>
+          </section>
+
+          <section class="policy-section" id="ads">
+            <h2>8. Accounts, Purchases, and Advertising</h2>
+            <p>Regarding accounts, billing, and advertising in GScanner:</p>
+            <ul>
+              <li><strong>No User Accounts:</strong> You do not need to register with an email, phone number, or password to use any feature of the app.</li>
+              <li><strong>Third-Party Advertising:</strong> GScanner may display advertisements provided by third-party ad networks. Those providers process advertising identifiers and diagnostic signals according to their own privacy policies; they never receive access to your local scanned documents or OCR text.</li>
+              <li><strong>No Forced Subscriptions:</strong> Core local scanning remains available without requiring a WidgetTree account or cloud subscription.</li>
+            </ul>
+          </section>
+
+          <section class="policy-section" id="children">
+            <h2>9. Children's Privacy</h2>
+            <p>GScanner is a general-purpose document utility designed for productivity. It is not directed at children under the age of 13, and we do not knowingly collect or solicit personal information from children. Because all document operations remain strictly on the local device, parents and guardians can rest assured that no children's data is gathered or shared by WidgetTree.</p>
+          </section>
+
+          <section class="policy-section" id="changes">
+            <h2>10. Changes to this Privacy Policy</h2>
+            <p>We may update this Privacy Policy from time to time to reflect modifications in application functionality, Google Play developer policies, or applicable legal standards. When revisions are published, the &ldquo;Updated&rdquo; date at the top of this page will be revised accordingly. We encourage you to review this policy periodically.</p>
+          </section>
+
+          <section class="policy-section" id="contact">
+            <h2>11. Contact Us</h2>
+            <p>If you have any questions, feedback, or data privacy enquiries regarding GScanner or WidgetTree, please contact us at:</p>
+            <p>
+              <strong>Publisher:</strong> WidgetTree<br>
+              <strong>Email:</strong> <a href="mailto:widgettree.dev@gmail.com">widgettree.dev@gmail.com</a><br>
+              <strong>Google Play Listing:</strong> <a href="https://play.google.com/store/apps/details?id=com.widgettree.gscanner" target="_blank" rel="noopener noreferrer">play.google.com/store/apps/details?id=com.widgettree.gscanner</a>
+            </p>
+          </section>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing -->
+
+    <section class="end">
+      <div class="wrap">
+        <h2>Your scans. Your data. Your privacy.</h2>
+        <p>
+          Local-first document scanning and OCR with GScanner by WidgetTree.
+        </p>
+
+        <a class="playstore-link" href="https://play.google.com/store/apps/details?id=com.widgettree.gscanner" target="_blank" rel="noopener noreferrer">
+          <img class="playstore" src="../assets/playstore.png" width="180" height="53" alt="Get it on Google Play">
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 WidgetTree. All rights reserved.</span>
+
+      <nav aria-label="Footer navigation">
+        <a href="/gscanner/">Home</a>
+        <a href="/gscanner/privacy/">Privacy Policy</a>
+        <a href="/gscanner/terms/">Terms of Use</a>
+        <a href="/gscanner/deletion/">Data Deletion</a>
+        <a href="mailto:widgettree.dev@gmail.com">widgettree.dev@gmail.com</a>
+      </nav>
+    </div>
+  </footer>
+
+</body>
+</html>

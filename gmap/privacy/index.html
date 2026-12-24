@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
+  <link rel="apple-touch-icon" href="../assets/logo.svg">
+  <link rel="canonical" href="https://widgettree.online/gmap/privacy/">
+  <script>
+    if (location.protocol !== 'file:' && location.pathname.endsWith('/index.html')) {
+      history.replaceState(null, '', location.pathname.slice(0, -10) + location.search + location.hash);
+    }
+  </script>
+
+  <title>Privacy Policy - GMap: QR GPS Map Camera by WidgetTree</title>
+  <meta name="description" content="Privacy Policy for GMap: QR GPS Map Camera by WidgetTree. Learn how our local-first architecture protects your photos, videos, and location data with zero cloud servers.">
+  <meta name="author" content="WidgetTree">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --g: #1FC463;
+      --g-dark: #087A38;
+      --w: #fff;
+      --k: #000;
+      --muted: #444;
+      --soft: #eef7f1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--w);
+      color: var(--k);
+      font: 400 1.05rem/1.6 Archivo, system-ui, sans-serif;
+    }
+
+    .wrap {
+      max-width: 1180px;
+      margin: auto;
+      padding-inline: 24px;
+    }
+
+    a {
+      color: inherit;
+      text-underline-offset: 4px;
+    }
+
+    :focus-visible {
+      outline: 3px solid currentColor;
+      outline-offset: 3px;
+    }
+
+    h1, h2, h3 {
+      font-weight: 900;
+      font-stretch: 115%;
+      line-height: .98;
+      letter-spacing: -.035em;
+    }
+
+    h1 {
+      font-size: clamp(3rem, 10vw, 8rem);
+    }
+
+    h2 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+    }
+
+    h3 {
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+    }
+
+    /* Header */
+
+    .top {
+      background: var(--g);
+      color: var(--k);
+    }
+
+    header, nav, .brand, footer .wrap {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px 28px;
+    }
+
+    header {
+      justify-content: space-between;
+      padding-block: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+      min-width: 0;
+      max-width: 100%;
+      text-decoration: none;
+      font-weight: 900;
+      font-size: 1.3rem;
+      line-height: 1.15;
+    }
+
+    .brand img {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      display: block;
+      object-fit: cover;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+    }
+
+    .brand span {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      white-space: normal;
+    }
+
+    .brand small {
+      font-size: .8rem;
+      font-weight: 600;
+    }
+
+    nav a {
+      text-decoration: none;
+      font-weight: 700;
+      font-size: .95rem;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    /* Hero */
+
+    .hero {
+      padding-block: 64px 90px;
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      max-width: 34em;
+      margin-top: 28px;
+      font-weight: 500;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 32px;
+      margin-top: 32px;
+      font-size: .95rem;
+      font-weight: 700;
+    }
+
+    /* Privacy statement */
+
+    .statement {
+      background: var(--k);
+      color: var(--w);
+      padding-block: 56px;
+    }
+
+    .statement h2 {
+      color: var(--g);
+      margin-bottom: 24px;
+    }
+
+    .statement p {
+      max-width: 44em;
+      font-size: 1.2rem;
+    }
+
+    /* Policy content */
+
+    .policy {
+      padding-block: 100px;
+    }
+
+    .policy-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    .policy-sidebar {
+      position: sticky;
+      top: 32px;
+    }
+
+    .policy-sidebar h2 {
+      margin-bottom: 20px;
+    }
+
+    .policy-sidebar p {
+      color: var(--muted);
+      max-width: 22em;
+      margin-bottom: 24px;
+    }
+
+    .policy-sidebar nav {
+      display: block;
+    }
+
+    .policy-sidebar a {
+      display: block;
+      padding: 10px 0;
+      border-top: 1px solid var(--k);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: .95rem;
+    }
+
+    .policy-sidebar a:last-child {
+      border-bottom: 1px solid var(--k);
+    }
+
+    .policy-sidebar a:hover {
+      color: var(--g-dark);
+    }
+
+    .policy-content {
+      min-width: 0;
+    }
+
+    .policy-intro {
+      padding-bottom: 32px;
+    }
+
+    .policy-intro p {
+      margin-bottom: 16px;
+      color: var(--muted);
+    }
+
+    .policy-intro p:last-child {
+      margin-bottom: 0;
+    }
+
+    .policy-intro strong {
+      color: var(--k);
+      font-weight: 800;
+    }
+
+    .policy-section {
+      padding: 32px 0;
+      border-top: 2px solid var(--k);
+      scroll-margin-top: 32px;
+    }
+
+    .policy-section h2 {
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      margin-bottom: 24px;
+    }
+
+    .policy-section h3 {
+      margin-top: 32px;
+      font-size: 1.35rem;
+    }
+
+    .policy-section p {
+      margin-bottom: 16px;
+      color: var(--muted);
+    }
+
+    .policy-section strong {
+      color: var(--k);
+      font-weight: 800;
+    }
+
+    .policy-section ul {
+      padding-left: 24px;
+      margin: 16px 0 24px;
+    }
+
+    .policy-section li {
+      padding-left: 4px;
+      margin-bottom: 12px;
+      color: var(--muted);
+    }
+
+    .policy-section li strong {
+      color: var(--k);
+    }
+
+    .policy-section a {
+      color: var(--g-dark);
+      font-weight: 700;
+    }
+
+    .policy-section a:hover {
+      color: var(--k);
+    }
+
+    .code-pill {
+      display: inline;
+      background: var(--soft);
+      color: var(--k);
+      border: 1px solid var(--g);
+      padding: 1px 6px;
+      font-size: .85rem;
+      overflow-wrap: anywhere;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 600;
+    }
+
+    /* Closing section */
+
+    .end {
+      background: var(--g);
+      color: var(--k);
+      padding-block: 80px;
+    }
+
+    .end h2 {
+      max-width: 12em;
+      font-size: clamp(2.8rem, 7vw, 6rem);
+    }
+
+    .end p {
+      margin-top: 24px;
+      font-size: 1.15rem;
+      font-weight: 500;
+    }
+
+    .playstore-link {
+      display: inline-block;
+      margin-top: 28px;
+      line-height: 0;
+      border-radius: 10px;
+      transition: transform .2s ease;
+    }
+
+    .playstore-link:hover {
+      transform: scale(1.04);
+    }
+
+    .playstore {
+      display: block;
+      width: 180px;
+      height: auto;
+      object-fit: contain;
+    }
+
+    /* Footer */
+
+    footer {
+      background: var(--k);
+      color: var(--w);
+      padding-block: 36px;
+      font-size: .92rem;
+    }
+
+    footer .wrap {
+      justify-content: space-between;
+    }
+
+    footer nav a {
+      color: var(--w);
+    }
+
+    footer a:hover {
+      color: var(--g);
+    }
+
+    /* Responsive */
+
+    @media (max-width: 820px) {
+      .policy-layout {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .policy-sidebar {
+        position: static;
+      }
+
+      .policy-sidebar nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 20px;
+      }
+
+      .policy-sidebar a {
+        border-bottom: none;
+      }
+
+      .policy-sidebar a:last-child {
+        border-bottom: none;
+      }
+
+      .hero {
+        padding-block: 40px 64px;
+      }
+
+      .policy {
+        padding-block: 64px;
+      }
+
+      .statement {
+        padding-block: 44px;
+      }
+
+      .end {
+        padding-block: 64px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .wrap {
+        padding-inline: 20px;
+      }
+
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+
+      .brand {
+        font-size: 1.15rem;
+      }
+
+      header nav {
+        width: 100%;
+        gap: 10px 20px;
+      }
+
+      header nav a {
+        font-size: .9rem;
+      }
+
+      .policy-sidebar nav {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 16px;
+      }
+
+      .hero h1 {
+        font-size: clamp(2.8rem, 13vw, 5rem);
+      }
+
+      .policy-section {
+        padding-block: 28px;
+      }
+
+      footer .wrap {
+        align-items: flex-start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Header -->
+
+  <div class="top">
+    <header class="wrap">
+      <a class="brand" href="/gmap/">
+        <img src="../assets/logo.svg" alt="GMap: QR GPS Map Camera logo">
+        <span>
+          <strong>GMap</strong>
+          <small>by WidgetTree</small>
+        </span>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <a href="/gmap/">Home</a>
+        <a href="/gmap/#features">Features</a>
+        <a href="/gmap/#privacy">Your data</a>
+        <a href="/gmap/privacy/" aria-current="page">Privacy Policy</a>
+      </nav>
+    </header>
+
+    <!-- Hero -->
+
+    <div class="wrap hero" id="top">
+      <h1>Privacy is local.</h1>
+      <p>
+        Your photos, videos, and coordinates belong to you. GMap: QR GPS Map Camera
+        is built local-first to keep everything on your device, under your control.
+      </p>
+
+      <div class="hero-meta">
+        <span>Effective Date: October 19, 2026</span>
+        <span>Product: GMap: QR GPS Map Camera</span>
+        <span>Publisher: WidgetTree</span>
+      </div>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- Privacy Statement -->
+
+    <section class="statement">
+      <div class="wrap">
+        <h2>Zero cloud servers.</h2>
+        <p>
+          We do not host remote databases or user registration backends to store
+          your media. Your photos, videos, and GPS coordinates never leave your
+          device without your explicit sharing action.
+        </p>
+      </div>
+    </section>
+
+    <!-- Policy Content -->
+
+    <section class="policy">
+      <div class="wrap policy-layout">
+
+        <aside class="policy-sidebar">
+          <h2>Privacy Policy</h2>
+          <p>
+            Everything you need to know about how GMap: QR GPS Map Camera handles
+            your device data and permissions.
+          </p>
+
+          <nav aria-label="Policy sections">
+            <a href="#overview">01. Overview</a>
+            <a href="#permissions">02. Permissions</a>
+            <a href="#storage">03. Security</a>
+            <a href="#sharing">04. Sharing</a>
+            <a href="#third-party">05. Third-Party</a>
+            <a href="#children">06. Children</a>
+            <a href="#changes">07. Changes</a>
+            <a href="#contact">08. Contact</a>
+          </nav>
+        </aside>
+
+        <div class="policy-content">
+
+          <div class="policy-intro">
+            <p>
+              Welcome to <strong>GMap: QR GPS Map Camera</strong> (&ldquo;we,&rdquo;
+              &ldquo;our,&rdquo; or &ldquo;us&rdquo;), published by <strong>WidgetTree</strong>.
+              We are deeply committed to protecting your privacy and ensuring you have
+              complete sovereignty over your captured photos, videos, and geographical data.
+              This Privacy Policy explains how GMap: QR GPS Map Camera handles your device
+              data and permissions when you use our mobile application (the &ldquo;App&rdquo;).
+            </p>
+            <p>
+              GMap: QR GPS Map Camera is an on-device, local-first geotagging camera
+              application designed for personal travel, engineering fieldwork, project
+              reporting, and on-site documentation. Unlike traditional cloud-connected
+              camera apps, <strong>we do not operate proprietary servers, cloud databases,
+              or remote user tracking backends</strong>. All media, GPS logs, addresses,
+              and inspection reports remain under your exclusive control on your local device.
+            </p>
+          </div>
+
+          <section class="policy-section" id="overview">
+            <h2>1. Summary of Key Principles</h2>
+            <ul>
+              <li><strong>Local-First Storage:</strong> All captured photos, high-resolution videos, stamped overlays, journey routes, and before/after comparison pairs are stored locally on your device storage (DCIM/Gallery or custom user folders).</li>
+              <li><strong>No Remote User Accounts:</strong> You do not need to register, create an account, provide an email address, or log into our servers to use any feature of the App.</li>
+              <li><strong>Real-Time On-Device Geotagging:</strong> GPS coordinate calculations, Plus Code generation, compass orientation, altitude readings, and timestamp overlays are rendered directly on your device CPU/GPU at the moment of capture.</li>
+              <li><strong>Transparent Permission Usage:</strong> We only request system permissions (Camera, Location, Storage, Microphone) that are strictly necessary to provide the live camera viewfinder, geotagging stamps, and video audio recording.</li>
+            </ul>
+          </section>
+
+          <section class="policy-section" id="permissions">
+            <h2>2. Information and Permissions We Access &amp; Why</h2>
+
+            <h3>A. Camera Permission</h3>
+            <ul>
+              <li><strong>Permissions Requested:</strong> <span class="code-pill">android.permission.CAMERA</span> and associated hardware features (<span class="code-pill">android.hardware.camera</span>, <span class="code-pill">android.hardware.camera.autofocus</span>).</li>
+              <li><strong>Purpose:</strong> To operate the live camera preview, enable manual/auto focus, adjust exposure and white balance, and capture high-resolution photos and videos. It also supports concurrent dual-camera recording on compatible devices.</li>
+              <li><strong>Processing:</strong> The camera feed is processed entirely in your device's memory to rasterize and composite the active GPS/map stamp onto the final media file. The raw feed is never streamed, broadcast, or sent to external servers.</li>
+            </ul>
+
+            <h3>B. Location Permissions (GPS &amp; Coordinates)</h3>
+            <ul>
+              <li><strong>Permissions Requested:</strong> <span class="code-pill">android.permission.ACCESS_FINE_LOCATION</span> and <span class="code-pill">android.permission.ACCESS_COARSE_LOCATION</span>.</li>
+              <li><strong>Purpose:</strong> To retrieve your current geographical coordinates (latitude, longitude, elevation/altitude, heading/bearing, and GPS accuracy) and embed them into your chosen stamp template, watermark, and metadata.</li>
+              <li><strong>Reverse Geocoding:</strong> To display human-readable street names, localities, administrative areas, and country names, the App performs reverse geocoding using native Android/iOS system services or direct geocoding endpoints.</li>
+              <li><strong>Manual Location Mode:</strong> If you prefer not to use live GPS, you can select or input custom manual coordinates/addresses from the built-in location editor. Live location access can be revoked at any time in system settings without breaking offline manual capture.</li>
+              <li><strong>Storage:</strong> Location data is saved only as part of the image pixels/video frames and standard local EXIF metadata of the files you capture. It is never uploaded to any analytics or server log.</li>
+            </ul>
+
+            <h3>C. Storage &amp; Photo Gallery Permissions</h3>
+            <ul>
+              <li><strong>Permissions Requested:</strong> <span class="code-pill">android.permission.READ_MEDIA_IMAGES</span>, <span class="code-pill">android.permission.READ_MEDIA_VIDEO</span>, <span class="code-pill">android.permission.READ_MEDIA_AUDIO</span>, <span class="code-pill">android.permission.ACCESS_MEDIA_LOCATION</span> (Android 13+) and legacy <span class="code-pill">READ_EXTERNAL_STORAGE</span> / <span class="code-pill">WRITE_EXTERNAL_STORAGE</span> (pre-Android 13).</li>
+              <li><strong>Purpose:</strong> To save your stamped photos, recorded videos, comparison photos, and generated PDF/Excel reports to your public DCIM/Gallery directory (<span class="code-pill">DCIM/GPS Map Camera</span>) or user-selected custom storage folders, and to display captured thumbnails within the in-app gallery.</li>
+              <li><strong>User Data Control:</strong> The App only accesses photos created by the App or specifically chosen by you for side-by-side comparison or inspection report generation. We never scan, index, or upload your private photo albums.</li>
+            </ul>
+
+            <h3>D. Audio &amp; Microphone Permission</h3>
+            <ul>
+              <li><strong>Permissions Requested:</strong> <span class="code-pill">android.permission.RECORD_AUDIO</span>.</li>
+              <li><strong>Purpose:</strong> To record audio when recording videos in video mode with sound enabled.</li>
+              <li><strong>Optional:</strong> Sound recording can be muted at any time using the in-camera sound toggle. When muted, videos are encoded with an empty/silent audio track, and microphone input is ignored.</li>
+            </ul>
+
+            <h3>E. Internet &amp; Network State</h3>
+            <ul>
+              <li><strong>Permissions Requested:</strong> <span class="code-pill">android.permission.INTERNET</span> and <span class="code-pill">android.permission.ACCESS_NETWORK_STATE</span>.</li>
+              <li><strong>Purpose:</strong> Used solely to load interactive Google Map tiles inside stamps, retrieve geocoded place names, and download offline translation language models via Google ML Kit on your initial setup.</li>
+              <li><strong>Offline Capability:</strong> The App is fully functional offline. When offline, stamps use cached map previews, offline GPS coordinates, and existing placemarks without requiring active internet connectivity.</li>
+            </ul>
+
+            <h3>F. Motion Sensors (Accelerometer &amp; Compass)</h3>
+            <ul>
+              <li><strong>Purpose:</strong> To calculate real-time roll/pitch angles for the camera horizon level indicator, determine device orientation for upright stamp placement, and display cardinal compass headings (e.g., &plusmn;210&deg; SW).</li>
+              <li><strong>Processing:</strong> Sensor data is processed entirely in memory at 30Hz and is never logged, stored, or transmitted remotely.</li>
+            </ul>
+          </section>
+
+          <section class="policy-section" id="storage">
+            <h2>3. Data Storage, Security &amp; Retention</h2>
+            <p>
+              Because GMap: QR GPS Map Camera is built with a local-first design philosophy,
+              your security and privacy are fundamentally protected by design:
+            </p>
+            <ul>
+              <li><strong>Sandboxed Operating System Security:</strong> All user preferences, template custom configurations, and custom note entries are stored using encrypted/sandboxed local key-value storage (GetStorage) protected by Android/iOS platform isolation.</li>
+              <li><strong>No Developer Tracking Servers:</strong> We do not operate remote servers to track your captured photos, videos, or GPS coordinates. If the App displays third-party advertisements, those ad providers handle ad-related data under their own privacy policies and never receive your local photos, videos, or EXIF location history from us.</li>
+              <li><strong>Local File Deletion:</strong> Deleting a captured photo, video, journey record, or inspection report within the in-app gallery or files manager deletes it directly from your physical storage.</li>
+            </ul>
+          </section>
+
+          <section class="policy-section" id="sharing">
+            <h2>4. Sharing of Information</h2>
+            <p>
+              <strong>We do not sell, rent, trade, monetise, or transmit your personal data,
+              media, or location to third parties.</strong>
+            </p>
+            <p>
+              Any sharing of media, reports, or coordinates is strictly <strong>user-initiated</strong>:
+            </p>
+            <ul>
+              <li>When you tap the <strong>Share</strong> button on a captured photo, video, or PDF report, the App invokes the native Android/iOS system share sheet (e.g., WhatsApp, Email, Google Drive, or File Manager).</li>
+              <li>The file is transferred directly to the third-party application you explicitly select, governed by that recipient service's own privacy policy.</li>
+            </ul>
+          </section>
+
+          <section class="policy-section" id="third-party">
+            <h2>5. Third-Party Services</h2>
+            <p>
+              The App integrates with standard industry platform APIs to deliver map tiles
+              and geocoding:
+            </p>
+            <ul>
+              <li><strong>Google Maps &amp; Geocoding:</strong> Map previews and reverse-geocoded place names are provided via Google Maps Platform APIs, subject to the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>.</li>
+              <li><strong>Google ML Kit:</strong> On-device text and date translation models run locally on your phone without sending source text to external cloud servers.</li>
+            </ul>
+          </section>
+
+          <section class="policy-section" id="children">
+            <h2>6. Children's Privacy</h2>
+            <p>
+              Our application is not targeted at children under the age of 13. We do not
+              collect personal information from any user, including children. Parents and
+              guardians can be assured that all captured pictures and geographical data
+              remain strictly on the local device.
+            </p>
+          </section>
+
+          <section class="policy-section" id="changes">
+            <h2>7. Changes to this Privacy Policy</h2>
+            <p>
+              We may update this Privacy Policy from time to time to reflect new camera
+              features, system permission adjustments, or updated platform legal requirements.
+              Any modifications will be posted here with an updated &ldquo;Effective Date&rdquo;.
+              We recommend reviewing this page periodically.
+            </p>
+          </section>
+
+          <section class="policy-section" id="contact">
+            <h2>8. Contact Us</h2>
+            <p>
+              If you have any questions, feedback, or inquiries regarding this Privacy Policy
+              or the security of your data, please contact our team at:
+            </p>
+            <p>
+              <strong>Product:</strong> GMap: QR GPS Map Camera<br>
+              <strong>Publisher:</strong> WidgetTree<br>
+              <strong>Email:</strong>
+              <a href="mailto:widgettree.dev@gmail.com">widgettree.dev@gmail.com</a>
+            </p>
+          </section>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing -->
+
+    <section class="end">
+      <div class="wrap">
+        <h2>Your photos. Your GPS. Your privacy.</h2>
+        <p>
+          Local-first geotagging with GMap: QR GPS Map Camera by WidgetTree.
+        </p>
+
+        <!-- TODO: Replace with exact Play Store package ID URL once published -->
+        <a class="playstore-link"
+          href="https://play.google.com/store/search?q=GMap%20QR%20GPS%20Map%20Camera&c=apps"
+          target="_blank"
+          rel="noopener noreferrer">
+          <img class="playstore" src="../assets/playstore.png" width="180" height="53" alt="Get it on Google Play">
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 WidgetTree. All rights reserved.</span>
+
+      <nav aria-label="Footer navigation">
+        <a href="/gmap/">Home</a>
+        <a href="/gmap/privacy/">Privacy Policy</a>
+        <a href="mailto:widgettree.dev@gmail.com">widgettree.dev@gmail.com</a>
+      </nav>
+    </div>
+  </footer>
+
+</body>
+</html>

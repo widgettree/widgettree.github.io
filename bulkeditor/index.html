@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+    <link rel="apple-touch-icon" href="assets/logo.svg">
+    <link rel="canonical" href="https://widgettree.online/bulkeditor/">
+    <script>
+        if (location.protocol !== 'file:' && location.pathname.endsWith('/index.html')) {
+            history.replaceState(null, '', location.pathname.slice(0, -10) + location.search + location.hash);
+        }
+    </script>
+
+    <title>Bulk Image by WidgetTree</title>
+
+    <meta name="description"
+        content="Bulk Image by WidgetTree generates personalized certificates, images, QR codes and barcodes offline from XLSX, CSV or TSV data with zero cloud servers.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* =========================================
+           1. ROOT & GLOBAL STYLES
+        ========================================= */
+
+        :root {
+            --emerald: #25D366;
+            --forest: #0A423B;
+            --forest-mid: #075E54;
+            --white: #ffffff;
+            --grey: #c3dbd4;
+            --soft: #E9FDF0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--white);
+            color: var(--forest);
+            font: 400 1.05rem/1.6 Archivo, system-ui, sans-serif;
+        }
+
+        .wrap {
+            max-width: 1180px;
+            margin-inline: auto;
+            padding-inline: 24px;
+        }
+
+        a {
+            color: inherit;
+            text-underline-offset: 4px;
+        }
+
+        :focus-visible {
+            outline: 3px solid currentColor;
+            outline-offset: 3px;
+        }
+
+        h1,
+        h2 {
+            font-weight: 900;
+            font-stretch: 115%;
+            line-height: .98;
+            letter-spacing: -.035em;
+        }
+
+        h1 {
+            font-size: clamp(3rem, 10vw, 8.5rem);
+        }
+
+        h2 {
+            font-size: clamp(2.2rem, 5vw, 4rem);
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            line-height: 1.25;
+            margin-bottom: 8px;
+        }
+
+
+        /* =========================================
+           2. HEADER & NAVIGATION
+        ========================================= */
+
+        .top {
+            background: var(--emerald);
+            color: var(--forest);
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px 28px;
+            padding-block: 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+            min-width: 0;
+            max-width: 100%;
+            text-decoration: none;
+            font-weight: 900;
+            font-size: 1.35rem;
+            line-height: 1.2;
+            white-space: nowrap;
+        }
+
+        .brand img {
+            display: block;
+            width: 44px;
+            height: 44px;
+            flex-shrink: 0;
+            object-fit: cover;
+            padding: 0;
+            border: 0;
+            border-radius: 10px;
+            background: transparent;
+        }
+
+        .brand span {
+            display: inline-flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 6px;
+            white-space: normal;
+        }
+
+        .brand small {
+            font-size: .8rem;
+            font-weight: 500;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px 28px;
+        }
+
+        nav a {
+            text-decoration: none;
+            font-weight: 600;
+            font-size: .95rem;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+
+        /* =========================================
+           3. HERO SECTION
+        ========================================= */
+
+        .hero {
+            padding-block: 72px 104px;
+        }
+
+        .hero .sub {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 28px 40px;
+            margin-top: 40px;
+        }
+
+        .sub p {
+            flex: 1 1 320px;
+            max-width: 31em;
+            font-size: 1.25rem;
+            line-height: 1.5;
+        }
+
+        .playstore-link {
+            display: inline-block;
+            flex-shrink: 0;
+            line-height: 0;
+            border-radius: 10px;
+            transition: transform .2s ease;
+        }
+
+        .playstore-link:hover {
+            transform: scale(1.03);
+        }
+
+        .playstore {
+            display: block;
+            width: 200px;
+            max-width: 100%;
+            height: auto;
+        }
+
+
+        /* =========================================
+           4. GENERAL SECTION STYLES
+        ========================================= */
+
+        section {
+            padding-block: 104px;
+        }
+
+        .xl {
+            font-size: clamp(2.8rem, 8vw, 7rem);
+            margin-bottom: 48px;
+        }
+
+        .p {
+            background: var(--emerald);
+            color: var(--forest);
+        }
+
+        .k {
+            background: var(--forest);
+            color: var(--white);
+        }
+
+
+        /* =========================================
+           5. STICKY FEATURES SECTION
+        ========================================= */
+
+        .split {
+            display: grid;
+            grid-template-columns: 1fr 1.3fr;
+            gap: 56px;
+            align-items: stretch;
+        }
+
+        .split>h2 {
+            position: sticky;
+            top: 32px;
+            align-self: start;
+        }
+
+        .list>div {
+            padding: 28px 0;
+            border-top: 2px solid var(--forest);
+        }
+
+        .list h3 {
+            font-size: clamp(1.6rem, 3vw, 2.3rem);
+            font-weight: 900;
+            overflow-wrap: break-word;
+        }
+
+        .list p {
+            max-width: 42em;
+        }
+
+        .list>div:first-child {
+            border-top: 2px solid var(--forest);
+        }
+
+
+        /* =========================================
+           6. ACTION WORDS SECTION
+        ========================================= */
+
+        .words {
+            background: var(--forest);
+            color: var(--white);
+            padding-block: 56px;
+        }
+
+        .words ul {
+            list-style: none;
+        }
+
+        .words li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px 40px;
+            padding: 36px 0;
+            border-bottom: 1px solid #165e55;
+        }
+
+        .words li:last-child {
+            border: 0;
+        }
+
+        .words b {
+            font-size: clamp(3.6rem, 12vw, 10rem);
+            font-weight: 900;
+            font-stretch: 115%;
+            line-height: 1;
+            letter-spacing: -.045em;
+        }
+
+        .words li:last-child b {
+            color: var(--emerald);
+        }
+
+        .words span {
+            max-width: 15em;
+            font-size: 1.25rem;
+            color: var(--grey);
+        }
+
+
+        /* =========================================
+           7. THREE COLUMN LAYOUT
+        ========================================= */
+
+        .cols {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .cols article,
+        .cols>div {
+            border-top: 4px solid var(--emerald);
+            padding-top: 20px;
+        }
+
+        .cols p+p {
+            margin-top: 12px;
+        }
+
+        .cols a {
+            color: var(--emerald);
+        }
+
+
+        /* =========================================
+           8. PRIVACY SECTION
+        ========================================= */
+
+        #privacy {
+            background: var(--forest);
+            color: var(--white);
+        }
+
+        #privacy h2 {
+            margin-bottom: 56px;
+        }
+
+        #privacy h3 {
+            font-size: 1.6rem;
+            font-weight: 900;
+        }
+
+
+        /* =========================================
+           9. GIANT TYPOGRAPHY SECTION
+        ========================================= */
+
+        .giant p {
+            font-size: clamp(3rem, 11vw, 9.5rem);
+            font-weight: 900;
+            font-stretch: 115%;
+            line-height: 1;
+            letter-spacing: -.045em;
+        }
+
+        .giant.k p:last-child {
+            color: var(--emerald);
+        }
+
+
+        /* =========================================
+           10. FAQ SECTION
+        ========================================= */
+
+        details {
+            border-top: 2px solid var(--forest);
+            padding: 22px 0;
+        }
+
+        summary {
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+
+        summary+p {
+            margin-top: 10px;
+        }
+
+        .tag {
+            display: inline;
+            background: var(--soft);
+            color: var(--forest);
+            border: 1px solid #6FD6A2;
+            padding: 1px 6px;
+            font-size: .88rem;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-weight: 600;
+        }
+
+
+        /* =========================================
+           11. FINAL CALL TO ACTION
+        ========================================= */
+
+        .end {
+            background: var(--emerald);
+            color: var(--forest);
+        }
+
+        .end h2 {
+            margin-bottom: 36px;
+            max-width: 11em;
+        }
+
+
+        /* =========================================
+           12. FOOTER
+        ========================================= */
+
+        footer {
+            background: var(--forest);
+            color: var(--white);
+            padding-block: 36px;
+            font-size: .92rem;
+        }
+
+        footer .wrap {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        footer a:hover {
+            color: var(--emerald);
+        }
+
+
+        /* =========================================
+           13. TABLET RESPONSIVENESS
+        ========================================= */
+
+        @media (max-width: 820px) {
+
+            .split,
+            .cols {
+                grid-template-columns: 1fr;
+            }
+
+            .split {
+                gap: 32px;
+            }
+
+            .split>h2 {
+                position: static;
+            }
+
+            .hero {
+                padding-block: 36px 72px;
+            }
+
+            section {
+                padding-block: 72px;
+            }
+
+        }
+
+
+        /* =========================================
+           14. MOBILE RESPONSIVENESS
+        ========================================= */
+
+        @media (max-width: 600px) {
+
+            .wrap {
+                padding-inline: 20px;
+            }
+
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
+            }
+
+            .brand {
+                font-size: 1.2rem;
+            }
+
+            .brand img {
+                width: 44px;
+                height: 44px;
+            }
+
+            nav {
+                width: 100%;
+                gap: 10px 20px;
+            }
+
+            nav a {
+                font-size: .9rem;
+            }
+
+            .hero {
+                padding-block: 48px 64px;
+            }
+
+            .hero .sub {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 24px;
+                margin-top: 28px;
+            }
+
+            .sub p {
+                flex: none;
+                font-size: 1.1rem;
+            }
+
+            .playstore {
+                width: 180px;
+            }
+
+            .words li {
+                align-items: flex-start;
+            }
+
+            .words span {
+                font-size: 1.05rem;
+            }
+
+            footer .wrap {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+        }
+
+
+        /* =========================================
+           15. ACCESSIBILITY
+        ========================================= */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            html {
+                scroll-behavior: auto;
+            }
+
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+    <!-- =====================================
+         HEADER & HERO
+    ====================================== -->
+
+    <div class="top">
+
+        <header class="wrap">
+
+            <a class="brand" href="/bulkeditor/">
+
+                <img src="assets/logo.svg" alt="Bulk Image logo">
+
+                <span>Bulk Image <small>by WidgetTree</small></span>
+
+            </a>
+
+
+            <nav aria-label="Main navigation">
+
+                <a href="#features">Features</a>
+
+                <a href="#privacy">Your data</a>
+
+                <a href="/bulkeditor/privacy/">Privacy Policy</a>
+
+            </nav>
+
+        </header>
+
+
+        <div class="wrap hero">
+
+            <h1>
+                One design, hundreds ready.
+            </h1>
+
+
+            <div class="sub">
+
+                <p>
+                    Bulk Image turns spreadsheets into personalized
+                    certificates, graphics, QR codes and barcodes—right
+                    on your phone, completely offline with zero cloud servers.
+                </p>
+
+
+                <a class="playstore-link"
+                    href="https://play.google.com/store/apps/details?id=com.widgettree.bulkimage"
+                    target="_blank" rel="noopener noreferrer">
+
+                    <img class="playstore" src="assets/playstore.png" width="200" height="59"
+                        alt="Get it on Google Play">
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <main>
+
+
+        <!-- =====================================
+             IMPORT / DESIGN / GENERATE / EXPORT
+        ====================================== -->
+
+        <section class="words">
+
+            <div class="wrap">
+
+                <ul>
+
+                    <li>
+                        <b>Import.</b>
+
+                        <span>
+                            XLSX, CSV or TSV sheets, pasted text, or sequences.
+                        </span>
+                    </li>
+
+
+                    <li>
+                        <b>Design.</b>
+
+                        <span>
+                            Snap layers on canvas with 21 offline fonts and custom TTF/OTF.
+                        </span>
+                    </li>
+
+
+                    <li>
+                        <b>Encode.</b>
+
+                        <span>
+                            6 QR and barcode formats with grid and thermal roll presets.
+                        </span>
+                    </li>
+
+
+                    <li>
+                        <b>Export.</b>
+
+                        <span>
+                            PNG, JPG, vector SVG, PDFs and ZIP packs up to 600 DPI / 4K.
+                        </span>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             FEATURES SECTION
+        ====================================== -->
+
+        <section id="features">
+
+            <div class="wrap split">
+
+                <h2>
+                    Two offline workflows,
+                    one fast studio
+                </h2>
+
+
+                <div class="list">
+
+
+                    <div>
+
+                        <h3>
+                            Certificates &amp; personalized images
+                        </h3>
+
+                        <p>
+                            Import a background template, merge spreadsheet
+                            rows, design your layout on a live canvas, preview
+                            every record and export crisp batches in one run.
+                        </p>
+
+                    </div>
+
+
+                    <div>
+
+                        <h3>
+                            QR &amp; barcode generator
+                        </h3>
+
+                        <p>
+                            Create batches across 6 formats—QR, Code 128,
+                            Code 39, EAN-13, UPC-A and Data Matrix—complete with
+                            grid presets, thermal roll sizes and digital scan
+                            checks before you print.
+                        </p>
+
+                    </div>
+
+
+                    <div>
+
+                        <h3>
+                            Spreadsheets &amp; dynamic variables
+                        </h3>
+
+                        <p>
+                            Import XLSX, CSV or TSV files with multi-sheet
+                            merging, paste plain text, or generate numbered
+                            sequences. Bind tags like
+                            <span class="tag">{Name|upper}</span>,
+                            <span class="tag">{Date|dd MMM yyyy}</span> and
+                            built-in counters straight into any layer.
+                        </p>
+
+                    </div>
+
+
+                    <div>
+
+                        <h3>
+                            Precision canvas &amp; font library
+                        </h3>
+
+                        <p>
+                            Edit with universal 8-handle selection, snapping,
+                            layer locking, 80-step undo/redo, image cropping and
+                            a live watermark editor. Includes 21 bundled offline
+                            fonts—with Tamil, Devanagari and Telugu—plus custom
+                            TTF/OTF font imports.
+                        </p>
+
+                    </div>
+
+
+                    <div>
+
+                        <h3>
+                            Export, print and share anywhere
+                        </h3>
+
+                        <p>
+                            Save as PNG, JPG, vector SVG (for codes), combined
+                            PDF or individual PDFs, with optional ZIP packaging.
+                            Scale up to 600 DPI / 4K with custom filenames, Save
+                            to Downloads, native printing and direct-share
+                            shortcuts for WhatsApp, Telegram and email.
+                        </p>
+
+                    </div>
+
+
+                    <div>
+
+                        <h3>
+                            Local-first speed under the hood
+                        </h3>
+
+                        <p>
+                            Everything runs completely offline using Drift /
+                            SQLite storage and background worker isolates for
+                            heavy spreadsheet parsing, code encoding and PDF
+                            assembly—keeping the UI smooth even on large batches.
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             GETTING STARTED
+        ====================================== -->
+
+        <section>
+
+            <div class="wrap">
+
+                <h2 class="xl">
+                    Start in four steps.
+                </h2>
+
+
+                <div class="list steps">
+
+
+                    <div>
+
+                        <h3>
+                            1. Pick your workflow
+                        </h3>
+
+                        <p>
+                            Start a Certificate &amp; Image batch or jump into
+                            the streamlined QR &amp; Barcode setup.
+                        </p>
+
+                    </div>
+
+
+                    <div>
+
+                        <h3>
+                            2. Load your data
+                        </h3>
+
+                        <p>
+                            Import XLSX, CSV or TSV sheets (even across multiple
+                            sheets), paste a list or generate a sequence.
+                        </p>
+
+                    </div>
+
+
+                    <div>
+
+                        <h3>
+                            3. Design and preview
+                        </h3>
+
+                        <p>
+                            Arrange layers with dynamic tags, watermarks and
+                            offline fonts—and check scans or individual rows.
+                        </p>
+
+                    </div>
+
+
+                    <div>
+
+                        <h3>
+                            4. Export and share
+                        </h3>
+
+                        <p>
+                            Render PNG, JPG, SVG or PDF batches (optionally
+                            zipped) with custom filenames at up to 600 DPI / 4K.
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             PRIVACY SECTION
+        ====================================== -->
+
+        <section id="privacy">
+
+            <div class="wrap">
+
+                <h2>
+                    Your spreadsheets stay with you.
+                </h2>
+
+
+                <div class="cols">
+
+
+                    <div>
+
+                        <h3>
+                            100% on-device processing
+                        </h3>
+
+                        <p>
+                            Parsing, canvas rendering, barcode encoding and PDF
+                            assembly run locally in background worker isolates.
+                        </p>
+
+                    </div>
+
+
+                    <div>
+
+                        <h3>
+                            Scoped file access
+                        </h3>
+
+                        <p>
+                            Uses the OS Photo Picker and file picker only for
+                            the images and sheets you tap—no broad storage
+                            permissions.
+                        </p>
+
+                    </div>
+
+
+                    <div>
+
+                        <h3>
+                            No forced accounts
+                        </h3>
+
+                        <p>
+                            No accounts, no cloud databases and no uploading of
+                            recipient lists, spreadsheets or artwork.
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             MADE FOR REAL LIFE
+        ====================================== -->
+
+        <section class="p">
+
+            <div class="wrap">
+
+                <h2 class="xl">
+                    Made for real batches.
+                </h2>
+
+
+                <div class="list">
+
+
+                    <div>
+
+                        <h3>
+                            Schools &amp; events
+                        </h3>
+
+                        <p>
+                            Generate participant certificates, badges and passes
+                            from attendance sheets—including Tamil, Devanagari
+                            and Telugu typography.
+                        </p>
+
+                    </div>
+
+
+                    <div>
+
+                        <h3>
+                            Retail &amp; inventory
+                        </h3>
+
+                        <p>
+                            Print QR, Code 128, Code 39, EAN-13, UPC-A and Data
+                            Matrix labels on grid sheets or thermal rolls with
+                            built-in scan checks.
+                        </p>
+
+                    </div>
+
+
+                    <div>
+
+                        <h3>
+                            Creators &amp; offices
+                        </h3>
+
+                        <p>
+                            Personalize cards, invites and branded notices with
+                            live watermarks, custom TTF/OTF fonts and vector SVG
+                            or 4K exports.
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             BRAND STATEMENT
+        ====================================== -->
+
+        <section class="giant k">
+
+            <div class="wrap">
+
+                <p>100% offline.</p>
+
+                <p>No accounts.</p>
+
+                <p>No cloud servers.</p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             FAQ SECTION
+        ====================================== -->
+
+        <section>
+
+            <div class="wrap split">
+
+                <h2>
+                    Common questions
+                </h2>
+
+
+                <div>
+
+
+                    <details>
+
+                        <summary>
+                            Does Bulk Image work completely offline?
+                        </summary>
+
+                        <p>
+                            Yes. Spreadsheet parsing, fonts, canvas editing,
+                            QR/barcode encoding and PDF/image exports all run
+                            offline on your device.
+                        </p>
+
+                    </details>
+
+
+                    <details>
+
+                        <summary>
+                            Which spreadsheet formats can I import?
+                        </summary>
+
+                        <p>
+                            XLSX, CSV and TSV files (including multi-sheet
+                            merging). You can also paste text directly or
+                            generate numbered sequences.
+                        </p>
+
+                    </details>
+
+
+                    <details>
+
+                        <summary>
+                            Which QR and barcode formats are supported?
+                        </summary>
+
+                        <p>
+                            Six formats: QR, Code 128, Code 39, EAN-13, UPC-A
+                            and Data Matrix—with grid presets, thermal roll
+                            sizes, vector SVG export and digital scan checks.
+                        </p>
+
+                    </details>
+
+
+                    <details>
+
+                        <summary>
+                            Can I use regional languages or my own fonts?
+                        </summary>
+
+                        <p>
+                            Yes. Bulk Image bundles 21 offline fonts including
+                            Tamil, Devanagari and Telugu, and lets you import
+                            your own TTF or OTF font files.
+                        </p>
+
+                    </details>
+
+
+                    <details>
+
+                        <summary>
+                            What export formats and resolutions are available?
+                        </summary>
+
+                        <p>
+                            PNG, JPG, vector SVG (for codes), combined PDF and
+                            individual PDFs, with optional ZIP packaging, custom
+                            filenames and print scaling up to 600 DPI / 4K.
+                        </p>
+
+                    </details>
+
+
+                    <details>
+
+                        <summary>
+                            Does Bulk Image upload my spreadsheets or photos?
+                        </summary>
+
+                        <p>
+                            No. All files stay inside your device's private app
+                            storage unless you explicitly export or share them.
+                        </p>
+
+                    </details>
+
+
+                    <details>
+
+                        <summary>
+                            Who makes Bulk Image?
+                        </summary>
+
+                        <p>
+                            WidgetTree. Write to
+                            <a href="mailto:widgettree.dev@gmail.com">widgettree.dev@gmail.com</a>.
+                        </p>
+
+                    </details>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             FINAL DOWNLOAD SECTION
+        ====================================== -->
+
+        <section class="end">
+
+            <div class="wrap">
+
+                <h2>
+                    Your sheets, rendered and yours.
+                </h2>
+
+
+                <a class="playstore-link"
+                    href="https://play.google.com/store/apps/details?id=com.widgettree.bulkimage"
+                    target="_blank" rel="noopener noreferrer">
+
+                    <img class="playstore" src="assets/playstore.png" width="200" height="59"
+                        alt="Get it on Google Play">
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- =====================================
+         FOOTER
+    ====================================== -->
+
+    <footer>
+
+        <div class="wrap">
+
+            <span>
+                © 2026 WidgetTree. All rights reserved.
+            </span>
+
+
+            <nav aria-label="Footer navigation">
+
+                <a href="/bulkeditor/">Home</a>
+
+                <a href="/bulkeditor/privacy/">Privacy Policy</a>
+
+                <a href="mailto:widgettree.dev@gmail.com">widgettree.dev@gmail.com</a>
+
+            </nav>
+
+        </div>
+
+    </footer>
+
+
+</body>
+
+</html>

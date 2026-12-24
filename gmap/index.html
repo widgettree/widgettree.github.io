@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+    <link rel="apple-touch-icon" href="assets/logo.svg">
+    <link rel="canonical" href="https://widgettree.online/gmap/">
+    <script>
+        if (location.protocol !== 'file:' && location.pathname.endsWith('/index.html')) {
+            history.replaceState(null, '', location.pathname.slice(0, -10) + location.search + location.hash);
+        }
+    </script>
+
+    <title>GMap: QR GPS Map Camera by WidgetTree</title>
+
+    <meta name="description"
+        content="GMap: QR GPS Map Camera by WidgetTree stamps photos and HD videos with live GPS maps, encrypted QR verification codes, dual-camera views, custom templates and PDF/Excel reports — locally on your phone.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* =========================================
+           1. ROOT & GLOBAL STYLES
+        ========================================= */
+
+        :root {
+            --green: #1FC463;
+            --green-dark: #087A38;
+            --white: #ffffff;
+            --black: #000000;
+            --grey: #bbbbbb;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--white);
+            color: var(--black);
+            font: 400 1.05rem/1.6 Archivo, system-ui, sans-serif;
+        }
+
+        .wrap {
+            max-width: 1180px;
+            margin-inline: auto;
+            padding-inline: 24px;
+        }
+
+        a {
+            color: inherit;
+            text-underline-offset: 4px;
+        }
+
+        :focus-visible {
+            outline: 3px solid currentColor;
+            outline-offset: 3px;
+        }
+
+        h1,
+        h2 {
+            font-weight: 900;
+            font-stretch: 115%;
+            line-height: .98;
+            letter-spacing: -.035em;
+        }
+
+        h1 {
+            font-size: clamp(3rem, 10vw, 8.5rem);
+        }
+
+        h2 {
+            font-size: clamp(2.2rem, 5vw, 4rem);
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            line-height: 1.25;
+            margin-bottom: 8px;
+        }
+
+
+        /* =========================================
+           2. HEADER & NAVIGATION
+        ========================================= */
+
+        .top {
+            background: var(--green);
+            color: var(--black);
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px 28px;
+            padding-block: 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+            min-width: 0;
+            max-width: 100%;
+            text-decoration: none;
+            font-weight: 900;
+            font-size: 1.35rem;
+            line-height: 1.2;
+            white-space: nowrap;
+        }
+
+        .brand img {
+            display: block;
+            width: 44px;
+            height: 44px;
+            flex-shrink: 0;
+            object-fit: cover;
+            padding: 0;
+            border: 0;
+            border-radius: 10px;
+            background: transparent;
+        }
+
+        .brand span {
+            display: inline-flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 6px;
+            white-space: normal;
+        }
+
+        .brand small {
+            font-size: .8rem;
+            font-weight: 500;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px 28px;
+        }
+
+        nav a {
+            text-decoration: none;
+            font-weight: 600;
+            font-size: .95rem;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+
+        /* =========================================
+           3. HERO SECTION
+        ========================================= */
+
+        .hero {
+            padding-block: 72px 104px;
+        }
+
+        .hero .sub {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 28px 40px;
+            margin-top: 40px;
+        }
+
+        .sub p {
+            flex: 1 1 320px;
+            max-width: 30em;
+            font-size: 1.25rem;
+            line-height: 1.5;
+        }
+
+        .playstore-link {
+            display: inline-block;
+            flex-shrink: 0;
+            line-height: 0;
+            border-radius: 10px;
+            transition: transform .2s ease;
+        }
+
+        .playstore-link:hover {
+            transform: scale(1.03);
+        }
+
+        .playstore {
+            display: block;
+            width: 200px;
+            max-width: 100%;
+            height: auto;
+        }
+
+
+        /* =========================================
+           4. GENERAL SECTION STYLES
+        ========================================= */
+
+        section {
+            padding-block: 104px;
+        }
+
+        .xl {
+            font-size: clamp(2.8rem, 8vw, 7rem);
+            margin-bottom: 48px;
+        }
+
+        .g {
+            background: var(--green);
+            color: var(--black);
+        }
+
+        .k {
+            background: var(--black);
+            color: var(--white);
+        }
+
+
+        /* =========================================
+           5. STICKY FEATURES SECTION
+        ========================================= */
+
+        .split {
+            display: grid;
+            grid-template-columns: 1fr 1.3fr;
+            gap: 56px;
+            align-items: stretch;
+        }
+
+        .split>h2 {
+            position: sticky;
+            top: 32px;
+            align-self: start;
+        }
+
+        .list>div {
+            padding: 28px 0;
+            border-top: 2px solid var(--black);
+        }
+
+        .list h3 {
+            font-size: clamp(1.6rem, 3vw, 2.3rem);
+            font-weight: 900;
+            overflow-wrap: break-word;
+        }
+
+        .list p {
+            max-width: 42em;
+        }
+
+        .list>div:first-child {
+            border-top: 2px solid var(--black);
+        }
+
+
+        /* =========================================
+           6. ACTION WORDS SECTION
+        ========================================= */
+
+        .words {
+            background: var(--black);
+            color: var(--white);
+            padding-block: 56px;
+        }
+
+        .words ul {
+            list-style: none;
+        }
+
+        .words li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px 40px;
+            padding: 36px 0;
+            border-bottom: 1px solid #2a2a2a;
+        }
+
+        .words li:last-child {
+            border: 0;
+        }
+
+        .words b {
+            font-size: clamp(3.6rem, 12vw, 10rem);
+            font-weight: 900;
+            font-stretch: 115%;
+            line-height: 1;
+            letter-spacing: -.045em;
+        }
+
+        .words li:last-child b {
+            color: var(--green);
+        }
+
+        .words span {
+            max-width: 15em;
+            font-size: 1.25rem;
+            color: var(--grey);
+        }
+
+
+        /* =========================================
+           7. THREE COLUMN LAYOUT
+        ========================================= */
+
+        .cols {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .cols article,
+        .cols>div {
+            border-top: 4px solid var(--green);
+            padding-top: 20px;
+        }
+
+        .cols p+p {
+            margin-top: 12px;
+        }
+
+        .cols a {
+            color: var(--green);
+        }
+
+
+        /* =========================================
+           8. PRIVACY SECTION
+        ========================================= */
+
+        #privacy {
+            background: var(--black);
+            color: var(--white);
+        }
+
+        #privacy h2 {
+            margin-bottom: 56px;
+        }
+
+        #privacy h3 {
+            font-size: 1.6rem;
+            font-weight: 900;
+        }
+
+
+        /* =========================================
+           9. GIANT TYPOGRAPHY SECTION
+        ========================================= */
+
+        .giant p {
+            font-size: clamp(3rem, 11vw, 9.5rem);
+            font-weight: 900;
+            font-stretch: 115%;
+            line-height: 1;
+            letter-spacing: -.045em;
+        }
+
+        .giant.k p:last-child {
+            color: var(--green);
+        }
+
+
+        /* =========================================
+           10. FAQ SECTION
+        ========================================= */
+
+        details {
+            border-top: 2px solid var(--black);
+            padding: 22px 0;
+        }
+
+        summary {
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+
+        summary+p {
+            margin-top: 10px;
+        }
+
+
+        /* =========================================
+           11. FINAL CALL TO ACTION
+        ========================================= */
+
+        .end {
+            background: var(--green);
+            color: var(--black);
+        }
+
+        .end h2 {
+            margin-bottom: 36px;
+            max-width: 11em;
+        }
+
+
+        /* =========================================
+           12. FOOTER
+        ========================================= */
+
+        footer {
+            background: var(--black);
+            color: var(--white);
+            padding-block: 36px;
+            font-size: .92rem;
+        }
+
+        footer .wrap {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        footer a:hover {
+            color: var(--green);
+        }
+
+
+        /* =========================================
+           13. TABLET RESPONSIVENESS
+        ========================================= */
+
+        @media (max-width: 820px) {
+
+            .split,
+            .cols {
+                grid-template-columns: 1fr;
+            }
+
+            .split {
+                gap: 32px;
+            }
+
+            .split>h2 {
+                position: static;
+            }
+
+            .hero {
+                padding-block: 36px 72px;
+            }
+
+            section {
+                padding-block: 72px;
+            }
+
+        }
+
+
+        /* =========================================
+           14. MOBILE RESPONSIVENESS
+        ========================================= */
+
+        @media (max-width: 600px) {
+
+            .wrap {
+                padding-inline: 20px;
+            }
+
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
+            }
+
+            .brand {
+                font-size: 1.2rem;
+            }
+
+            .brand img {
+                width: 44px;
+                height: 44px;
+            }
+
+            nav {
+                width: 100%;
+                gap: 10px 20px;
+            }
+
+            nav a {
+                font-size: .9rem;
+            }
+
+            .hero {
+                padding-block: 48px 64px;
+            }
+
+            .hero .sub {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 24px;
+                margin-top: 28px;
+            }
+
+            .sub p {
+                flex: none;
+                font-size: 1.1rem;
+            }
+
+            .playstore {
+                width: 180px;
+            }
+
+            .words li {
+                align-items: flex-start;
+            }
+
+            .words span {
+                font-size: 1.05rem;
+            }
+
+            footer .wrap {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+        }
+
+
+        /* =========================================
+           15. ACCESSIBILITY
+        ========================================= */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            html {
+                scroll-behavior: auto;
+            }
+
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+    <!-- =====================================
+         HEADER & HERO
+    ====================================== -->
+
+    <div class="top">
+
+        <header class="wrap">
+
+            <a class="brand" href="/gmap/">
+
+                <img src="assets/logo.svg" alt="GMap: QR GPS Map Camera logo">
+
+                <span>GMap <small>by WidgetTree</small></span>
+
+            </a>
+
+
+            <nav aria-label="Main navigation">
+
+                <a href="#features">Features</a>
+
+                <a href="#privacy">Your data</a>
+
+                <a href="/gmap/privacy/">Privacy Policy</a>
+
+            </nav>
+
+        </header>
+
+
+        <div class="wrap hero">
+
+            <h1>
+                Every shot, mapped and proven.
+            </h1>
+
+
+            <div class="sub">
+
+                <p>
+                    GMap: QR GPS Map Camera stamps photos and HD videos
+                    with live GPS maps, encrypted QR verification codes,
+                    dual-camera views, custom templates and PDF reports—all
+                    processed locally on your phone.
+                </p>
+
+
+                <!-- TODO: Replace with exact Play Store package ID URL once published -->
+                <a class="playstore-link"
+                    href="https://play.google.com/store/search?q=GMap%20QR%20GPS%20Map%20Camera&c=apps"
+                    target="_blank" rel="noopener noreferrer">
+
+                    <img class="playstore" src="assets/playstore.png" width="200" height="59"
+                        alt="Get it on Google Play">
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <main>
+
+
+        <!-- =====================================
+             STAMP / VERIFY / RECORD / REPORT
+        ====================================== -->
+
+        <section class="words">
+
+            <div class="wrap">
+
+                <ul>
+
+                    <li>
+                        <b>Stamp.</b>
+
+                        <span>
+                            Live map tiles, GPS coordinates, altitude, compass and time.
+                        </span>
+                    </li>
+
+
+                    <li>
+                        <b>Verify.</b>
+
+                        <span>
+                            Encrypted QR codes embedded directly inside every capture.
+                        </span>
+                    </li>
+
+
+                    <li>
+                        <b>Record.</b>
+
+                        <span>
+                            HD video stamps and simultaneous dual-camera mode.
+                        </span>
+                    </li>
+
+
+                    <li>
+                        <b>Report.</b>
+
+                        <span>
+                            Bundle field photos into clean PDF and Excel reports.
+                        </span>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             FEATURES SECTION
+        ====================================== -->
+
+        <section id="features">
+
+            <div class="wrap split">
+
+                <h2>
+                    Built for proof,
+                    from field to report
+                </h2>
+
+
+                <div class="list">
+
+
+                    <div>
+
+                        <h3>
+                            Encrypted QR location codes
+                        </h3>
+
+                        <p>
+                            Generate a scannable, encrypted QR stamp containing
+                            coordinates, address, timestamp and shot details so
+                            locations can be verified without uploading media to
+                            a cloud server.
+                        </p>
+
+                    </div>
+
+
+                    <div>
+
+                        <h3>
+                            GPS stamps on photos and video
+                        </h3>
+
+                        <p>
+                            Composite live Google Map previews, latitude and
+                            longitude, Plus Codes, altitude, GPS accuracy,
+                            compass bearings and date/time directly onto both
+                            high-resolution photos and recorded HD videos.
+                        </p>
+
+                    </div>
+
+
+                    <div>
+
+                        <h3>
+                            Dual-camera capture mode
+                        </h3>
+
+                        <p>
+                            Record with front and rear cameras together on
+                            compatible devices, keeping context, horizon level
+                            and geotagged overlays locked together in one frame.
+                        </p>
+
+                    </div>
+
+
+                    <div>
+
+                        <h3>
+                            Custom stamp templates
+                        </h3>
+
+                        <p>
+                            Choose from modern cards, classic bottom banners
+                            and minimalist watermarks. Tailor fields, project
+                            notes, orientation, mute toggle and manual or live
+                            addresses for any job.
+                        </p>
+
+                    </div>
+
+
+                    <div>
+
+                        <h3>
+                            Report-based field exports
+                        </h3>
+
+                        <p>
+                            Organize captured shots, journey routes and
+                            before-and-after comparison pairs into ready-to-share
+                            PDF and Excel reports saved straight to your device.
+                        </p>
+
+                    </div>
+
+
+                    <div>
+
+                        <h3>
+                            Offline-ready with live sensors
+                        </h3>
+
+                        <p>
+                            Keep shooting when signal drops using cached map
+                            previews, offline GPS fixes, on-device ML Kit
+                            translations and real-time 30Hz accelerometer and
+                            compass leveling.
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             GETTING STARTED
+        ====================================== -->
+
+        <section>
+
+            <div class="wrap">
+
+                <h2 class="xl">
+                    Start in four steps.
+                </h2>
+
+
+                <div class="list steps">
+
+
+                    <div>
+
+                        <h3>
+                            1. Pick a template
+                        </h3>
+
+                        <p>
+                            Select your stamp layout, coordinate format,
+                            custom notes and QR verification overlay.
+                        </p>
+
+                    </div>
+
+
+                    <div>
+
+                        <h3>
+                            2. Shoot in photo, video or dual mode
+                        </h3>
+
+                        <p>
+                            Capture crisp stills, geotagged HD video with
+                            optional audio, or dual-camera site views.
+                        </p>
+
+                    </div>
+
+
+                    <div>
+
+                        <h3>
+                            3. Verify with encrypted QR
+                        </h3>
+
+                        <p>
+                            Every stamped capture carries location, time and
+                            compass proof right inside the frame and EXIF data.
+                        </p>
+
+                    </div>
+
+
+                    <div>
+
+                        <h3>
+                            4. Build and share reports
+                        </h3>
+
+                        <p>
+                            Export PDF or Excel inspection reports and share
+                            them via WhatsApp, email or Drive on your terms.
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             PRIVACY SECTION
+        ====================================== -->
+
+        <section id="privacy">
+
+            <div class="wrap">
+
+                <h2>
+                    Your captures stay with you.
+                </h2>
+
+
+                <div class="cols">
+
+
+                    <div>
+
+                        <h3>
+                            Stored on your phone
+                        </h3>
+
+                        <p>
+                            Photos, videos, journey routes and reports save
+                            directly to your local DCIM or custom folder.
+                        </p>
+
+                    </div>
+
+
+                    <div>
+
+                        <h3>
+                            Zero cloud servers
+                        </h3>
+
+                        <p>
+                            WidgetTree runs no database or user account backend.
+                            Nothing leaves your device unless you share it.
+                        </p>
+
+                    </div>
+
+
+                    <div>
+
+                        <h3>
+                            No forced accounts
+                        </h3>
+
+                        <p>
+                            Open and shoot right away—no sign-ups, no profiles and
+                            no selling of your location history or captured media.
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             MADE FOR REAL LIFE
+        ====================================== -->
+
+        <section class="g">
+
+            <div class="wrap">
+
+                <h2 class="xl">
+                    Made for the field.
+                </h2>
+
+
+                <div class="list">
+
+
+                    <div>
+
+                        <h3>
+                            Engineers &amp; inspectors
+                        </h3>
+
+                        <p>
+                            Document site progress with before/after pairs,
+                            compass headings, elevation and branded PDF reports.
+                        </p>
+
+                    </div>
+
+
+                    <div>
+
+                        <h3>
+                            Field ops &amp; logistics
+                        </h3>
+
+                        <p>
+                            Prove deliveries, visits and audits with tamper-aware
+                            encrypted QR stamps and accurate timestamps.
+                        </p>
+
+                    </div>
+
+
+                    <div>
+
+                        <h3>
+                            Travelers &amp; surveyors
+                        </h3>
+
+                        <p>
+                            Log journeys, coordinates and HD video stories
+                            offline—no account or cloud subscription required.
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             BRAND STATEMENT
+        ====================================== -->
+
+        <section class="giant k">
+
+            <div class="wrap">
+
+                <p>Zero tracking.</p>
+
+                <p>No accounts.</p>
+
+                <p>No cloud servers.</p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             FAQ SECTION
+        ====================================== -->
+
+        <section>
+
+            <div class="wrap split">
+
+                <h2>
+                    Common questions
+                </h2>
+
+
+                <div>
+
+
+                    <details>
+
+                        <summary>
+                            Does GMap work offline?
+                        </summary>
+
+                        <p>
+                            Yes. Stamps use offline GPS coordinates, cached map
+                            previews and existing placemarks without needing an
+                            active internet connection.
+                        </p>
+
+                    </details>
+
+
+                    <details>
+
+                        <summary>
+                            What does the encrypted QR feature do?
+                        </summary>
+
+                        <p>
+                            It embeds an encrypted, scannable QR code on your
+                            captured image with its location and metadata, so
+                            records can be checked and verified locally.
+                        </p>
+
+                    </details>
+
+
+                    <details>
+
+                        <summary>
+                            Can I stamp videos and dual-camera shots?
+                        </summary>
+
+                        <p>
+                            Yes. Live GPS and map overlays work on both still
+                            photos and HD video, with audio mute control and
+                            dual-camera capture on compatible devices.
+                        </p>
+
+                    </details>
+
+
+                    <details>
+
+                        <summary>
+                            Can I customize templates or set a manual location?
+                        </summary>
+
+                        <p>
+                            Yes. Switch templates, adjust shown fields and add
+                            custom notes or manual coordinates/addresses from
+                            the built-in editor whenever you prefer not to use
+                            live GPS.
+                        </p>
+
+                    </details>
+
+
+                    <details>
+
+                        <summary>
+                            How do PDF and Excel reports work?
+                        </summary>
+
+                        <p>
+                            Pick photos captured in the app (or selected by you)
+                            to compile structured PDF or Excel inspection
+                            reports directly on your device.
+                        </p>
+
+                    </details>
+
+
+                    <details>
+
+                        <summary>
+                            Are photos uploaded to WidgetTree servers?
+                        </summary>
+
+                        <p>
+                            No. GMap has a zero cloud server architecture. Files
+                            leave your phone only when you explicitly tap Share.
+                        </p>
+
+                    </details>
+
+
+                    <details>
+
+                        <summary>
+                            Who makes GMap: QR GPS Map Camera?
+                        </summary>
+
+                        <p>
+                            WidgetTree. Write to
+                            <a href="mailto:widgettree.dev@gmail.com">widgettree.dev@gmail.com</a>.
+                        </p>
+
+                    </details>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             FINAL DOWNLOAD SECTION
+        ====================================== -->
+
+        <section class="end">
+
+            <div class="wrap">
+
+                <h2>
+                    Your photos, mapped and yours.
+                </h2>
+
+
+                <!-- TODO: Replace with exact Play Store package ID URL once published -->
+                <a class="playstore-link"
+                    href="https://play.google.com/store/search?q=GMap%20QR%20GPS%20Map%20Camera&c=apps"
+                    target="_blank" rel="noopener noreferrer">
+
+                    <img class="playstore" src="assets/playstore.png" width="200" height="59"
+                        alt="Get it on Google Play">
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- =====================================
+         FOOTER
+    ====================================== -->
+
+    <footer>
+
+        <div class="wrap">
+
+            <span>
+                © 2026 WidgetTree. All rights reserved.
+            </span>
+
+
+            <nav aria-label="Footer navigation">
+
+                <a href="/gmap/">Home</a>
+
+                <a href="/gmap/privacy/">Privacy Policy</a>
+
+                <a href="mailto:widgettree.dev@gmail.com">widgettree.dev@gmail.com</a>
+
+            </nav>
+
+        </div>
+
+    </footer>
+
+
+</body>
+
+</html>

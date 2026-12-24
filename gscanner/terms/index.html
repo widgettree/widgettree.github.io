@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
+  <link rel="apple-touch-icon" href="../assets/logo.svg">
+  <link rel="canonical" href="https://widgettree.online/gscanner/terms/">
+  <script>
+    if (location.protocol !== 'file:' && location.pathname.endsWith('/index.html')) {
+      history.replaceState(null, '', location.pathname.slice(0, -10) + location.search + location.hash);
+    }
+  </script>
+
+  <title>Terms of Use - GScanner by WidgetTree</title>
+  <meta name="description" content="GScanner Terms of Use for Android app com.widgettree.gscanner by WidgetTree.">
+  <meta name="author" content="WidgetTree">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --p: #25C4A4;
+      --s: #1E2939;
+      --p-dark: #0F766E;
+      --w: #fff;
+      --muted: #3F4A59;
+      --soft: #EDF9F6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--w);
+      color: var(--s);
+      font: 400 1.05rem/1.6 Archivo, system-ui, sans-serif;
+    }
+
+    .wrap {
+      max-width: 1180px;
+      margin: auto;
+      padding-inline: 24px;
+    }
+
+    a {
+      color: inherit;
+      text-underline-offset: 4px;
+    }
+
+    :focus-visible {
+      outline: 3px solid currentColor;
+      outline-offset: 3px;
+    }
+
+    h1, h2, h3 {
+      font-weight: 900;
+      font-stretch: 115%;
+      line-height: .98;
+      letter-spacing: -.035em;
+    }
+
+    h1 {
+      font-size: clamp(3rem, 10vw, 8rem);
+    }
+
+    h2 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+    }
+
+    h3 {
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+    }
+
+    /* Header */
+
+    .top {
+      background: var(--p);
+      color: var(--s);
+    }
+
+    header, nav, .brand, footer .wrap {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px 28px;
+    }
+
+    header {
+      justify-content: space-between;
+      padding-block: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+      min-width: 0;
+      max-width: 100%;
+      text-decoration: none;
+      font-weight: 900;
+      font-size: 1.35rem;
+      line-height: 1.15;
+    }
+
+    .brand img {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      display: block;
+      object-fit: cover;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+    }
+
+    .brand span {
+      display: inline-flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px;
+      white-space: normal;
+    }
+
+    .brand small {
+      font-size: .8rem;
+      font-weight: 600;
+    }
+
+    nav a {
+      text-decoration: none;
+      font-weight: 700;
+      font-size: .95rem;
+    }
+
+    nav a:hover, nav a[aria-current="page"] {
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+    }
+
+    /* Hero */
+
+    .hero {
+      padding-block: 64px 90px;
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      max-width: 34em;
+      margin-top: 28px;
+      font-weight: 500;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 32px;
+      margin-top: 32px;
+      font-size: .95rem;
+      font-weight: 700;
+    }
+
+    /* Statement */
+
+    .statement {
+      background: var(--s);
+      color: var(--w);
+      padding-block: 56px;
+    }
+
+    .statement h2 {
+      color: var(--p);
+      margin-bottom: 24px;
+    }
+
+    .statement p {
+      max-width: 44em;
+      font-size: 1.2rem;
+    }
+
+    /* Policy content */
+
+    .policy {
+      padding-block: 100px;
+    }
+
+    .policy-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    .policy-sidebar {
+      position: sticky;
+      top: 32px;
+    }
+
+    .policy-sidebar h2 {
+      margin-bottom: 20px;
+    }
+
+    .policy-sidebar p {
+      color: var(--muted);
+      max-width: 22em;
+      margin-bottom: 24px;
+    }
+
+    .policy-sidebar nav {
+      display: block;
+    }
+
+    .policy-sidebar a {
+      display: block;
+      padding: 10px 0;
+      border-top: 1px solid var(--s);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: .95rem;
+    }
+
+    .policy-sidebar a:last-child {
+      border-bottom: 1px solid var(--s);
+    }
+
+    .policy-sidebar a:hover {
+      color: var(--p-dark);
+      text-decoration: none;
+    }
+
+    .policy-content {
+      min-width: 0;
+    }
+
+    .policy-section {
+      padding: 32px 0;
+      border-top: 2px solid var(--s);
+      scroll-margin-top: 32px;
+    }
+
+    .policy-section h2 {
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      margin-bottom: 24px;
+    }
+
+    .policy-section p {
+      margin-bottom: 16px;
+      color: var(--muted);
+    }
+
+    .policy-section p:last-child {
+      margin-bottom: 0;
+    }
+
+    .policy-section strong {
+      color: var(--s);
+      font-weight: 800;
+    }
+
+    .policy-section a {
+      color: var(--p-dark);
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+
+    .policy-section a:hover {
+      color: var(--s);
+    }
+
+    .code-pill {
+      display: inline;
+      background: var(--soft);
+      color: var(--s);
+      border: 1px solid var(--p);
+      padding: 1px 6px;
+      font-size: .85rem;
+      overflow-wrap: anywhere;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 600;
+    }
+
+    /* Closing section */
+
+    .end {
+      background: var(--p);
+      color: var(--s);
+      padding-block: 80px;
+    }
+
+    .end h2 {
+      max-width: 12em;
+      font-size: clamp(2.8rem, 7vw, 6rem);
+    }
+
+    .end p {
+      margin-top: 24px;
+      font-size: 1.15rem;
+      font-weight: 500;
+    }
+
+    .playstore-link {
+      display: inline-block;
+      margin-top: 28px;
+      line-height: 0;
+      border-radius: 10px;
+      transition: transform .2s ease;
+    }
+
+    .playstore-link:hover {
+      transform: scale(1.04);
+    }
+
+    .playstore {
+      display: block;
+      width: 180px;
+      height: auto;
+      object-fit: contain;
+    }
+
+    /* Footer */
+
+    footer {
+      background: var(--s);
+      color: var(--w);
+      padding-block: 36px;
+      font-size: .92rem;
+    }
+
+    footer .wrap {
+      justify-content: space-between;
+    }
+
+    footer nav a {
+      color: var(--w);
+    }
+
+    footer a:hover {
+      color: var(--p);
+    }
+
+    /* Responsive */
+
+    @media (max-width: 820px) {
+      .policy-layout {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .policy-sidebar {
+        position: static;
+      }
+
+      .policy-sidebar nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 20px;
+      }
+
+      .policy-sidebar a, .policy-sidebar a:last-child {
+        border-bottom: none;
+      }
+
+      .hero {
+        padding-block: 40px 64px;
+      }
+
+      .policy {
+        padding-block: 64px;
+      }
+
+      .statement {
+        padding-block: 44px;
+      }
+
+      .end {
+        padding-block: 64px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .wrap {
+        padding-inline: 20px;
+      }
+
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+
+      .brand {
+        font-size: 1.2rem;
+      }
+
+      header nav {
+        width: 100%;
+        gap: 10px 20px;
+      }
+
+      header nav a {
+        font-size: .9rem;
+      }
+
+      .policy-sidebar nav {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 16px;
+      }
+
+      .hero h1 {
+        font-size: clamp(2.8rem, 13vw, 5rem);
+      }
+
+      .policy-section {
+        padding-block: 28px;
+      }
+
+      footer .wrap {
+        align-items: flex-start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Header -->
+
+  <div class="top">
+    <header class="wrap">
+      <a class="brand" href="/gscanner/">
+        <img src="../assets/logo.svg" alt="GScanner logo">
+        <span>GScanner <small>by WidgetTree</small></span>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <a href="/gscanner/">Home</a>
+        <a href="/gscanner/#features">Features</a>
+        <a href="/gscanner/privacy/">Privacy Policy</a>
+        <a href="/gscanner/terms/" aria-current="page">Terms</a>
+        <a href="/gscanner/deletion/">Data Deletion</a>
+      </nav>
+    </header>
+
+    <!-- Hero -->
+
+    <div class="wrap hero">
+      <h1>Terms of use.</h1>
+      <p>
+        Clear, straightforward terms for using GScanner on Android. You keep
+        your rights, your documents, and full control over every export.
+      </p>
+
+      <div class="hero-meta">
+        <span>Updated: 19 October 2026</span>
+        <span>Package: com.widgettree.gscanner</span>
+        <span>Publisher: WidgetTree</span>
+      </div>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- Statement -->
+
+    <section class="statement">
+      <div class="wrap">
+        <h2>Plain and fair.</h2>
+        <p>
+          You retain full rights in the documents, recognized text, notes, and
+          signatures you create or import. The app requires no WidgetTree
+          account or cloud subscription.
+        </p>
+      </div>
+    </section>
+
+    <!-- Terms Content -->
+
+    <section class="policy">
+      <div class="wrap policy-layout">
+
+        <aside class="policy-sidebar">
+          <h2>Terms of Use</h2>
+          <p>
+            Guidelines and responsibilities for using GScanner
+            (<span class="code-pill">com.widgettree.gscanner</span>).
+          </p>
+
+          <nav aria-label="Terms sections">
+            <a href="#using">01. Using GScanner</a>
+            <a href="#documents">02. Your Documents</a>
+            <a href="#accuracy">03. Formats &amp; OCR</a>
+            <a href="#signatures">04. Signatures</a>
+            <a href="#storage">05. Backups</a>
+            <a href="#third-party">06. Third-Party</a>
+            <a href="#charges">07. Charges</a>
+            <a href="#licenses">08. Licenses</a>
+            <a href="#warranty">09. Liability</a>
+            <a href="#updates">10. Updates</a>
+            <a href="#contact">11. Contact</a>
+          </nav>
+        </aside>
+
+        <div class="policy-content">
+
+          <section class="policy-section" id="using">
+            <h2>1. Using GScanner</h2>
+            <p>
+              These terms apply to GScanner, Android package
+              <span class="code-pill">com.widgettree.gscanner</span>, provided by
+              <strong>WidgetTree</strong>, the developer identified on its Google Play
+              listing. Use the app lawfully and in accordance with these terms. Your
+              statutory rights and any mandatory rights under applicable law remain
+              unaffected.
+            </p>
+          </section>
+
+          <section class="policy-section" id="documents">
+            <h2>2. Your Documents and Responsibility</h2>
+            <p>
+              You retain your rights in documents, recognized text, notes and
+              signatures you provide. You authorize processing on your device and
+              transfers you explicitly request to provide the app features. Scan,
+              import, sign and share only material you are entitled to use. Do not
+              use the app for fraud, forgery, impersonation, unlawful disclosure or
+              infringement of another person&rsquo;s rights.
+            </p>
+          </section>
+
+          <section class="policy-section" id="accuracy">
+            <h2>3. Accuracy and Supported Formats</h2>
+            <p>
+              Review scans, crop boundaries, page order, OCR results and exported
+              files before relying on or sending them. OCR can omit or misread text,
+              particularly handwriting or poor-quality images. The bundled recognition
+              model supports Latin-script text. Imported PDFs are converted to page
+              images; original text layers, interactive forms, links, encryption and
+              certificate-based signatures are not preserved. Exported PDFs contain
+              page images rather than a searchable text layer. DOCX export contains
+              recognized text and does not reconstruct original fonts, tables or page
+              layout. Import, page-count and backup limits shown in the app apply.
+            </p>
+          </section>
+
+          <section class="policy-section" id="signatures">
+            <h2>4. Signatures and Important Decisions</h2>
+            <p>
+              A signature drawn or placed with GScanner is an image annotation, not
+              a verified identity, digital certificate or assurance that a document
+              meets electronic-signature requirements. You are responsible for
+              authorization and for checking whether the receiving organization
+              accepts your document. The app does not provide legal, financial or
+              professional advice.
+            </p>
+          </section>
+
+          <section class="policy-section" id="storage">
+            <h2>5. Storage, Deletion and Backups</h2>
+            <p>
+              Keep separate copies of important documents. Uninstalling or clearing
+              app storage deletes the private library. Trash retains documents until
+              permanently deleted. Backups and exports are not password-encrypted by
+              GScanner. Backups include saved signatures and documents in Trash. A
+              restored backup adds copies to the library and may create duplicates.
+              Files saved outside the app and copies held by recipients are managed
+              separately. The developer does not operate a remote recovery service for
+              your private library.
+            </p>
+          </section>
+
+          <section class="policy-section" id="third-party">
+            <h2>6. Third-Party Services and Availability</h2>
+            <p>
+              Smart scan depends on compatible Google Play services and may require a
+              first-use download. Your installed camera, file providers, print
+              services and receiving apps have their own requirements and terms. Some
+              actions depend on your device, network, storage space or third-party
+              availability. The developer cannot guarantee that a third-party service
+              or printer will remain available.
+            </p>
+          </section>
+
+          <section class="policy-section" id="charges">
+            <h2>7. Charges and Changes</h2>
+            <p>
+              The app may display third-party advertisements to support free use.
+              Core local features require no WidgetTree subscription billing. Your
+              network operator, storage provider or other service may charge for its
+              services. Any future paid feature would be subject to clearly disclosed
+              pricing and applicable purchase terms; these terms do not authorize
+              automatic charges.
+            </p>
+          </section>
+
+          <section class="policy-section" id="licenses">
+            <h2>8. Software and Licenses</h2>
+            <p>
+              The app software and branding are subject to their owners&rsquo; rights.
+              Open-source components remain governed by their own licenses, available
+              in Settings under Open-source licenses. Your rights in your own content
+              are not transferred to the developer by using the app. Do not
+              misrepresent ownership or remove notices where doing so is prohibited
+              by the applicable license or law.
+            </p>
+          </section>
+
+          <section class="policy-section" id="warranty">
+            <h2>9. Warranty and Liability</h2>
+            <p>
+              To the extent permitted by applicable law, the app is provided as
+              available without a guarantee of uninterrupted operation, perfect
+              recognition, complete recovery or suitability for every purpose. Review
+              outputs and maintain backups. Nothing in these terms excludes liability
+              or consumer rights that cannot lawfully be excluded or limited. Any
+              limitation applies only to the extent permitted in your jurisdiction.
+            </p>
+          </section>
+
+          <section class="policy-section" id="updates">
+            <h2>10. Privacy, Updates and Stopping Use</h2>
+            <p>
+              The <a href="/gscanner/privacy/">Privacy Policy</a> explains on-device
+              document handling, Google SDK diagnostics, sharing and deletion. Updates
+              may change supported features or formats; review the release notes and
+              keep backups before updating. You may stop using the app at any time and
+              remove local data through Android Settings. Material changes to these
+              terms will be identified by an updated date and additional notice where
+              required.
+            </p>
+          </section>
+
+          <section class="policy-section" id="contact">
+            <h2>11. Contact</h2>
+            <p>
+              For privacy questions, data enquiries or support, contact WidgetTree at
+              the details below or via the GScanner Google Play listing. Do not send
+              scans, identity documents or signatures unless they are necessary to
+              explain your enquiry.
+            </p>
+            <p>
+              <strong>Publisher:</strong> WidgetTree<br>
+              <strong>Email:</strong> <a href="mailto:widgettree.dev@gmail.com">widgettree.dev@gmail.com</a><br>
+              <strong>Google Play Listing:</strong> <a href="https://play.google.com/store/apps/details?id=com.widgettree.gscanner" target="_blank" rel="noopener noreferrer">play.google.com/store/apps/details?id=com.widgettree.gscanner</a>
+            </p>
+          </section>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing -->
+
+    <section class="end">
+      <div class="wrap">
+        <h2>Simple tools. Clear terms.</h2>
+        <p>
+          Review the full privacy and deletion guides for GScanner anytime.
+        </p>
+
+        <a class="playstore-link" href="https://play.google.com/store/apps/details?id=com.widgettree.gscanner" target="_blank" rel="noopener noreferrer">
+          <img class="playstore" src="../assets/playstore.png" width="180" height="53" alt="Get it on Google Play">
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 WidgetTree. All rights reserved.</span>
+
+      <nav aria-label="Footer navigation">
+        <a href="/gscanner/">Home</a>
+        <a href="/gscanner/privacy/">Privacy Policy</a>
+        <a href="/gscanner/terms/">Terms of Use</a>
+        <a href="/gscanner/deletion/">Data Deletion</a>
+        <a href="mailto:widgettree.dev@gmail.com">widgettree.dev@gmail.com</a>
+      </nav>
+    </div>
+  </footer>
+
+</body>
+</html>

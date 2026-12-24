@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
+  <link rel="apple-touch-icon" href="../assets/logo.svg">
+  <link rel="canonical" href="https://widgettree.online/gscanner/deletion/">
+  <script>
+    if (location.protocol !== 'file:' && location.pathname.endsWith('/index.html')) {
+      history.replaceState(null, '', location.pathname.slice(0, -10) + location.search + location.hash);
+    }
+  </script>
+
+  <title>Data Deletion - GScanner by WidgetTree</title>
+  <meta name="description" content="GScanner Data Deletion instructions for Android app com.widgettree.gscanner by WidgetTree.">
+  <meta name="author" content="WidgetTree">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --p: #25C4A4;
+      --s: #1E2939;
+      --p-dark: #0F766E;
+      --w: #fff;
+      --muted: #3F4A59;
+      --soft: #EDF9F6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--w);
+      color: var(--s);
+      font: 400 1.05rem/1.6 Archivo, system-ui, sans-serif;
+    }
+
+    .wrap {
+      max-width: 1180px;
+      margin: auto;
+      padding-inline: 24px;
+    }
+
+    a {
+      color: inherit;
+      text-underline-offset: 4px;
+    }
+
+    :focus-visible {
+      outline: 3px solid currentColor;
+      outline-offset: 3px;
+    }
+
+    h1, h2, h3 {
+      font-weight: 900;
+      font-stretch: 115%;
+      line-height: .98;
+      letter-spacing: -.035em;
+    }
+
+    h1 {
+      font-size: clamp(3rem, 10vw, 8rem);
+    }
+
+    h2 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+    }
+
+    h3 {
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+    }
+
+    /* Header */
+
+    .top {
+      background: var(--p);
+      color: var(--s);
+    }
+
+    header, nav, .brand, footer .wrap {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px 28px;
+    }
+
+    header {
+      justify-content: space-between;
+      padding-block: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+      min-width: 0;
+      max-width: 100%;
+      text-decoration: none;
+      font-weight: 900;
+      font-size: 1.35rem;
+      line-height: 1.15;
+    }
+
+    .brand img {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      display: block;
+      object-fit: cover;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+    }
+
+    .brand span {
+      display: inline-flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px;
+      white-space: normal;
+    }
+
+    .brand small {
+      font-size: .8rem;
+      font-weight: 600;
+    }
+
+    nav a {
+      text-decoration: none;
+      font-weight: 700;
+      font-size: .95rem;
+    }
+
+    nav a:hover, nav a[aria-current="page"] {
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+    }
+
+    /* Hero */
+
+    .hero {
+      padding-block: 64px 90px;
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      max-width: 34em;
+      margin-top: 28px;
+      font-weight: 500;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 32px;
+      margin-top: 32px;
+      font-size: .95rem;
+      font-weight: 700;
+    }
+
+    /* Statement */
+
+    .statement {
+      background: var(--s);
+      color: var(--w);
+      padding-block: 56px;
+    }
+
+    .statement h2 {
+      color: var(--p);
+      margin-bottom: 24px;
+    }
+
+    .statement p {
+      max-width: 44em;
+      font-size: 1.2rem;
+    }
+
+    /* Policy content */
+
+    .policy {
+      padding-block: 100px;
+    }
+
+    .policy-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    .policy-sidebar {
+      position: sticky;
+      top: 32px;
+    }
+
+    .policy-sidebar h2 {
+      margin-bottom: 20px;
+    }
+
+    .policy-sidebar p {
+      color: var(--muted);
+      max-width: 22em;
+      margin-bottom: 24px;
+    }
+
+    .policy-sidebar nav {
+      display: block;
+    }
+
+    .policy-sidebar a {
+      display: block;
+      padding: 10px 0;
+      border-top: 1px solid var(--s);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: .95rem;
+    }
+
+    .policy-sidebar a:last-child {
+      border-bottom: 1px solid var(--s);
+    }
+
+    .policy-sidebar a:hover {
+      color: var(--p-dark);
+      text-decoration: none;
+    }
+
+    .policy-content {
+      min-width: 0;
+    }
+
+    .policy-section {
+      padding: 32px 0;
+      border-top: 2px solid var(--s);
+      scroll-margin-top: 32px;
+    }
+
+    .policy-section h2 {
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      margin-bottom: 24px;
+    }
+
+    .policy-section p {
+      margin-bottom: 16px;
+      color: var(--muted);
+    }
+
+    .policy-section p:last-child {
+      margin-bottom: 0;
+    }
+
+    .policy-section strong {
+      color: var(--s);
+      font-weight: 800;
+    }
+
+    .policy-section a {
+      color: var(--p-dark);
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+
+    .policy-section a:hover {
+      color: var(--s);
+    }
+
+    .code-pill {
+      display: inline;
+      background: var(--soft);
+      color: var(--s);
+      border: 1px solid var(--p);
+      padding: 1px 6px;
+      font-size: .85rem;
+      overflow-wrap: anywhere;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 600;
+    }
+
+    /* Closing section */
+
+    .end {
+      background: var(--p);
+      color: var(--s);
+      padding-block: 80px;
+    }
+
+    .end h2 {
+      max-width: 12em;
+      font-size: clamp(2.8rem, 7vw, 6rem);
+    }
+
+    .end p {
+      margin-top: 24px;
+      font-size: 1.15rem;
+      font-weight: 500;
+    }
+
+    .playstore-link {
+      display: inline-block;
+      margin-top: 28px;
+      line-height: 0;
+      border-radius: 10px;
+      transition: transform .2s ease;
+    }
+
+    .playstore-link:hover {
+      transform: scale(1.04);
+    }
+
+    .playstore {
+      display: block;
+      width: 180px;
+      height: auto;
+      object-fit: contain;
+    }
+
+    /* Footer */
+
+    footer {
+      background: var(--s);
+      color: var(--w);
+      padding-block: 36px;
+      font-size: .92rem;
+    }
+
+    footer .wrap {
+      justify-content: space-between;
+    }
+
+    footer nav a {
+      color: var(--w);
+    }
+
+    footer a:hover {
+      color: var(--p);
+    }
+
+    /* Responsive */
+
+    @media (max-width: 820px) {
+      .policy-layout {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .policy-sidebar {
+        position: static;
+      }
+
+      .policy-sidebar nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 20px;
+      }
+
+      .policy-sidebar a, .policy-sidebar a:last-child {
+        border-bottom: none;
+      }
+
+      .hero {
+        padding-block: 40px 64px;
+      }
+
+      .policy {
+        padding-block: 64px;
+      }
+
+      .statement {
+        padding-block: 44px;
+      }
+
+      .end {
+        padding-block: 64px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .wrap {
+        padding-inline: 20px;
+      }
+
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+
+      .brand {
+        font-size: 1.2rem;
+      }
+
+      header nav {
+        width: 100%;
+        gap: 10px 20px;
+      }
+
+      header nav a {
+        font-size: .9rem;
+      }
+
+      .policy-sidebar nav {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 16px;
+      }
+
+      .hero h1 {
+        font-size: clamp(2.8rem, 13vw, 5rem);
+      }
+
+      .policy-section {
+        padding-block: 28px;
+      }
+
+      footer .wrap {
+        align-items: flex-start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Header -->
+
+  <div class="top">
+    <header class="wrap">
+      <a class="brand" href="/gscanner/">
+        <img src="../assets/logo.svg" alt="GScanner logo">
+        <span>GScanner <small>by WidgetTree</small></span>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <a href="/gscanner/">Home</a>
+        <a href="/gscanner/#features">Features</a>
+        <a href="/gscanner/privacy/">Privacy Policy</a>
+        <a href="/gscanner/terms/">Terms</a>
+        <a href="/gscanner/deletion/" aria-current="page">Data Deletion</a>
+      </nav>
+    </header>
+
+    <!-- Hero -->
+
+    <div class="wrap hero">
+      <h1>Data deletion.</h1>
+      <p>
+        GScanner stores your library locally on your phone with no account to
+        close. Follow these steps to delete individual items or clear all app data.
+      </p>
+
+      <div class="hero-meta">
+        <span>Updated: 19 October 2026</span>
+        <span>Package: com.widgettree.gscanner</span>
+        <span>Publisher: WidgetTree</span>
+      </div>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- Statement -->
+
+    <section class="statement">
+      <div class="wrap">
+        <h2>No account to delete.</h2>
+        <p>
+          GScanner does not create user accounts or a developer-operated cloud
+          document library. Everything you remove happens directly on your device.
+        </p>
+      </div>
+    </section>
+
+    <!-- Deletion Content -->
+
+    <section class="policy">
+      <div class="wrap policy-layout">
+
+        <aside class="policy-sidebar">
+          <h2>Data Deletion</h2>
+          <p>
+            Step-by-step instructions to remove documents, exports, presets, and
+            local app storage for GScanner.
+          </p>
+
+          <nav aria-label="Deletion sections">
+            <a href="#no-account">01. No Account</a>
+            <a href="#selected">02. Selected Docs</a>
+            <a href="#exports">03. Exports &amp; Presets</a>
+            <a href="#all-data">04. Remove All Data</a>
+            <a href="#diagnostics">05. Diagnostics</a>
+            <a href="#contact">06. Contact</a>
+          </nav>
+        </aside>
+
+        <div class="policy-content">
+
+          <section class="policy-section" id="no-account">
+            <h2>1. No Account to Delete</h2>
+            <p>
+              GScanner does not create user accounts or a developer-operated cloud
+              document library. These instructions explain removal of locally stored
+              information and copies you choose to export. Google SDK diagnostic data
+              is handled separately under Google&rsquo;s policies.
+            </p>
+          </section>
+
+          <section class="policy-section" id="selected">
+            <h2>2. Delete Selected Documents</h2>
+            <p>
+              Move a document to Trash, then open <strong>Settings &rarr; Trash</strong>
+              and choose <strong>Delete forever</strong>. Moving to Trash alone does
+              not permanently remove a document. Page images referenced by another
+              document, duplicate or extracted selection remain until those references
+              are removed. Some older edit files can remain in private storage until
+              you clear all app storage.
+            </p>
+          </section>
+
+          <section class="policy-section" id="exports">
+            <h2>3. Delete Exports and Saved Presets</h2>
+            <p>
+              Use <strong>Settings &rarr; Clear export copies</strong> to remove
+              prepared export copies in the app. Delete saved signatures and watermark
+              presets using their delete controls in the corresponding editor tools.
+              Files saved outside the app, backup ZIPs, cloud copies, recipient copies
+              and print jobs are separate and must be deleted using the relevant file
+              manager or service.
+            </p>
+          </section>
+
+          <section class="policy-section" id="all-data">
+            <h2>4. Remove All Local GScanner Data</h2>
+            <p>
+              First export anything you want to keep. In Android Settings, open
+              <strong>Apps &rarr; GScanner &rarr; Storage</strong>, then
+              <strong>Clear storage</strong> or <strong>Clear data</strong>; wording
+              varies by device. Uninstalling the app also removes its private data.
+              This removes the local library, Trash, recognized text, presets,
+              preferences, temporary files and recovery copies held in app storage.
+              It does not delete files already saved to external storage, cloud
+              providers or other apps. This action cannot be reversed without a
+              separate backup.
+            </p>
+          </section>
+
+          <section class="policy-section" id="diagnostics">
+            <h2>5. Diagnostics and Support Enquiries</h2>
+            <p>
+              The developer cannot delete Google-controlled ML Kit or Play services
+              telemetry using local document controls. Consult
+              <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">policies.google.com/privacy</a>
+              for Google privacy options and retention practices. If you previously
+              sent a support enquiry, contact the developer through the email below
+              or listing contact details to ask about that correspondence. The
+              developer cannot remotely inspect or recover a private library that has
+              not been sent to them.
+            </p>
+          </section>
+
+          <section class="policy-section" id="contact">
+            <h2>6. Contact</h2>
+            <p>
+              For privacy questions, data enquiries or support, contact WidgetTree at
+              the details below or via the GScanner Google Play listing. Do not send
+              scans, identity documents or signatures unless they are necessary to
+              explain your enquiry.
+            </p>
+            <p>
+              <strong>Publisher:</strong> WidgetTree<br>
+              <strong>Email:</strong> <a href="mailto:widgettree.dev@gmail.com">widgettree.dev@gmail.com</a><br>
+              <strong>Google Play Listing:</strong> <a href="https://play.google.com/store/apps/details?id=com.widgettree.gscanner" target="_blank" rel="noopener noreferrer">play.google.com/store/apps/details?id=com.widgettree.gscanner</a>
+            </p>
+          </section>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing -->
+
+    <section class="end">
+      <div class="wrap">
+        <h2>Total control over your files.</h2>
+        <p>
+          Need help with a support enquiry? Reach WidgetTree directly.
+        </p>
+
+        <a class="playstore-link" href="https://play.google.com/store/apps/details?id=com.widgettree.gscanner" target="_blank" rel="noopener noreferrer">
+          <img class="playstore" src="../assets/playstore.png" width="180" height="53" alt="Get it on Google Play">
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 WidgetTree. All rights reserved.</span>
+
+      <nav aria-label="Footer navigation">
+        <a href="/gscanner/">Home</a>
+        <a href="/gscanner/privacy/">Privacy Policy</a>
+        <a href="/gscanner/terms/">Terms of Use</a>
+        <a href="/gscanner/deletion/">Data Deletion</a>
+        <a href="mailto:widgettree.dev@gmail.com">widgettree.dev@gmail.com</a>
+      </nav>
+    </div>
+  </footer>
+
+</body>
+</html>
