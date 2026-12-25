@@ -12,6 +12,21 @@
         if (location.protocol !== 'file:' && location.pathname.endsWith('/index.html')) {
             history.replaceState(null, '', location.pathname.slice(0, -10) + location.search + location.hash);
         }
+        if (location.protocol === 'file:') {
+            document.addEventListener('click', function (e) {
+                var a = e.target.closest('a[href]');
+                if (!a || a.target === '_blank') return;
+                var raw = a.getAttribute('href');
+                if (!raw || raw[0] === '#' || raw.indexOf(':') !== -1) return;
+                var hashIdx = raw.indexOf('#');
+                var path = hashIdx === -1 ? raw : raw.slice(0, hashIdx);
+                var hash = hashIdx === -1 ? '' : raw.slice(hashIdx);
+                if (path.endsWith('/')) {
+                    e.preventDefault();
+                    location.href = path + 'index.html' + hash;
+                }
+            });
+        }
     </script>
 
     <title>GScanner by WidgetTree</title>
@@ -565,7 +580,7 @@
 
         <header class="wrap">
 
-            <a class="brand" href="/gscanner/">
+            <a class="brand" href="./">
 
                 <img src="assets/logo.svg" alt="GScanner logo">
 
@@ -580,11 +595,11 @@
 
                 <a href="#privacy">Your data</a>
 
-                <a href="/gscanner/privacy/">Privacy Policy</a>
+                <a href="privacy/">Privacy Policy</a>
 
-                <a href="/gscanner/terms/">Terms</a>
+                <a href="terms/">Terms</a>
 
-                <a href="/gscanner/deletion/">Data Deletion</a>
+                <a href="deletion/">Data Deletion</a>
 
             </nav>
 
@@ -1124,7 +1139,7 @@
                         <p>
                             Empty Trash or clear storage via Android Settings.
                             See the full guide on our
-                            <a href="/gscanner/deletion/">Data Deletion</a>
+                            <a href="deletion/">Data Deletion</a>
                             page.
                         </p>
 
@@ -1199,13 +1214,13 @@
 
             <nav aria-label="Footer navigation">
 
-                <a href="/gscanner/">Home</a>
+                <a href="./">Home</a>
 
-                <a href="/gscanner/privacy/">Privacy Policy</a>
+                <a href="privacy/">Privacy Policy</a>
 
-                <a href="/gscanner/terms/">Terms of Use</a>
+                <a href="terms/">Terms of Use</a>
 
-                <a href="/gscanner/deletion/">Data Deletion</a>
+                <a href="deletion/">Data Deletion</a>
 
                 <a href="mailto:widgettree.dev@gmail.com">widgettree.dev@gmail.com</a>
 

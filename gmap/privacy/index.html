@@ -11,6 +11,21 @@
     if (location.protocol !== 'file:' && location.pathname.endsWith('/index.html')) {
       history.replaceState(null, '', location.pathname.slice(0, -10) + location.search + location.hash);
     }
+    if (location.protocol === 'file:') {
+        document.addEventListener('click', function (e) {
+            var a = e.target.closest('a[href]');
+            if (!a || a.target === '_blank') return;
+            var raw = a.getAttribute('href');
+            if (!raw || raw[0] === '#' || raw.indexOf(':') !== -1) return;
+            var hashIdx = raw.indexOf('#');
+            var path = hashIdx === -1 ? raw : raw.slice(0, hashIdx);
+            var hash = hashIdx === -1 ? '' : raw.slice(hashIdx);
+            if (path.endsWith('/')) {
+                e.preventDefault();
+                location.href = path + 'index.html' + hash;
+            }
+        });
+    }
   </script>
 
   <title>Privacy Policy - GMap: QR GPS Map Camera by WidgetTree</title>
@@ -481,7 +496,7 @@
 
   <div class="top">
     <header class="wrap">
-      <a class="brand" href="/gmap/">
+      <a class="brand" href="../">
         <img src="../assets/logo.svg" alt="GMap: QR GPS Map Camera logo">
         <span>
           <strong>GMap</strong>
@@ -490,10 +505,10 @@
       </a>
 
       <nav aria-label="Main navigation">
-        <a href="/gmap/">Home</a>
-        <a href="/gmap/#features">Features</a>
-        <a href="/gmap/#privacy">Your data</a>
-        <a href="/gmap/privacy/" aria-current="page">Privacy Policy</a>
+        <a href="../">Home</a>
+        <a href="../#features">Features</a>
+        <a href="../#privacy">Your data</a>
+        <a href="./" aria-current="page">Privacy Policy</a>
       </nav>
     </header>
 
@@ -737,8 +752,8 @@
       <span>&copy; 2026 WidgetTree. All rights reserved.</span>
 
       <nav aria-label="Footer navigation">
-        <a href="/gmap/">Home</a>
-        <a href="/gmap/privacy/">Privacy Policy</a>
+        <a href="../">Home</a>
+        <a href="./">Privacy Policy</a>
         <a href="mailto:widgettree.dev@gmail.com">widgettree.dev@gmail.com</a>
       </nav>
     </div>

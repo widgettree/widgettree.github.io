@@ -12,6 +12,21 @@
         if (location.protocol !== 'file:' && location.pathname.endsWith('/index.html')) {
             history.replaceState(null, '', location.pathname.slice(0, -10) + location.search + location.hash);
         }
+        if (location.protocol === 'file:') {
+            document.addEventListener('click', function (e) {
+                var a = e.target.closest('a[href]');
+                if (!a || a.target === '_blank') return;
+                var raw = a.getAttribute('href');
+                if (!raw || raw[0] === '#' || raw.indexOf(':') !== -1) return;
+                var hashIdx = raw.indexOf('#');
+                var path = hashIdx === -1 ? raw : raw.slice(0, hashIdx);
+                var hash = hashIdx === -1 ? '' : raw.slice(hashIdx);
+                if (path.endsWith('/')) {
+                    e.preventDefault();
+                    location.href = path + 'index.html' + hash;
+                }
+            });
+        }
     </script>
 
     <title>
@@ -480,7 +495,7 @@
 
             /*
                Disable sticky heading on smaller
-               screens for comfortable scrolling.
+               screens for comfortable scrolling
             */
 
             .split>h2 {
@@ -493,7 +508,7 @@
 
             section {
                 padding-block: 72px;
-            }
+            } 
 
         }
 
@@ -594,7 +609,7 @@
 
         <header class="wrap">
 
-            <a class="brand" href="/moneys/">
+            <a class="brand" href="./">
 
                 <img src="assets/logo.png"
                     onerror="this.onerror=null;this.src='https://play-lh.googleusercontent.com/iBUProIkvObJFFSJOQ0qJCgqVI_Wmqdx-Hkru2_6DDbINuyh9xvf_NQSxrEuKI09Ld5ZCVYE8C1df2uT2Ey1=w240-h240'"
@@ -611,9 +626,9 @@
 
                 <a href="#privacy">Your data</a>
 
-                <a href="/moneys/privacy/">Privacy Policy</a>
+                <a href="privacy/">Privacy Policy</a>
 
-                <a href="/moneys/terms/">Terms</a>
+                <a href="terms/">Terms</a>
 
             </nav>
 
@@ -1204,11 +1219,11 @@
 
             <nav>
 
-                <a href="/moneys/privacy/">
+                <a href="privacy/">
                     Privacy Policy
                 </a>
 
-                <a href="/moneys/terms/">
+                <a href="terms/">
                     Terms of Service
                 </a>
 

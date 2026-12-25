@@ -12,6 +12,40 @@
         if (location.protocol !== 'file:' && location.pathname.endsWith('/index.html')) {
             history.replaceState(null, '', location.pathname.slice(0, -10) + location.search + location.hash);
         }
+        (function () {
+            var navType = 'navigate';
+            try {
+                var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+                if (nav && nav.type) navType = nav.type;
+                else if (performance.navigation && performance.navigation.type === 2) navType = 'back_forward';
+                else if (performance.navigation && performance.navigation.type === 1) navType = 'reload';
+            } catch (_) {}
+
+            var seen = false;
+            try { seen = sessionStorage.getItem('wt_intro_seen') === '1'; } catch (_) {}
+
+            var showIntro = (navType === 'reload') || (navType === 'navigate' && !seen);
+            if (!showIntro) {
+                document.documentElement.classList.add('skip-intro');
+            } else {
+                try { sessionStorage.setItem('wt_intro_seen', '1'); } catch (_) {}
+            }
+        })();
+        if (location.protocol === 'file:') {
+            document.addEventListener('click', function (e) {
+                var a = e.target.closest('a[href]');
+                if (!a || a.target === '_blank') return;
+                var raw = a.getAttribute('href');
+                if (!raw || raw[0] === '#' || raw.indexOf(':') !== -1) return;
+                var hashIdx = raw.indexOf('#');
+                var path = hashIdx === -1 ? raw : raw.slice(0, hashIdx);
+                var hash = hashIdx === -1 ? '' : raw.slice(hashIdx);
+                if (path.endsWith('/')) {
+                    e.preventDefault();
+                    location.href = path + 'index.html' + hash;
+                }
+            });
+        }
     </script>
 
     <title>WidgetTree — Smart Software Ecosystem</title>
@@ -75,7 +109,7 @@
             background: var(--bg);
             color: var(--ink);
             font: 400 1.05rem/1.6 var(--font-display);
-            overflow-x: hidden;
+            overflow-x: clip;
         }
 
         a {
@@ -116,7 +150,7 @@
             position: fixed;
             top: 0;
             left: 0;
-            height: 2px;
+            height: 3px;
             width: 100%;
             background: transparent;
             z-index: 950;
@@ -126,9 +160,14 @@
         .progress-bar {
             height: 100%;
             width: 0%;
-            background: var(--ink);
+            background: linear-gradient(90deg, var(--wt), var(--progress-color, var(--wt)));
+            box-shadow: 0 0 12px var(--progress-color, var(--wt));
             transform-origin: left center;
-            transition: width 0.08s linear;
+            transition: width 0.08s linear, background 0.35s var(--ease), box-shadow 0.35s var(--ease);
+        }
+
+        html.skip-intro .intro {
+            display: none !important;
         }
 
         /* =========================================================
@@ -234,7 +273,16 @@
             position: sticky;
             top: 0;
             z-index: 900;
-            background: var(--bg);
+            background: rgba(8, 8, 8, 0.72);
+            border-bottom: 1px solid transparent;
+            transition: background-color 0.3s var(--ease), border-color 0.3s var(--ease), backdrop-filter 0.3s var(--ease);
+        }
+
+        .site-header.scrolled {
+            background: rgba(8, 8, 8, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom-color: var(--line);
         }
 
         .header-inner {
@@ -272,16 +320,35 @@
         }
 
         .top-nav a {
+            position: relative;
             font-size: 0.9rem;
             font-weight: 600;
             color: var(--muted);
-            transition: color 0.2s;
-            text-underline-offset: 6px;
+            transition: color 0.2s var(--ease);
+            padding-block: 4px;
         }
 
-        .top-nav a:hover {
+        .top-nav a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 2px;
+            background: var(--wt);
+            transform: scaleX(0);
+            transform-origin: left center;
+            transition: transform 0.28s var(--ease);
+        }
+
+        .top-nav a:hover,
+        .top-nav a.active {
             color: var(--ink);
-            text-decoration: underline;
+        }
+
+        .top-nav a:hover::after,
+        .top-nav a.active::after {
+            transform: scaleX(1);
         }
 
         .top-nav .nav-mail {
@@ -292,17 +359,56 @@
             padding-bottom: 2px;
         }
 
+        .top-nav .nav-mail::after {
+            display: none;
+        }
+
         .top-nav .nav-mail:hover {
-            border-color: var(--ink);
-            text-decoration: none;
+            border-color: var(--wt);
+            color: var(--wt);
         }
 
         /* =========================================================
            5. HERO — BRAND INTRODUCTION
         ========================================================= */
         .hero {
+            position: relative;
+            overflow: hidden;
             padding-block: 96px 104px;
             border-bottom: 1px solid var(--line);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: min(820px, 120vw);
+            height: min(820px, 120vw);
+            top: -280px;
+            right: -180px;
+            background: radial-gradient(circle, rgba(101, 166, 17, 0.14) 0%, rgba(101, 166, 17, 0.04) 42%, transparent 72%);
+            pointer-events: none;
+            animation: heroGlow 14s ease-in-out infinite alternate;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(rgba(245, 245, 242, 0.07) 1px, transparent 1px);
+            background-size: 32px 32px;
+            mask-image: radial-gradient(ellipse 80% 70% at 70% 35%, #000 0%, transparent 75%);
+            -webkit-mask-image: radial-gradient(ellipse 80% 70% at 70% 35%, #000 0%, transparent 75%);
+            pointer-events: none;
+        }
+
+        .hero > .wrap {
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes heroGlow {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(-70px, 55px) scale(1.12); }
         }
 
         .hero-zoom {
@@ -313,7 +419,28 @@
         .hero h1 {
             font-size: clamp(2.8rem, 11vw, 10.4rem);
             letter-spacing: -0.048em;
-            line-height: 0.92;
+            line-height: 0.94;
+        }
+
+        .hero-line {
+            display: block;
+            overflow: hidden;
+            padding-block: 0.04em;
+        }
+
+        .hero-line > span {
+            display: inline-block;
+            transform: translateY(108%);
+            opacity: 0;
+            transition: transform 0.85s var(--ease), opacity 0.6s var(--ease);
+        }
+
+        .hero-line:nth-child(2) > span { transition-delay: 0.09s; }
+        .hero-line:nth-child(3) > span { transition-delay: 0.18s; }
+
+        body.hero-ready .hero-line > span {
+            transform: translateY(0);
+            opacity: 1;
         }
 
         .hero h1 .wt-line {
@@ -328,6 +455,14 @@
             margin-top: 64px;
             padding-top: 32px;
             border-top: 1px solid var(--line);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s var(--ease) 0.28s, transform 0.8s var(--ease) 0.28s;
+        }
+
+        body.hero-ready .hero-foot {
+            opacity: 1;
+            transform: translateY(0);
         }
 
         .hero-copy {
@@ -346,6 +481,8 @@
         }
 
         .cta-link {
+            position: relative;
+            overflow: hidden;
             display: inline-flex;
             align-items: center;
             gap: 10px;
@@ -355,12 +492,43 @@
             background: var(--wt);
             color: #080808;
             border: 1px solid var(--wt);
-            transition: background 0.2s, color 0.2s;
+            border-radius: 6px;
+            transition: background-color 0.25s var(--ease), color 0.25s var(--ease), transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+        }
+
+        .cta-link::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 70%;
+            height: 100%;
+            background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+            transform: skewX(-18deg);
+            transition: left 0.55s var(--ease);
+            pointer-events: none;
+        }
+
+        .cta-link .arrow-down {
+            display: inline-block;
+            transition: transform 0.25s var(--ease);
         }
 
         .cta-link:hover {
-            background: transparent;
-            color: var(--wt);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(101, 166, 17, 0.28);
+        }
+
+        .cta-link:hover::after {
+            left: 140%;
+        }
+
+        .cta-link:hover .arrow-down {
+            transform: translateY(3px);
+        }
+
+        .cta-link:active {
+            transform: translateY(0) scale(0.97);
         }
 
         .hero-range {
@@ -434,12 +602,18 @@
         .eco-logo-tile {
             width: 56px;
             height: 56px;
-            border-radius: 10px;
+            border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
             overflow: hidden;
             flex-shrink: 0;
+            transition: transform 0.38s var(--ease), box-shadow 0.38s var(--ease);
+        }
+
+        .eco-row:hover .eco-logo-tile {
+            transform: scale(1.09) rotate(-4deg);
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
         }
 
         .eco-logo-tile.moneys-tile {
@@ -499,12 +673,17 @@
             line-height: 0.9;
             letter-spacing: -0.05em;
             color: var(--subtle);
-            transition: color 0.3s var(--ease);
+            transition: color 0.3s var(--ease), transform 0.35s var(--ease);
             padding-right: 4px;
         }
 
         .eco-row:hover .eco-num {
             color: var(--accent, var(--ink));
+            transform: translateX(-6px) scale(1.05);
+        }
+
+        .eco-row:active {
+            transform: scale(0.995);
         }
 
         /* =========================================================
@@ -617,6 +796,23 @@
             border-bottom: 1px solid rgba(0, 0, 0, 0.22);
             font-weight: 600;
             font-size: 0.98rem;
+            opacity: 0;
+            transform: translateX(-16px);
+            transition: opacity 0.55s var(--ease), transform 0.55s var(--ease), padding-left 0.25s var(--ease);
+        }
+
+        .chapter-main.in .chapter-features li {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .chapter-main.in .chapter-features li:nth-child(1) { transition-delay: 0.08s; }
+        .chapter-main.in .chapter-features li:nth-child(2) { transition-delay: 0.14s; }
+        .chapter-main.in .chapter-features li:nth-child(3) { transition-delay: 0.2s; }
+        .chapter-main.in .chapter-features li:nth-child(4) { transition-delay: 0.26s; }
+
+        .chapter-features li:hover {
+            padding-left: 8px;
         }
 
         .chapter-features li span:last-child {
@@ -643,6 +839,8 @@
         }
 
         .chapter-btn {
+            position: relative;
+            overflow: hidden;
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -651,10 +849,24 @@
             padding: 0 26px;
             background: currentColor;
             border: 2px solid currentColor;
+            border-radius: 6px;
             font-weight: 800;
             font-size: 0.95rem;
             line-height: 1;
-            transition: opacity 0.2s, transform 0.2s;
+            transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), opacity 0.2s;
+        }
+
+        .chapter-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -130%;
+            width: 65%;
+            height: 100%;
+            background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+            transform: skewX(-18deg);
+            transition: left 0.55s var(--ease);
+            pointer-events: none;
         }
 
         .chapter-btn svg {
@@ -662,6 +874,7 @@
             height: 17px;
             stroke: var(--btn-text, #FFFFFF);
             flex-shrink: 0;
+            transition: transform 0.35s var(--ease);
         }
 
         .chapter-btn span {
@@ -674,8 +887,21 @@
         .chapter-bulk { --btn-text: #FFFFFF; }
 
         .chapter-btn:hover {
-            opacity: 0.88;
-            transform: translateY(-1px);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.26);
+        }
+
+        .chapter-btn:hover::after {
+            left: 145%;
+        }
+
+        .chapter-btn:hover svg {
+            transform: rotate(22deg) scale(1.08);
+        }
+
+        .chapter-btn:active {
+            transform: translateY(0) scale(0.97);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
         }
 
         .play-badge {
@@ -683,11 +909,17 @@
             align-items: center;
             height: 50px;
             line-height: 0;
-            transition: transform 0.2s var(--ease);
+            border-radius: 6px;
+            transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
         }
 
         .play-badge:hover {
-            transform: translateY(-1px);
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.26);
+        }
+
+        .play-badge:active {
+            transform: translateY(0) scale(0.97);
         }
 
         .play-badge img {
@@ -708,19 +940,32 @@
         }
 
         .chapter-text-link {
+            position: relative;
             font-family: var(--font-mono);
             font-size: 0.75rem;
             font-weight: 600;
             letter-spacing: 0.06em;
             text-transform: uppercase;
             text-decoration: none;
-            border-bottom: 1px solid currentColor;
-            padding-bottom: 2px;
+            padding-bottom: 3px;
             transition: opacity 0.2s;
         }
 
-        .chapter-text-link:hover {
-            opacity: 0.65;
+        .chapter-text-link::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 1.5px;
+            background: currentColor;
+            transform: scaleX(0.35);
+            transform-origin: left center;
+            transition: transform 0.28s var(--ease);
+        }
+
+        .chapter-text-link:hover::after {
+            transform: scaleX(1);
         }
 
         /* Editorial Spec Frame Preview (Sharp, flat, typographic — zero glassmorphism) */
@@ -731,6 +976,19 @@
             border: 2px solid currentColor;
             transform-origin: center center;
             will-change: transform;
+            transition: box-shadow 0.35s var(--ease), transform 0.22s ease-out;
+        }
+
+        .preview-frame:hover {
+            box-shadow: 0 24px 56px rgba(0, 0, 0, 0.34);
+        }
+
+        .chapter-id img {
+            transition: transform 0.35s var(--ease);
+        }
+
+        .chapter-id:hover img {
+            transform: scale(1.09) rotate(-3deg);
         }
 
         .chapter-moneys .preview-frame { --frame-bg: #000000; --frame-ink: #FFFFFF; border-color: #000000; }
@@ -784,11 +1042,28 @@
         }
 
         .pf-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
             font-family: var(--font-mono);
             font-size: 0.68rem;
             letter-spacing: 0.08em;
             text-transform: uppercase;
             color: var(--pf-accent);
+        }
+
+        .pf-status::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--pf-accent);
+            animation: statusPulse 2.2s ease-in-out infinite;
+        }
+
+        @keyframes statusPulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(0.75); }
         }
 
         .chapter-moneys .preview-frame { --pf-accent: #EA6506; }
@@ -821,6 +1096,12 @@
             padding: 13px 0;
             border-bottom: 1px solid rgba(255, 255, 255, 0.12);
             font-size: 0.88rem;
+            transition: padding-left 0.22s var(--ease), border-color 0.22s var(--ease);
+        }
+
+        .pf-row:hover {
+            padding-left: 6px;
+            border-bottom-color: rgba(255, 255, 255, 0.34);
         }
 
         .pf-row-label {
@@ -852,134 +1133,32 @@
             padding: 5px 9px;
             border: 1px solid rgba(255, 255, 255, 0.24);
             color: rgba(255, 255, 255, 0.86);
+            transition: background-color 0.22s var(--ease), border-color 0.22s var(--ease), color 0.22s var(--ease), transform 0.22s var(--ease);
+        }
+
+        .pf-tags span:hover {
+            background: var(--pf-accent);
+            border-color: var(--pf-accent);
+            color: var(--frame-bg);
+            transform: translateY(-2px);
         }
 
         /* =========================================================
-           8. ECOSYSTEM OVERVIEW — CONNECTED ARCHITECTURE
+           8. ECOSYSTEM OVERVIEW
         ========================================================= */
         .overview {
             background: var(--bg-elev);
             color: var(--ink);
-            padding-block: 112px;
+            padding-block: 88px;
             border-bottom: 1px solid var(--line);
         }
 
-        .connect-diagram {
-            margin-block: 48px 72px;
-            padding: 40px 28px;
-            border: 1px solid var(--line-strong);
-            background: var(--bg);
-        }
-
-        .connect-hub {
-            display: flex;
-            justify-content: center;
-            margin-bottom: 32px;
-        }
-
-        .hub-node {
-            display: inline-flex;
-            align-items: center;
-            gap: 12px;
-            padding: 16px 28px;
-            border: 1px solid var(--line-strong);
-            background: var(--bg-row);
-            font-weight: 900;
-            font-stretch: 112%;
-            font-size: 1.2rem;
-            letter-spacing: -0.025em;
-        }
-
-        .hub-node img {
-            width: 34px;
-            height: 34px;
-            display: block;
-            object-fit: contain;
-            border-radius: 6px;
-        }
-
-        .connect-rail {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 20px;
-        }
-
-        .connect-node {
-            display: flex;
-            flex-direction: column;
+        .overview .sec-head {
+            margin-bottom: 0;
         }
 
         .wt-accent {
             color: var(--wt);
-        }
-
-        .node-card {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            padding: 20px;
-            border: 1px solid var(--line);
-            border-top: 3px solid var(--node-color);
-            background: var(--bg-row);
-            transition: border-color 0.2s, transform 0.25s var(--ease);
-        }
-
-        .node-card:hover {
-            border-color: var(--node-color);
-            transform: translateY(-2px);
-        }
-
-        .node-top {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-        }
-
-        .node-top strong {
-            font-size: 1.15rem;
-            font-weight: 900;
-            letter-spacing: -0.02em;
-        }
-
-        .node-top span {
-            font-family: var(--font-mono);
-            font-size: 0.72rem;
-            color: var(--node-color);
-        }
-
-        .node-card p {
-            font-size: 0.88rem;
-            color: var(--muted);
-            line-height: 1.45;
-        }
-
-        .tenets {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 40px;
-        }
-
-        .tenet {
-            border-top: 2px solid var(--ink);
-            padding-top: 24px;
-        }
-
-        .tenet .mono {
-            color: var(--muted);
-            display: block;
-            margin-bottom: 14px;
-        }
-
-        .tenet h3 {
-            font-size: 1.55rem;
-            margin-bottom: 12px;
-            letter-spacing: -0.03em;
-        }
-
-        .tenet p {
-            color: var(--muted);
-            font-size: 0.98rem;
         }
 
         /* =========================================================
@@ -1084,15 +1263,6 @@
                 gap: 44px;
             }
 
-            .connect-rail {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .tenets {
-                grid-template-columns: 1fr;
-                gap: 32px;
-            }
-
             .footer-grid {
                 grid-template-columns: 1fr 1fr;
             }
@@ -1128,10 +1298,17 @@
                 padding-block: 56px 72px;
             }
 
+            .hero h1 {
+                font-size: clamp(2.35rem, 11.5vw, 4.4rem);
+            }
+
             .ecosystem,
-            .chapter,
-            .overview {
+            .chapter {
                 padding-block: 76px;
+            }
+
+            .overview {
+                padding-block: 64px;
             }
 
             .eco-row {
@@ -1152,10 +1329,6 @@
                 padding-left: 12px;
             }
 
-            .connect-rail {
-                grid-template-columns: 1fr;
-            }
-
             .chapter-features li {
                 flex-direction: column;
                 gap: 4px;
@@ -1164,6 +1337,62 @@
             .footer-grid {
                 grid-template-columns: 1fr;
                 gap: 36px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .wrap {
+                padding-inline: 16px;
+            }
+
+            .top-nav {
+                gap: 8px 14px;
+            }
+
+            .top-nav a {
+                font-size: 0.84rem;
+            }
+
+            .eco-row {
+                grid-template-columns: 48px minmax(0, 1fr) auto;
+                gap: 12px 14px;
+            }
+
+            .eco-logo-tile {
+                width: 48px;
+                height: 48px;
+            }
+
+            .chapter-id strong {
+                font-size: 1.05rem;
+            }
+
+            .chapter-cta-row {
+                gap: 10px;
+            }
+
+            .chapter-btn {
+                height: 46px;
+                padding: 0 20px;
+                font-size: 0.9rem;
+            }
+
+            .play-badge,
+            .play-badge img {
+                height: 46px;
+            }
+
+            .preview-frame {
+                padding: 20px;
+            }
+
+            .pf-row {
+                flex-direction: column;
+                gap: 4px;
+            }
+
+            .pf-row-val {
+                text-align: left;
             }
         }
 
@@ -1176,6 +1405,14 @@
                 display: none !important;
             }
 
+            .hero::before,
+            .pf-status::before {
+                animation: none !important;
+            }
+
+            .hero-line > span,
+            .hero-foot,
+            .chapter-features li,
             .reveal {
                 opacity: 1 !important;
                 transform: none !important;
@@ -1231,9 +1468,9 @@
             <div class="wrap">
                 <div class="hero-zoom" data-zoom="hero">
                     <h1>
-                        Built smart.<br>
-                        <span class="wt-line">Fast &amp; focused.</span><br>
-                        Made for you.
+                        <span class="hero-line"><span>Built smart.</span></span>
+                        <span class="hero-line"><span class="wt-line">Fast &amp; focused.</span></span>
+                        <span class="hero-line"><span>Made for you.</span></span>
                     </h1>
                 </div>
 
@@ -1245,7 +1482,7 @@
                     </p>
 
                     <div class="hero-actions">
-                        <a class="cta-link" href="#ecosystem">Explore ecosystem ↓</a>
+                        <a class="cta-link" href="#ecosystem"><span>Explore ecosystem</span><span class="arrow-down" aria-hidden="true">↓</span></a>
                     </div>
                 </div>
             </div>
@@ -1363,7 +1600,7 @@
 
                         <div class="chapter-actions">
                             <div class="chapter-cta-row">
-                                <a class="chapter-btn" href="/moneys/">
+                                <a class="chapter-btn" href="moneys/">
                                     <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
                                     <span>Website</span>
                                 </a>
@@ -1372,8 +1609,8 @@
                                 </a>
                             </div>
                             <div class="chapter-legal-row">
-                                <a class="chapter-text-link" href="/moneys/privacy/">Privacy Policy</a>
-                                <a class="chapter-text-link" href="/moneys/terms/">Terms of Use</a>
+                                <a class="chapter-text-link" href="moneys/privacy/">Privacy Policy</a>
+                                <a class="chapter-text-link" href="moneys/terms/">Terms of Use</a>
                             </div>
                         </div>
                     </div>
@@ -1446,7 +1683,7 @@
 
                         <div class="chapter-actions">
                             <div class="chapter-cta-row">
-                                <a class="chapter-btn" href="/gmap/">
+                                <a class="chapter-btn" href="gmap/">
                                     <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
                                     <span>Website</span>
                                 </a>
@@ -1456,7 +1693,7 @@
                                 </a>
                             </div>
                             <div class="chapter-legal-row">
-                                <a class="chapter-text-link" href="/gmap/privacy/">Privacy Policy</a>
+                                <a class="chapter-text-link" href="gmap/privacy/">Privacy Policy</a>
                             </div>
                         </div>
                     </div>
@@ -1527,7 +1764,7 @@
 
                         <div class="chapter-actions">
                             <div class="chapter-cta-row">
-                                <a class="chapter-btn" href="/gscanner/">
+                                <a class="chapter-btn" href="gscanner/">
                                     <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
                                     <span>Website</span>
                                 </a>
@@ -1536,9 +1773,9 @@
                                 </a>
                             </div>
                             <div class="chapter-legal-row">
-                                <a class="chapter-text-link" href="/gscanner/privacy/">Privacy Policy</a>
-                                <a class="chapter-text-link" href="/gscanner/terms/">Terms of Use</a>
-                                <a class="chapter-text-link" href="/gscanner/deletion/">Data Deletion</a>
+                                <a class="chapter-text-link" href="gscanner/privacy/">Privacy Policy</a>
+                                <a class="chapter-text-link" href="gscanner/terms/">Terms of Use</a>
+                                <a class="chapter-text-link" href="gscanner/deletion/">Data Deletion</a>
                             </div>
                         </div>
                     </div>
@@ -1609,7 +1846,7 @@
 
                         <div class="chapter-actions">
                             <div class="chapter-cta-row">
-                                <a class="chapter-btn" href="/bulkeditor/">
+                                <a class="chapter-btn" href="bulkeditor/">
                                     <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
                                     <span>Website</span>
                                 </a>
@@ -1618,7 +1855,7 @@
                                 </a>
                             </div>
                             <div class="chapter-legal-row">
-                                <a class="chapter-text-link" href="/bulkeditor/privacy/">Privacy Policy</a>
+                                <a class="chapter-text-link" href="bulkeditor/privacy/">Privacy Policy</a>
                             </div>
                         </div>
                     </div>
@@ -1661,7 +1898,7 @@
         </section>
 
         <!-- =========================================
-             4. ECOSYSTEM OVERVIEW — CONNECTED ARCHITECTURE
+             4. ECOSYSTEM OVERVIEW
         ========================================== -->
         <section class="overview" id="overview">
             <div class="wrap">
@@ -1671,89 +1908,6 @@
                         Different tools, one thoughtful standard. Every product under
                         WidgetTree is crafted for speed, clarity and lasting reliability.
                     </p>
-                </div>
-
-                <div class="connect-diagram reveal" aria-label="WidgetTree ecosystem architecture">
-                    <div class="connect-hub">
-                        <div class="hub-node">
-                            <img src="assets/logo.png" alt="WidgetTree logo">
-                            <span>WidgetTree</span>
-                        </div>
-                    </div>
-
-                    <div class="connect-rail">
-                        <div class="connect-node" style="--node-color: var(--c-moneys);">
-                            <a class="node-card" href="/moneys/">
-                                <div class="node-top">
-                                    <strong>Moneys</strong>
-                                    <span>01</span>
-                                </div>
-                                <p>Accounts, bank SMS parsing, investments, loans &amp; Drive backup.</p>
-                            </a>
-                        </div>
-
-                        <div class="connect-node" style="--node-color: var(--c-gmap);">
-                            <a class="node-card" href="/gmap/">
-                                <div class="node-top">
-                                    <strong>GMap</strong>
-                                    <span>02</span>
-                                </div>
-                                <p>Encrypted QR GPS stamps, HD video, dual camera &amp; PDF reports.</p>
-                            </a>
-                        </div>
-
-                        <div class="connect-node" style="--node-color: var(--c-gscanner);">
-                            <a class="node-card" href="/gscanner/">
-                                <div class="node-top">
-                                    <strong>GScanner</strong>
-                                    <span>03</span>
-                                </div>
-                                <p>Smart scan, offline Latin OCR, signatures &amp; PDF/DOCX exports.</p>
-                            </a>
-                        </div>
-
-                        <div class="connect-node" style="--node-color: var(--c-bulk);">
-                            <a class="node-card" href="/bulkeditor/">
-                                <div class="node-top">
-                                    <strong>Bulk Image</strong>
-                                    <span>04</span>
-                                </div>
-                                <p>Batch certificates, 6 barcode formats, offline fonts &amp; 4K exports.</p>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="tenets reveal">
-                    <div class="tenet">
-                        <span class="mono">Principle 01</span>
-                        <h3>Built for speed</h3>
-                        <p>
-                            Smooth performance from launch to export—engineered with
-                            efficient databases, background workers and responsive UI
-                            that stays fast on every device.
-                        </p>
-                    </div>
-
-                    <div class="tenet">
-                        <span class="mono">Principle 02</span>
-                        <h3>Zero forced accounts</h3>
-                        <p>
-                            Open and start creating immediately. Clear permissions,
-                            direct controls and zero friction between you and the job
-                            you came to finish.
-                        </p>
-                    </div>
-
-                    <div class="tenet">
-                        <span class="mono">Principle 03</span>
-                        <h3>Ready for what&rsquo;s next</h3>
-                        <p>
-                            Dependable tools today, architected cleanly to grow with
-                            seamless backup, sync and connected workflows as the
-                            WidgetTree ecosystem expands.
-                        </p>
-                    </div>
                 </div>
             </div>
         </section>
@@ -1780,20 +1934,20 @@
                 <div class="footer-col">
                     <h4>Products</h4>
                     <ul>
-                        <li><a href="/moneys/">01 · Moneys</a></li>
-                        <li><a href="/gmap/">02 · GMap</a></li>
-                        <li><a href="/gscanner/">03 · GScanner</a></li>
-                        <li><a href="/bulkeditor/">04 · Bulk Image</a></li>
+                        <li><a href="moneys/">01 · Moneys</a></li>
+                        <li><a href="gmap/">02 · GMap</a></li>
+                        <li><a href="gscanner/">03 · GScanner</a></li>
+                        <li><a href="bulkeditor/">04 · Bulk Image</a></li>
                     </ul>
                 </div>
 
                 <div class="footer-col">
                     <h4>Legal</h4>
                     <ul>
-                        <li><a href="/moneys/privacy/">Moneys Privacy &amp; Terms</a></li>
-                        <li><a href="/gmap/privacy/">GMap Privacy Policy</a></li>
-                        <li><a href="/gscanner/privacy/">GScanner Privacy &amp; Legal</a></li>
-                        <li><a href="/bulkeditor/privacy/">Bulk Image Privacy Policy</a></li>
+                        <li><a href="moneys/privacy/">Moneys Privacy &amp; Terms</a></li>
+                        <li><a href="gmap/privacy/">GMap Privacy Policy</a></li>
+                        <li><a href="gscanner/privacy/">GScanner Privacy &amp; Legal</a></li>
+                        <li><a href="bulkeditor/privacy/">Bulk Image Privacy Policy</a></li>
                     </ul>
                 </div>
 
@@ -1816,28 +1970,45 @@
     <script>
         (function () {
             const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const skipIntro = document.documentElement.classList.contains('skip-intro');
 
-            // 1. Cinematic Intro Curtain
+            // 1. Cinematic Intro Curtain (initial load & refresh only — skipped on back/forward)
             const intro = document.getElementById('intro');
             const introSkip = document.getElementById('introSkip');
+
+            function revealHero() {
+                document.body.classList.add('hero-ready');
+            }
 
             function dismissIntro() {
                 if (intro && !intro.classList.contains('done')) {
                     intro.classList.add('done');
-                    document.body.style.overflow = '';
                 }
+                document.body.style.overflow = '';
+                revealHero();
             }
 
-            if (intro && !prefersReduced) {
+            if (intro && !prefersReduced && !skipIntro) {
                 document.body.style.overflow = 'hidden';
+                const heroTimer = setTimeout(revealHero, 1250);
                 const timer = setTimeout(dismissIntro, 1550);
-                introSkip.addEventListener('click', () => {
-                    clearTimeout(timer);
-                    dismissIntro();
-                });
+                if (introSkip) {
+                    introSkip.addEventListener('click', () => {
+                        clearTimeout(heroTimer);
+                        clearTimeout(timer);
+                        dismissIntro();
+                    });
+                }
             } else {
                 dismissIntro();
             }
+
+            window.addEventListener('pageshow', (e) => {
+                if (e.persisted) {
+                    document.documentElement.classList.add('skip-intro');
+                    dismissIntro();
+                }
+            });
 
             // 2. Scroll Reveal (IntersectionObserver)
             const reveals = document.querySelectorAll('.reveal');
@@ -1856,37 +2027,63 @@
                 reveals.forEach((el) => el.classList.add('in'));
             }
 
-            // 3. Scroll Progress, Header Rule & Subtle Scroll-Zoom
+            // 3. Scroll Progress, Color-Synced Bar, Header State, Active Nav & Scroll-Parallax
             const progressBar = document.getElementById('progressBar');
             const siteHeader = document.getElementById('siteHeader');
             const heroZoom = document.querySelector('[data-zoom="hero"]');
             const cardZooms = document.querySelectorAll('[data-zoom="card"]');
+            const navLinks = document.querySelectorAll('.top-nav a[href^="#"]');
+
+            const chapterThemes = [
+                { id: 'ecosystem', color: '#65A611', nav: '#ecosystem' },
+                { id: 'moneys', color: '#EA6506', nav: '#moneys' },
+                { id: 'gmap', color: '#1FC463', nav: '#moneys' },
+                { id: 'gscanner', color: '#25C4A4', nav: '#moneys' },
+                { id: 'bulk', color: '#25D366', nav: '#moneys' },
+                { id: 'overview', color: '#65A611', nav: '#overview' }
+            ];
 
             let ticking = false;
 
             function onScroll() {
                 const y = window.scrollY;
-                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const vh = window.innerHeight;
+                const docHeight = document.documentElement.scrollHeight - vh;
                 const pct = docHeight > 0 ? Math.min(100, Math.max(0, (y / docHeight) * 100)) : 0;
 
                 if (progressBar) progressBar.style.width = pct + '%';
                 if (siteHeader) siteHeader.classList.toggle('scrolled', y > 16);
 
+                // Active section color + nav indicator
+                let active = chapterThemes[0];
+                for (let i = 0; i < chapterThemes.length; i++) {
+                    const sec = document.getElementById(chapterThemes[i].id);
+                    if (sec && sec.getBoundingClientRect().top <= vh * 0.42) {
+                        active = chapterThemes[i];
+                    }
+                }
+                if (progressBar) progressBar.style.setProperty('--progress-color', active.color);
+                navLinks.forEach((link) => {
+                    link.classList.toggle('active', y > 120 && link.getAttribute('href') === active.nav);
+                });
+
                 if (!prefersReduced) {
                     if (heroZoom) {
                         const heroProgress = Math.min(1, y / 600);
                         const heroScale = 1 + heroProgress * 0.045;
-                        heroZoom.style.transform = `scale(${heroScale.toFixed(4)})`;
+                        const heroY = heroProgress * 24;
+                        heroZoom.style.transform = `translate3d(0, ${heroY.toFixed(1)}px, 0) scale(${heroScale.toFixed(4)})`;
                     }
 
-                    const vh = window.innerHeight;
                     cardZooms.forEach((el) => {
+                        if (el.dataset.tilting === '1') return;
                         const rect = el.getBoundingClientRect();
                         const center = rect.top + rect.height / 2;
-                        const dist = Math.abs(vh / 2 - center) / vh;
-                        const clamped = Math.min(1, Math.max(0, dist));
-                        const scale = 1 - clamped * 0.055;
-                        el.style.transform = `scale(${scale.toFixed(4)})`;
+                        const norm = (center - vh / 2) / vh;
+                        const clamped = Math.min(1, Math.max(-1, norm));
+                        const scale = 1 - Math.abs(clamped) * 0.05;
+                        const shiftY = clamped * 20;
+                        el.style.transform = `translate3d(0, ${shiftY.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
                     });
                 }
 
@@ -1899,6 +2096,28 @@
                     ticking = true;
                 }
             }, { passive: true });
+
+            // 4. Pointer-driven subtle 3D tilt on preview frames (desktop pointer devices only)
+            const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+            if (!prefersReduced && canHover) {
+                cardZooms.forEach((card) => {
+                    card.addEventListener('mouseenter', () => {
+                        card.dataset.tilting = '1';
+                    });
+                    card.addEventListener('mousemove', (e) => {
+                        const rect = card.getBoundingClientRect();
+                        const px = (e.clientX - rect.left) / rect.width - 0.5;
+                        const py = (e.clientY - rect.top) / rect.height - 0.5;
+                        const rx = (-py * 7).toFixed(2);
+                        const ry = (px * 7).toFixed(2);
+                        card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) scale(1.015)`;
+                    });
+                    card.addEventListener('mouseleave', () => {
+                        card.dataset.tilting = '';
+                        onScroll();
+                    });
+                });
+            }
 
             onScroll();
         })();

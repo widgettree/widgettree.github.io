@@ -11,6 +11,21 @@
     if (location.protocol !== 'file:' && location.pathname.endsWith('/index.html')) {
       history.replaceState(null, '', location.pathname.slice(0, -10) + location.search + location.hash);
     }
+    if (location.protocol === 'file:') {
+        document.addEventListener('click', function (e) {
+            var a = e.target.closest('a[href]');
+            if (!a || a.target === '_blank') return;
+            var raw = a.getAttribute('href');
+            if (!raw || raw[0] === '#' || raw.indexOf(':') !== -1) return;
+            var hashIdx = raw.indexOf('#');
+            var path = hashIdx === -1 ? raw : raw.slice(0, hashIdx);
+            var hash = hashIdx === -1 ? '' : raw.slice(hashIdx);
+            if (path.endsWith('/')) {
+                e.preventDefault();
+                location.href = path + 'index.html' + hash;
+            }
+        });
+    }
   </script>
 
   <title>Terms of Use - GScanner by WidgetTree</title>
@@ -446,17 +461,17 @@
 
   <div class="top">
     <header class="wrap">
-      <a class="brand" href="/gscanner/">
+      <a class="brand" href="../">
         <img src="../assets/logo.svg" alt="GScanner logo">
         <span>GScanner <small>by WidgetTree</small></span>
       </a>
 
       <nav aria-label="Main navigation">
-        <a href="/gscanner/">Home</a>
-        <a href="/gscanner/#features">Features</a>
-        <a href="/gscanner/privacy/">Privacy Policy</a>
-        <a href="/gscanner/terms/" aria-current="page">Terms</a>
-        <a href="/gscanner/deletion/">Data Deletion</a>
+        <a href="../">Home</a>
+        <a href="../#features">Features</a>
+        <a href="../privacy/">Privacy Policy</a>
+        <a href="./" aria-current="page">Terms</a>
+        <a href="../deletion/">Data Deletion</a>
       </nav>
     </header>
 
@@ -637,7 +652,7 @@
           <section class="policy-section" id="updates">
             <h2>10. Privacy, Updates and Stopping Use</h2>
             <p>
-              The <a href="/gscanner/privacy/">Privacy Policy</a> explains on-device
+              The <a href="../privacy/">Privacy Policy</a> explains on-device
               document handling, Google SDK diagnostics, sharing and deletion. Updates
               may change supported features or formats; review the release notes and
               keep backups before updating. You may stop using the app at any time and
@@ -690,10 +705,10 @@
       <span>&copy; 2026 WidgetTree. All rights reserved.</span>
 
       <nav aria-label="Footer navigation">
-        <a href="/gscanner/">Home</a>
-        <a href="/gscanner/privacy/">Privacy Policy</a>
-        <a href="/gscanner/terms/">Terms of Use</a>
-        <a href="/gscanner/deletion/">Data Deletion</a>
+        <a href="../">Home</a>
+        <a href="../privacy/">Privacy Policy</a>
+        <a href="./">Terms of Use</a>
+        <a href="../deletion/">Data Deletion</a>
         <a href="mailto:widgettree.dev@gmail.com">widgettree.dev@gmail.com</a>
       </nav>
     </div>
